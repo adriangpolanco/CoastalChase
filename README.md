@@ -1,84 +1,81 @@
-# Coastal Chase
+# Coastal Chase · Vehicle & roadside art
 
-An arcade racing game with open-wheel (formula-style) cars, built mobile-first. It uses a pseudo-3D road renderer in the style of classic 80s arcade racers, and you can race friends peer-to-peer with a 4-character room code.
+An original illustrated sprite pack for a pseudo-3D, rear-camera arcade racer. It contains 37 distinct assets across 49 frames. Open **garage.html** to switch cars, change the steering frame, and see a sample of each environment. The garage is self-contained and works offline in a browser.
 
-The whole game is one `index.html` file: no build step and no dependencies to install. Every car, palm tree, billboard and sound is generated in code. The only image files are the app icons.
+## Choose a format
 
-## Deploy to GitHub Pages
+| File or folder | Use |
+| --- | --- |
+| `racers/`, `traffic/`, `coast/`, `canyon/`, `city/`, `circuit/` | Full-resolution, individually cut, transparent PNGs. All racer frames share a 540 × 372 canvas and a rear-axle ground anchor. |
+| `atlas/coastal-chase.png` and `atlas/coastal-chase.json` | A 2048 × 2048 transparent atlas with a source rectangle, original frame size, and normalized anchor for each sprite. The atlas uses a maximum side of 288 px per frame and four pixels of gutter between frames. |
+| `coastal-chase-art.js` | Standalone Canvas renderer for the single-HTML game. It reconstructs compact indexed-color sprites in memory on first use. No image files, requests, libraries, or build step are needed in this mode. |
+| `garage.html` | Interactive art preview with all 37 assets, all 18 racer poses, and three sample scenes. |
+| `preview.png` | Printable overview of the full pack. |
 
-1. Create a new **public** repo, for example `coastal-chase`.
-2. Upload all the files (`index.html`, `manifest.webmanifest`, the `icon-*.png`, `apple-touch-icon.png` and `favicon.png` images, and `README.md`) to the repo root. On a phone, use **Add file → Upload files** on github.com.
-3. Go to **Settings → Pages**. Set *Source* to **Deploy from a branch**, set *Branch* to `main` and `/ (root)`, then tap **Save**.
-4. After about a minute the game is live at `https://<your-username>.github.io/coastal-chase/`
+## Racer selection
 
-Tip: open that URL on your phone and choose **Add to Home Screen**. The game then launches fullscreen like an app.
+| Model ID | Car | Shape to recognize from behind |
+| --- | --- | --- |
+| `scarlet-kite` | Scarlet Kite | Red wedge body, white center stripe, broad straight wing |
+| `tidal-fin` | Tidal Fin | Low silver body, full-width carbon rear wing with turquoise trim, purple helmet with fluorescent yellow chevrons |
+| `solar-flare` | Solar Flare | Orange split V wing, black vented tail, fluorescent chartreuse helmet with black graphics |
+| `orchid-x` | Orchid X | Low open cockpit, white body with vermilion chevrons, flat rear wing and striped yellow helmet |
+| `brass-comet` | Brass Comet | Green cigar body, low gold wing, exposed rear suspension |
+| `night-relay` | Night Relay | Midnight navy, red wing endplates, yellow spine, white helmet with a scarlet lion motif |
 
-## Playing with friends
+Each model has `straight`, `left`, and `right` rear views. The two cornering frames mirror the same illustrated turn. PNG and atlas exports include both directions explicitly. The Canvas renderer mirrors the right frame once and caches the left. Steering directions refer to the direction the car's nose points on screen.
 
-1. Tap **HOST**. You get a code like `K7QP`.
-2. Tap **💬 TEXT INVITE**. Your messaging app opens with the code and a link already filled in. **SHARE LINK** opens the share sheet, or copies the link on desktop.
-3. A friend who taps the link lands on the Join screen with the code filled in. They pick a name and tap **JOIN**. Friends can also open the site and type the code.
-4. The host picks the laps (1, 2, 3 or 5), the traffic level and 0–4 AI rivals, then taps **START RACE**.
+## Using the pack in one HTML file
 
-You can have up to 6 human drivers and 8 cars in total. When a race ends, the host can tap **RACE AGAIN** or go back to the **LOBBY**.
+Paste the entire contents of **coastal-chase-art.js** inside a script element before your game script. During development, a regular script element also works.
 
-### How the networking works
+```html
+<script src="./coastal-chase-art.js"></script>
+```
 
-- The game uses [PeerJS](https://peerjs.com), which is WebRTC under the hood. PeerJS loads from jsdelivr only when you host or join, so solo play works offline.
-- The room code becomes the host's peer ID (`coastalchase-v1-K7QP`). PeerJS's free public server is used only to make the introduction. After that, all game data travels directly between phones.
-- The connection is a star: each guest sends its own car's state to the host 15 times a second. The host relays everyone's state, runs the AI rivals and decides the final results. Traffic is deterministic, so it is the same on every phone without being sent over the network.
-- Codes leave out vowels and characters that are easy to confuse (`0/O`, `1/I`), so a random code can't spell a word.
+Call the renderer where the game already draws a projected sprite. All coordinates and widths use the current canvas coordinate system. The x/y position marks the ground anchor. Width is the full sprite-frame width, including transparent padding. Pass a normalized steering value from −1 to +1.
 
-**Limitations to know about**
-- The host has to keep the game open and on screen. Phone browsers pause tabs that are in the background.
-- Some strict networks (certain carriers, corporate Wi-Fi) block direct WebRTC connections. PeerJS's default setup includes public relay servers. If friends still can't connect, add your own TURN server in the `new Peer(...)` options in `index.html`.
-- The public PeerJS server is free and has no uptime guarantee. To run your own, see `peerjs-server`.
+```js
+const art = CoastalChaseArt;
+const racer = art.car("solar-flare", steering);
+art.draw(ctx, racer, playerScreenX, roadSurfaceY, playerFrameWidth);
+```
 
-## Controls
+For objects and rivals, project their road positions first. Draw them from farthest to nearest using the game's existing depth order and hill clipping. Their `worldWidth` is a suggested scale in units of one full player-car frame width at the same depth.
 
-| | Touch (default) | Keyboard | Gamepad |
-|---|---|---|---|
-| Steer | Drag anywhere on the left side (floating stick) or tilt (Settings) | ← → / A D | Left stick / D-pad |
-| Throttle | Automatic (turn off *Auto-throttle* in Settings to use GAS) | ↑ / W | RT |
-| Brake | BRAKE | ↓ / S | LT |
-| Nitro | N₂O | Space / Shift | A / B / RB |
-| Pause | II button | Esc / P | Start |
+```js
+const palm = "coast/wind-palm";
+const width = projectedPlayerWidth * art.catalog[palm].worldWidth;
+art.draw(ctx, palm, roadsideX, roadSurfaceY, width);
+```
 
-**Earning N₂O:** your nitro tank fills when you pass traffic closely (*NEAR MISS*), when you sit in another car's slipstream, and slowly on its own over time.
+To adapt an existing sprite renderer, call `art.get(id)` to obtain a cached CanvasImageSource. Use `art.catalog[id].anchor` to align it. `art.clearCache()` releases the renderer's references to the decoded canvases. During a countdown, you can warm selected models with `art.get(art.car(model, 0))`.
 
-## Tracks
+With the published game using multiplayer, store a selected model ID on the driver and share that string with peers. Each device draws the pose locally. Sprite pixels do not need to travel over the connection.
 
-| Track | What it's like |
-|---|---|
-| **Sunset Coast** | Beach boulevard with fast sweepers and palms |
-| **Red Canyon** | Desert switchbacks and blind crests under a synthwave sun |
-| **Neon City** | Midnight streets, long straights, heavy traffic |
-| **Summit Spiral** *(new)* | Spiral up the mountain, cross the snowy summit, then spiral back down |
-| **Grand Tour** | Coast, canyon and city in one long lap |
+## Using the PNG atlas
 
-On Summit Spiral you drive on a ledge, with a cliff wall on the inside and a guard-railed drop on the outside. Rivals who aren't on your stretch of road still show up: cars above you appear on the spiral road wrapped around the peak, and cars below appear on the switchbacks in the valley, each with a name tag and a glow in their team colour.
+The JSON `frame` rectangle is in atlas pixels, measured from the top left. The `anchor` components are fractions of the frame width and height. The `size` field gives the individual PNG's full dimensions and aspect ratio. After loading the atlas PNG and JSON, this helper anchors an object consistently:
 
-In **Solo**, you pick a track from cards showing live in-game previews, then race 3 laps against 5 AI rivals. Each track keeps its own record. In multiplayer, the host chooses the track in the lobby.
+```js
+function drawAtlasSprite(ctx, sheet, metadata, id, x, groundY, width) {
+  const sprite = metadata.sprites[id];
+  const frame = sprite.frame;
+  const height = width * sprite.size[1] / sprite.size[0];
+  ctx.drawImage(sheet, frame.x, frame.y, frame.w, frame.h,
+    x - width * sprite.anchor[0], groundY - height * sprite.anchor[1],
+    width, height);
+}
+```
 
-## The HD-2D look
+## Scenery and traffic
 
-The look mixes pixel-art sprites with modern lighting:
-- Every car, tree, sign and building is drawn in code, then turned into crisp pixel art with a dark outline.
-- Distant scenery is softly blurred, which gives the miniature, diorama feel.
-- Bright areas such as neon, sun and snow glow (bloom), and sun rays fall across the screen.
-- Particles drift through each scene: dust on the coast, embers in the canyon, neon motes in the city, leaves in the pine valley and snow at the summit.
+| Set | Contents |
+| --- | --- |
+| Sunset Coast | Leaning palm, lifeguard hut, parasol and chair, lighthouse, surfboards, ice cream cart |
+| Red Canyon | Blooming saguaro, sandstone arch, water tower, twin buttes, blue agave, vintage fuel pump |
+| Neon City | Double streetlight, motel pylon, bus shelter, kiosk, bolt tower, pier wheel |
+| Circuit hardware | Left and right chevrons, striped barrier, tire wall, cone pair, starting gantry, Afterglow billboard |
+| Traffic | Surf wagon, courier van, fastback, service pickup, shuttle bus, compact hatchback |
 
-Settings → **HD-2D LIGHTING** turns off the blur, glow, sun rays and particles for older phones. The pixel-art sprites stay either way.
-
-## Tweaking
-
-Everything is in `index.html`:
-- **Tracks:** the `LEVELS` array. Each track has a `build()` function made of `addRoad(enter, hold, leave, curve, hill)` pieces. Mountain roads use `addPath([[segments, curve], ...], rise)`, which adds the cliff wall and the guard-railed drop automatically.
-- **Zone colours:** the `ZONES` array.
-- **Car liveries:** the `LIVERIES` array.
-- **Handling:** the constants near the top (`MAXV`, `ACCEL`, `CENTRIFUGAL`, and so on).
-- **Roadside objects:** `placeSprites()`.
-
-## Credits
-
-All artwork, names and brands are original and generated in code. The game is inspired by the classic arcade racers of the 1980s and is not affiliated with any game publisher or racing series.
+The PNGs retain the illustrated shading. The embedded renderer uses smaller, color-indexed frames for play at phone sizes. The garage's sample road, sky, and ground shadows demonstrate placement. The sprites have transparent backgrounds so your own renderer can supply road colors, shadows, depth, and effects.

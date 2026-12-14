@@ -1,0 +1,1026 @@
+{
+  "image": "coastal-chase.png",
+  "size": [
+    2048,
+    2048
+  ],
+  "anchorUnits": "normalized source coordinates, top-left origin",
+  "sprites": {
+    "racers/scarlet-kite-straight": {
+      "name": "Scarlet Kite",
+      "group": "racers",
+      "file": "racers/scarlet-kite-straight.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Wedge body · single-plane wing",
+      "pose": "straight",
+      "frame": {
+        "x": 2,
+        "y": 866,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/scarlet-kite-right": {
+      "name": "Scarlet Kite",
+      "group": "racers",
+      "file": "racers/scarlet-kite-right.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Wedge body · single-plane wing",
+      "pose": "right",
+      "frame": {
+        "x": 294,
+        "y": 866,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/scarlet-kite-left": {
+      "name": "Scarlet Kite",
+      "group": "racers",
+      "file": "racers/scarlet-kite-left.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Wedge body · single-plane wing",
+      "pose": "left",
+      "frame": {
+        "x": 586,
+        "y": 866,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/tidal-fin-straight": {
+      "name": "Tidal Fin",
+      "group": "racers",
+      "file": "racers/tidal-fin-straight.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Silver body · carbon rear wing",
+      "pose": "straight",
+      "frame": {
+        "x": 878,
+        "y": 866,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/tidal-fin-right": {
+      "name": "Tidal Fin",
+      "group": "racers",
+      "file": "racers/tidal-fin-right.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Silver body · carbon rear wing",
+      "pose": "right",
+      "frame": {
+        "x": 1170,
+        "y": 866,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/tidal-fin-left": {
+      "name": "Tidal Fin",
+      "group": "racers",
+      "file": "racers/tidal-fin-left.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Silver body · carbon rear wing",
+      "pose": "left",
+      "frame": {
+        "x": 1462,
+        "y": 866,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/solar-flare-straight": {
+      "name": "Solar Flare",
+      "group": "racers",
+      "file": "racers/solar-flare-straight.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Split V wing · chartreuse helmet",
+      "pose": "straight",
+      "frame": {
+        "x": 1754,
+        "y": 866,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/solar-flare-right": {
+      "name": "Solar Flare",
+      "group": "racers",
+      "file": "racers/solar-flare-right.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Split V wing · chartreuse helmet",
+      "pose": "right",
+      "frame": {
+        "x": 2,
+        "y": 1068,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/solar-flare-left": {
+      "name": "Solar Flare",
+      "group": "racers",
+      "file": "racers/solar-flare-left.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Split V wing · chartreuse helmet",
+      "pose": "left",
+      "frame": {
+        "x": 294,
+        "y": 1068,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/orchid-x-straight": {
+      "name": "Orchid X",
+      "group": "racers",
+      "file": "racers/orchid-x-straight.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Low cockpit · vermilion chevrons",
+      "pose": "straight",
+      "frame": {
+        "x": 586,
+        "y": 1068,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/orchid-x-right": {
+      "name": "Orchid X",
+      "group": "racers",
+      "file": "racers/orchid-x-right.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Low cockpit · vermilion chevrons",
+      "pose": "right",
+      "frame": {
+        "x": 878,
+        "y": 1068,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/orchid-x-left": {
+      "name": "Orchid X",
+      "group": "racers",
+      "file": "racers/orchid-x-left.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Low cockpit · vermilion chevrons",
+      "pose": "left",
+      "frame": {
+        "x": 1170,
+        "y": 1068,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/brass-comet-straight": {
+      "name": "Brass Comet",
+      "group": "racers",
+      "file": "racers/brass-comet-straight.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Cigar body · exposed suspension",
+      "pose": "straight",
+      "frame": {
+        "x": 1462,
+        "y": 1068,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/brass-comet-right": {
+      "name": "Brass Comet",
+      "group": "racers",
+      "file": "racers/brass-comet-right.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Cigar body · exposed suspension",
+      "pose": "right",
+      "frame": {
+        "x": 1754,
+        "y": 1068,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/brass-comet-left": {
+      "name": "Brass Comet",
+      "group": "racers",
+      "file": "racers/brass-comet-left.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Cigar body · exposed suspension",
+      "pose": "left",
+      "frame": {
+        "x": 2,
+        "y": 1270,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/night-relay-straight": {
+      "name": "Night Relay",
+      "group": "racers",
+      "file": "racers/night-relay-straight.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Navy twin deck · lion helmet",
+      "pose": "straight",
+      "frame": {
+        "x": 294,
+        "y": 1270,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/night-relay-right": {
+      "name": "Night Relay",
+      "group": "racers",
+      "file": "racers/night-relay-right.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Navy twin deck · lion helmet",
+      "pose": "right",
+      "frame": {
+        "x": 586,
+        "y": 1270,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "racers/night-relay-left": {
+      "name": "Night Relay",
+      "group": "racers",
+      "file": "racers/night-relay-left.png",
+      "size": [
+        540,
+        372
+      ],
+      "anchor": [
+        0.5,
+        0.98118
+      ],
+      "worldWidth": 1.0,
+      "design": "Navy twin deck · lion helmet",
+      "pose": "left",
+      "frame": {
+        "x": 878,
+        "y": 1270,
+        "w": 288,
+        "h": 198
+      }
+    },
+    "traffic/surf-wagon": {
+      "name": "Surf wagon",
+      "group": "traffic",
+      "file": "traffic/surf-wagon.png",
+      "size": [
+        398,
+        428
+      ],
+      "anchor": [
+        0.5,
+        0.98832
+      ],
+      "worldWidth": 0.76,
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 268,
+        "h": 288
+      }
+    },
+    "traffic/courier-van": {
+      "name": "Courier van",
+      "group": "traffic",
+      "file": "traffic/courier-van.png",
+      "size": [
+        367,
+        457
+      ],
+      "anchor": [
+        0.5,
+        0.98906
+      ],
+      "worldWidth": 0.78,
+      "frame": {
+        "x": 274,
+        "y": 2,
+        "w": 231,
+        "h": 288
+      }
+    },
+    "traffic/fastback": {
+      "name": "Fastback",
+      "group": "traffic",
+      "file": "traffic/fastback.png",
+      "size": [
+        422,
+        355
+      ],
+      "anchor": [
+        0.5,
+        0.98592
+      ],
+      "worldWidth": 0.77,
+      "frame": {
+        "x": 586,
+        "y": 586,
+        "w": 288,
+        "h": 242
+      }
+    },
+    "traffic/service-pickup": {
+      "name": "Service pickup",
+      "group": "traffic",
+      "file": "traffic/service-pickup.png",
+      "size": [
+        374,
+        441
+      ],
+      "anchor": [
+        0.5,
+        0.98866
+      ],
+      "worldWidth": 0.82,
+      "frame": {
+        "x": 509,
+        "y": 2,
+        "w": 244,
+        "h": 288
+      }
+    },
+    "traffic/shuttle-bus": {
+      "name": "Shuttle bus",
+      "group": "traffic",
+      "file": "traffic/shuttle-bus.png",
+      "size": [
+        396,
+        490
+      ],
+      "anchor": [
+        0.5,
+        0.9898
+      ],
+      "worldWidth": 0.91,
+      "frame": {
+        "x": 757,
+        "y": 2,
+        "w": 233,
+        "h": 288
+      }
+    },
+    "traffic/blue-hatch": {
+      "name": "Blue hatch",
+      "group": "traffic",
+      "file": "traffic/blue-hatch.png",
+      "size": [
+        381,
+        389
+      ],
+      "anchor": [
+        0.5,
+        0.98715
+      ],
+      "worldWidth": 0.69,
+      "frame": {
+        "x": 994,
+        "y": 2,
+        "w": 282,
+        "h": 288
+      }
+    },
+    "coast/wind-palm": {
+      "name": "Wind palm",
+      "group": "coast",
+      "file": "coast/wind-palm.png",
+      "size": [
+        378,
+        501
+      ],
+      "anchor": [
+        0.3,
+        0.99002
+      ],
+      "worldWidth": 1.6,
+      "frame": {
+        "x": 1280,
+        "y": 2,
+        "w": 217,
+        "h": 288
+      }
+    },
+    "coast/lifeguard-hut": {
+      "name": "Lifeguard hut",
+      "group": "coast",
+      "file": "coast/lifeguard-hut.png",
+      "size": [
+        472,
+        505
+      ],
+      "anchor": [
+        0.5,
+        0.9901
+      ],
+      "worldWidth": 1.85,
+      "frame": {
+        "x": 1501,
+        "y": 2,
+        "w": 269,
+        "h": 288
+      }
+    },
+    "coast/beach-chair": {
+      "name": "Beach parasol",
+      "group": "coast",
+      "file": "coast/beach-chair.png",
+      "size": [
+        464,
+        444
+      ],
+      "anchor": [
+        0.59,
+        0.98874
+      ],
+      "worldWidth": 1.2,
+      "frame": {
+        "x": 2,
+        "y": 586,
+        "w": 288,
+        "h": 276
+      }
+    },
+    "coast/lighthouse": {
+      "name": "Harbor light",
+      "group": "coast",
+      "file": "coast/lighthouse.png",
+      "size": [
+        401,
+        502
+      ],
+      "anchor": [
+        0.5,
+        0.99004
+      ],
+      "worldWidth": 2.7,
+      "frame": {
+        "x": 1774,
+        "y": 2,
+        "w": 230,
+        "h": 288
+      }
+    },
+    "coast/surf-rack": {
+      "name": "Surfboards",
+      "group": "coast",
+      "file": "coast/surf-rack.png",
+      "size": [
+        399,
+        483
+      ],
+      "anchor": [
+        0.52,
+        0.98965
+      ],
+      "worldWidth": 0.85,
+      "frame": {
+        "x": 2,
+        "y": 294,
+        "w": 238,
+        "h": 288
+      }
+    },
+    "coast/ice-cream-cart": {
+      "name": "Ice cream cart",
+      "group": "coast",
+      "file": "coast/ice-cream-cart.png",
+      "size": [
+        478,
+        505
+      ],
+      "anchor": [
+        0.44,
+        0.9901
+      ],
+      "worldWidth": 1.25,
+      "frame": {
+        "x": 244,
+        "y": 294,
+        "w": 273,
+        "h": 288
+      }
+    },
+    "canyon/saguaro": {
+      "name": "Blooming saguaro",
+      "group": "canyon",
+      "file": "canyon/saguaro.png",
+      "size": [
+        318,
+        470
+      ],
+      "anchor": [
+        0.5,
+        0.98936
+      ],
+      "worldWidth": 1.25,
+      "frame": {
+        "x": 521,
+        "y": 294,
+        "w": 195,
+        "h": 288
+      }
+    },
+    "canyon/sandstone-arch": {
+      "name": "Sandstone arch",
+      "group": "canyon",
+      "file": "canyon/sandstone-arch.png",
+      "size": [
+        506,
+        366
+      ],
+      "anchor": [
+        0.5,
+        0.98634
+      ],
+      "worldWidth": 2.85,
+      "frame": {
+        "x": 1754,
+        "y": 586,
+        "w": 288,
+        "h": 208
+      }
+    },
+    "canyon/water-tower": {
+      "name": "Water tower",
+      "group": "canyon",
+      "file": "canyon/water-tower.png",
+      "size": [
+        334,
+        464
+      ],
+      "anchor": [
+        0.5,
+        0.98922
+      ],
+      "worldWidth": 1.65,
+      "frame": {
+        "x": 720,
+        "y": 294,
+        "w": 207,
+        "h": 288
+      }
+    },
+    "canyon/twin-buttes": {
+      "name": "Twin buttes",
+      "group": "canyon",
+      "file": "canyon/twin-buttes.png",
+      "size": [
+        506,
+        344
+      ],
+      "anchor": [
+        0.5,
+        0.98547
+      ],
+      "worldWidth": 3.45,
+      "frame": {
+        "x": 1170,
+        "y": 1270,
+        "w": 288,
+        "h": 196
+      }
+    },
+    "canyon/blue-agave": {
+      "name": "Blue agave",
+      "group": "canyon",
+      "file": "canyon/blue-agave.png",
+      "size": [
+        477,
+        385
+      ],
+      "anchor": [
+        0.52,
+        0.98701
+      ],
+      "worldWidth": 0.81,
+      "frame": {
+        "x": 1170,
+        "y": 586,
+        "w": 288,
+        "h": 232
+      }
+    },
+    "canyon/fuel-pump": {
+      "name": "Fuel pump",
+      "group": "canyon",
+      "file": "canyon/fuel-pump.png",
+      "size": [
+        277,
+        464
+      ],
+      "anchor": [
+        0.5,
+        0.98922
+      ],
+      "worldWidth": 0.62,
+      "frame": {
+        "x": 931,
+        "y": 294,
+        "w": 172,
+        "h": 288
+      }
+    },
+    "city/neon-streetlight": {
+      "name": "Neon streetlight",
+      "group": "city",
+      "file": "city/neon-streetlight.png",
+      "size": [
+        422,
+        477
+      ],
+      "anchor": [
+        0.5,
+        0.98952
+      ],
+      "worldWidth": 1.5,
+      "frame": {
+        "x": 1107,
+        "y": 294,
+        "w": 255,
+        "h": 288
+      }
+    },
+    "city/motel-pylon": {
+      "name": "Motel pylon",
+      "group": "city",
+      "file": "city/motel-pylon.png",
+      "size": [
+        295,
+        492
+      ],
+      "anchor": [
+        0.5,
+        0.98984
+      ],
+      "worldWidth": 1.15,
+      "frame": {
+        "x": 1366,
+        "y": 294,
+        "w": 173,
+        "h": 288
+      }
+    },
+    "city/bus-shelter": {
+      "name": "Bus shelter",
+      "group": "city",
+      "file": "city/bus-shelter.png",
+      "size": [
+        483,
+        382
+      ],
+      "anchor": [
+        0.5,
+        0.98691
+      ],
+      "worldWidth": 1.8,
+      "frame": {
+        "x": 1462,
+        "y": 586,
+        "w": 288,
+        "h": 228
+      }
+    },
+    "city/midnight-kiosk": {
+      "name": "Midnight kiosk",
+      "group": "city",
+      "file": "city/midnight-kiosk.png",
+      "size": [
+        456,
+        432
+      ],
+      "anchor": [
+        0.5,
+        0.98843
+      ],
+      "worldWidth": 1.45,
+      "frame": {
+        "x": 294,
+        "y": 586,
+        "w": 288,
+        "h": 273
+      }
+    },
+    "city/bolt-tower": {
+      "name": "Bolt tower",
+      "group": "city",
+      "file": "city/bolt-tower.png",
+      "size": [
+        234,
+        492
+      ],
+      "anchor": [
+        0.5,
+        0.98984
+      ],
+      "worldWidth": 1.2,
+      "frame": {
+        "x": 1543,
+        "y": 294,
+        "w": 137,
+        "h": 288
+      }
+    },
+    "city/pier-wheel": {
+      "name": "Pier wheel",
+      "group": "city",
+      "file": "city/pier-wheel.png",
+      "size": [
+        411,
+        506
+      ],
+      "anchor": [
+        0.5,
+        0.99012
+      ],
+      "worldWidth": 3.05,
+      "frame": {
+        "x": 1684,
+        "y": 294,
+        "w": 234,
+        "h": 288
+      }
+    },
+    "circuit/chevron-right": {
+      "name": "Right chevrons",
+      "group": "circuit",
+      "file": "circuit/chevron-right.png",
+      "size": [
+        300,
+        180
+      ],
+      "anchor": [
+        0.5,
+        0.98333
+      ],
+      "worldWidth": 0.94,
+      "frame": {
+        "x": 1462,
+        "y": 1270,
+        "w": 288,
+        "h": 173
+      }
+    },
+    "circuit/chevron-left": {
+      "name": "Left chevrons",
+      "group": "circuit",
+      "file": "circuit/chevron-left.png",
+      "size": [
+        300,
+        180
+      ],
+      "anchor": [
+        0.5,
+        0.98333
+      ],
+      "worldWidth": 0.94,
+      "frame": {
+        "x": 1754,
+        "y": 1270,
+        "w": 288,
+        "h": 173
+      }
+    },
+    "circuit/striped-barrier": {
+      "name": "Striped barrier",
+      "group": "circuit",
+      "file": "circuit/striped-barrier.png",
+      "size": [
+        384,
+        110
+      ],
+      "anchor": [
+        0.5,
+        0.97273
+      ],
+      "worldWidth": 1.28,
+      "frame": {
+        "x": 456,
+        "y": 1472,
+        "w": 288,
+        "h": 83
+      }
+    },
+    "circuit/tire-wall": {
+      "name": "Tire wall",
+      "group": "circuit",
+      "file": "circuit/tire-wall.png",
+      "size": [
+        370,
+        82
+      ],
+      "anchor": [
+        0.5,
+        0.96341
+      ],
+      "worldWidth": 1.25,
+      "frame": {
+        "x": 748,
+        "y": 1472,
+        "w": 288,
+        "h": 64
+      }
+    },
+    "circuit/cone-pair": {
+      "name": "Cone pair",
+      "group": "circuit",
+      "file": "circuit/cone-pair.png",
+      "size": [
+        158,
+        113
+      ],
+      "anchor": [
+        0.5,
+        0.97345
+      ],
+      "worldWidth": 0.5,
+      "frame": {
+        "x": 2,
+        "y": 1472,
+        "w": 158,
+        "h": 113
+      }
+    },
+    "circuit/start-gantry": {
+      "name": "Starting gantry",
+      "group": "circuit",
+      "file": "circuit/start-gantry.png",
+      "size": [
+        652,
+        211
+      ],
+      "anchor": [
+        0.5,
+        0.98578
+      ],
+      "worldWidth": 3.95,
+      "frame": {
+        "x": 164,
+        "y": 1472,
+        "w": 288,
+        "h": 93
+      }
+    },
+    "circuit/afterglow-board": {
+      "name": "Afterglow billboard",
+      "group": "circuit",
+      "file": "circuit/afterglow-board.png",
+      "size": [
+        340,
+        286
+      ],
+      "anchor": [
+        0.5,
+        0.98951
+      ],
+      "worldWidth": 1.9,
+      "frame": {
+        "x": 878,
+        "y": 586,
+        "w": 288,
+        "h": 242
+      }
+    }
+  }
+}
