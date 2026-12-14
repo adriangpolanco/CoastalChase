@@ -449,7 +449,8 @@ const ZONES=[
  {name:'RED CANYON',  sky:['#2b1350','#c8406c','#ffb35a'],fog:'#f2a06e',grass:['#c96a3c','#bb5d33'],road:['#5c4b4d','#554547'],rumble:['#fff3e0','#3a2440'],lane:'#ffe8c0',bloom:.3,mote:'ember'},
  {name:'NEON CITY',   sky:['#03020c','#14093a','#4a1272'],fog:'#2c1050',grass:['#17172c','#121226'],road:['#2b2b40','#26263a'],rumble:['#ff2bd6','#1ee8ff'],lane:'#56f0ff',bloom:.55,mote:'neon'},
  {name:'PINE VALLEY', sky:['#2f6fd0','#86bff0','#e4f2ff'],fog:'#dcebf7',grass:['#5a9a3e','#4f8c37'],road:['#6b6e76','#64676f'],rumble:['#f4f4f4','#2f6fd0'],lane:'#f4f4f4',bloom:.22,mote:'leaf'},
- {name:'SNOW SUMMIT', sky:['#1f4796','#8fb8ea','#f2f8ff'],fog:'#eef5fd',grass:['#f4f7fb','#e2e9f2'],road:['#5f626a','#5a5d65'],rumble:['#ffffff','#d42828'],lane:'#ffffff',bloom:.32,mote:'snow'}
+ {name:'SNOW SUMMIT', sky:['#1f4796','#8fb8ea','#f2f8ff'],fog:'#eef5fd',grass:['#f4f7fb','#e2e9f2'],road:['#5f626a','#5a5d65'],rumble:['#ffffff','#d42828'],lane:'#ffffff',bloom:.32,mote:'snow'},
+ {name:'GREEN HELL',  sky:['#a5ccb1','#c5dab3','#eee6b1'],fog:'#cfdcc6',grass:['#4f8b3b','#467f35'],road:['#55585f','#4f5259'],rumble:['#f2f2f2','#c8282c'],lane:'#f2f2f2',noLane:true,bloom:.2,mote:'dust'}
 ].map(z=>({...z,skyC:z.sky.map(hex),fogC:hex(z.fog),grassC:z.grass.map(hex),roadC:z.road.map(hex),rumbleC:z.rumble.map(hex),laneC:hex(z.lane)}));
 
 const LIVERIES=[ // car models from the Coastal Chase art pack (+2 recoloured variants); colours drive name tags and the fallback renderer
@@ -490,22 +491,58 @@ const LEVELS=[
     T.addRoad(S,S,S,MD,0);
     const d0=T.len();T.addPath([[190,3.2],[190,4],[170,2.6],[190,3.6],[40,0]],-170);const d1=T.len();
     T.st(S);T.endY();zoneMarks.push([c0+((c1-c0)*.55|0),4],[d0+((d1-d0)*.45|0),3])}},
+ {id:'greenhell',name:'GREEN HELL',desc:'A brutal forest ring. Blind crests, jumps and a banked carousel. One lap is 2–3× any other track.',traffic:0,laps:2,circuit:true,
+  build(T){buildGreenHell(T)}},
  {id:'tour',name:'GRAND TOUR',desc:'Coast, canyon and city in one long lap.',traffic:2,
   build(T){const{S,M,LG,E,MD,HD,HL,HM}=T;T.mark(0);T.st(S);T.addRoad(M,M,M,E,0);T.hill(S,HL);T.addRoad(M,LG,M,-MD,0);T.hill(S,-HL);T.sc(MD,S);T.st(S);
     T.mark(1);T.addRoad(M,M,M,HD,HM);T.addRoad(S,M,S,-MD,0);T.hill(M,-HM);T.addRoad(M,M,M,-HD,HL);T.sc(HD,S);T.addRoad(M,S,M,E,-HL);
     T.mark(2);T.st(M);T.addRoad(S,M,S,MD,0);T.st(S);T.addRoad(S,M,S,-HD,0);T.st(M);T.addRoad(M,M,M,-MD,0);T.addRoad(S,S,S,E,0);T.endY()}},
 ];
+// Green Hell: an original Nordschleife-inspired forest ring (~2.5x the Grand Tour)
+function buildGreenHell(T){
+  const{S,M,LG,E,MD,HD,HL,HM}=T,tags=T.tags;
+  const crest=(h=7)=>{addRoad(8,4,8,0,h);addRoad(8,4,8,0,-h)};             // blind crest: the car goes light over the top
+  const bank=(n,c)=>{const a=T.len();addRoad(S,n,S,c,0);tags.push([a,T.len(),'bank'])};
+  const bridge=()=>tags.push([T.len()+12,T.len()+13,'bridge']);
+  const dip=()=>tags.push([T.len(),T.len()+1,'mist']);
+  T.mark(5);
+  T.st(M);                                                     // start/finish, grandstands
+  T.sc(MD,S);T.sc(MD,S);                                         // twisty esses after the start
+  bridge();T.hill(M,HM);crest(8);                                // climb to the first crest
+  addRoad(M,M,M,E,-HL);crest(9);                                 // airfield-style jump, fast right
+  addRoad(M,LG,M,-E,-HM);                                        // long fast downhill left
+  addRoad(S,S,S,HD,0);                                           // tight right
+  dip();T.hill(S,-HM);addRoad(S,S,S,-MD,0);T.hill(S,HM);addRoad(S,S,S,MD,0); // plunging dip through the forest
+  addRoad(S,S,S,HD,0);addRoad(S,S,S,-HD,0);                      // forest chicane
+  T.sc(MD,M);                                                    // flowing sweepers
+  T.hill(M,-HM);bridge();addRoad(S,M,S,-HD,0);dip();             // descent to the valley floor, under a bridge
+  addRoad(S,S,S,-MD,0);addRoad(M,S,M,MD,HL);                     // valley lefts, then a tight uphill right
+  addRoad(LG,LG,LG,-E,HM);                                       // the long climbing sweeper
+  addRoad(S,M,S,HD,HL);                                          // steep uphill right
+  bank(LG,-HD);                                                  // the banked carousel
+  T.hill(M,HL);T.sc(MD,S);                                       // climb to the highest point
+  T.sc(HD,S);crest(6);addRoad(S,S,S,-MD,0);                      // spectator hillside
+  crest(8);crest(7);addRoad(S,S,S,MD,-HL);                       // twin jumps
+  addRoad(S,S,S,-HD,0);bank(M,HD);                               // small carousel
+  addRoad(M,M,M,MD,-HL);                                         // fast downhill right
+  bridge();T.st(LG);T.st(LG);T.st(LG);                           // the long back straight: slipstream and N2O
+  addRoad(S,S,S,-MD,0);addRoad(S,S,S,MD,0);addRoad(S,S,S,-E,0);   // final chicane
+  T.endY();
+}
 const levelById=id=>LEVELS.find(l=>l.id===id)||LEVELS[4];
 function buildTrack(id){
   LEVEL=levelById(id);segments=[];zoneMarks=[];
   const S=25,M=50,LG=100,E=2,MD=4,HD=6,HL=20,HM=40;
   LEVEL.build({S,M,LG,E,MD,HD,HL,HM,addRoad,addPath,st:n=>addRoad(n,n,n,0,0),hill:(n,h)=>addRoad(n,n,n,0,h),
     sc:(c,n)=>{addRoad(n,n,n,-c,0);addRoad(n,n,n,c,HL/2);addRoad(n,n,n,-c,-HL/2)},mark:z=>zoneMarks.push([segments.length,z]),len:()=>segments.length,
-    endY:()=>addRoad(S,S,S,0,-lastY()/SEG)});
+    endY:()=>addRoad(S,S,S,0,-lastY()/SEG),tags:LEVEL.tags=[]});
   N=segments.length;L=N*SEG;
   let ld=0;for(const s of segments){if(s.drop==='auto'){if(s.curve<-.4)ld=1;else if(s.curve>.4)ld=-1;s.drop=ld||1}else s.drop=0;s.wall=0}
   LEVEL.maxY=segments.reduce((m,s)=>Math.max(m,s.p2.world.y),0);
-  applyZones();placeSprites();
+  applyZones();
+  for(const [a,b,tag] of LEVEL.tags||[])for(let i=a;i<b&&i<N;i++){const sg=segments[i];
+    if(tag==='bank'){sg.bank=true;const d=Math.floor(i/RUMBLE)%2;sg.col.road=d?'#9a968e':'#a29e96';sg.col.lane=null}else sg[tag]=true}
+  placeSprites();
 }
 function applyZones(){
   zoneMarks.sort((a,b)=>a[0]-b[0]);const BLEND=70,M=zoneMarks.length,first=zoneMarks[0][1];
@@ -516,7 +553,7 @@ function applyZones(){
     s.za=za;s.zb=zb;s.zt=Math.min(1,t);
     const A=ZONES[za],B=ZONES[zb],d=Math.floor(i/RUMBLE)%2;t=s.zt;
     s.col={road:rgb(mix(A.roadC[d],B.roadC[d],t)),grass:rgb(mix(A.grassC[d],B.grassC[d],t)),rumble:rgb(mix(A.rumbleC[d],B.rumbleC[d],t)),
-           lane:d?null:rgb(mix(A.laneC,B.laneC,t)),fog:rgb(mix(A.fogC,B.fogC,t)),dust:mix(A.grassC[0],B.grassC[0],t)};
+           lane:d||A.noLane?null:rgb(mix(A.laneC,B.laneC,t)),edge:A.noLane,fog:rgb(mix(A.fogC,B.fogC,t)),dust:mix(A.grassC[0],B.grassC[0],t)};
   }
 }
 const segY=z=>{const s=segAt(z),p=(z%SEG)/SEG;return lerp(s.p1.world.y,s.p2.world.y,p)};
@@ -825,12 +862,13 @@ function placeArtSprites(){ // scenery from the Coastal Chase art pack
   const add=(i,src,off)=>segments[mod(i,N)].sprites.push({src,off});
   const put=(i,id,sd,gap,scale=1.25)=>{const sp=artSprite(id,scale,sd<0&&MIRRORABLE.has(id));add(i,sp,sd*(gap+sp.worldW/ROAD_W*.5));return sp};
   const adAt=(i,sd)=>{const sp=adSprite(ad++%ADS.SLOTS);add(i,sp,sd*(1.3+sp.worldW/ROAD_W*.5))};
-  for(let i=6;i<46;i+=5){put(i,'circuit/tire-wall',-1,1.15,1);put(i,'circuit/tire-wall',1,1.15,1)}
+  if(segments[0].za===5&&ART.catalog['greenhell/grandstand']){for(let i=-30;i<40;i+=14){put(i,'greenhell/grandstand',-1,1.5,1);put(i+7,'greenhell/grandstand',1,1.5,1)}}
+  else for(let i=6;i<46;i+=5){put(i,'circuit/tire-wall',-1,1.15,1);put(i,'circuit/tire-wall',1,1.15,1)}
   put(2,'circuit/cone-pair',-1,1.05,1);put(2,'circuit/cone-pair',1,1.05,1);put(N-12,'circuit/striped-barrier',-1,1.1,1);put(N-12,'circuit/striped-barrier',1,1.1,1);
   adAt(16,-1);adAt(16,1);adAt(90,1);                             // in full view from the starting grid
   for(let i=48;i<N-6;i++){
     const s=segments[i],z=s.zt>.5?s.zb:s.za,c=s.curve;
-    if(Math.abs(c)>=3.5&&!s.drop&&i%7===0)put(i,c>0?'circuit/chevron-right':'circuit/chevron-left',c>0?-1:1,1.15,1);  // chevrons on the outside of hard bends
+    if(Math.abs(c)>=3.5&&!s.drop&&z!==5&&i%7===0)put(i,c>0?'circuit/chevron-right':'circuit/chevron-left',c>0?-1:1,1.15,1);  // chevrons on the outside of hard bends
     if(z===0){
       if(i%8===0){put(i,'coast/wind-palm',-1,1.2+R()*.3);if(R()<.85)put(i,'coast/wind-palm',1,1.2+R()*.3)}
       if(i%6===3&&R()<.5)put(i,'coast/wind-palm',side(),2.6+R()*3);
@@ -853,6 +891,24 @@ function placeArtSprites(){ // scenery from the Coastal Chase art pack
       if(i%110===55)put(i,'city/bolt-tower',side(),2.2,1.4);
       if(i%260===130)put(i,'city/pier-wheel',side(),3.6,1.7);
       if(i%90===45)adAt(i,side());
+    }else if(z===5){
+      s.rails=true;const GH=ART.catalog['greenhell/spruce-spire'];
+      if(!GH){if(i%4===0){add(i,pick(SPR.pine,R),-(1.5+R()*2));add(i,pick(SPR.pine,R),1.5+R()*2)}continue}
+      if(i%3===0)put(i,pick(['greenhell/spruce-spire','greenhell/spruce-broad','greenhell/spruce-broken','greenhell/spruce-spire'],R),side(),1.55+R()*2.2,.9);
+      if(i%4===2)put(i,pick(['greenhell/spruce-spire','greenhell/spruce-broad'],R),side(),3.4+R()*3,1);
+      if(i%22===11)put(i,'greenhell/forest-edge',side(),3.2+R()*1.5,1);
+      const near=k=>{for(let j=i;j<i+k;j++){const c2=segments[mod(j,N)].curve;if(Math.abs(c2)>=5)return c2}return 0},hc=near(40);
+      if(hc&&i%9===0)put(i,hc>0?'greenhell/warning-right':'greenhell/warning-left',hc>0?-1:1,1.4,1);
+      if(s.bridge)add(i,artSprite('greenhell/stone-bridge',1.15,false),0);
+      if(s.mist){for(let j=10;j<=70;j+=5)add(i+j,artSprite('greenhell/ground-fog',1.7,false),(R()-.5)*1.6)}   // mist pooled in the dip
+      if(i%400===200){const sd=side();put(i,'greenhell/marshal-hut',sd,1.45,1);const m=artSprite('greenhell/marshal-raise',1,false);m.alt=artSprite('greenhell/marshal-sweep',1,false);add(i+2,m,sd*1.38)}
+      const crowd=Math.abs(segments[mod(i+30,N)].p2.world.y-segments[mod(i+30,N)].p1.world.y)>45||s.bank;   // fans gather at crests and the carousel
+      if(crowd&&i%14===0)put(i,pick(['greenhell/crowd-fence-a','greenhell/crowd-fence-b'],R),side(),1.45,1);
+      if(i%170===85)put(i,pick(['greenhell/camp-bank','greenhell/awning-camper'],R),side(),1.7,1);
+      if(i%260===130)put(i,'greenhell/rock-cutting',side(),1.5,1);
+      if(i%600===300)put(i,'greenhell/hilltop-ruin',side(),7,2.2);
+      if(i===Math.round(N*7/20.8))put(i,'greenhell/marker-7',1,1.4,1.2);
+      if(i%350===175)adAt(i,side());
     }else{
       const trees=z===4?SPR.snowPine:SPR.pine;
       if(s.drop){const ins=-s.drop;s.wall=Math.floor(i/80)%3!==2?ins:0;if(!s.wall&&i%4===0)add(i,pick(trees,R),ins*(1.4+R()*1.8))}
@@ -904,8 +960,11 @@ function updateLocal(r,dt,inp,running){
   const nitroOn=inp.nitro&&r.nitro>.02; r.boost=nitroOn;
   const top=MAXV*(nitroOn?1.32:1)*(r.draft?1.04:1);
   const dx=dt*2*Math.min(1,sp);
-  r.x-=dx*Math.min(1.2,sp)*seg.curve*CENTRIFUGAL;
-  r.x+=dx*inp.steer*1.35; r.st=inp.steer;
+  r.x-=dx*Math.min(1.2,sp)*seg.curve*CENTRIFUGAL*(seg.bank?.35:1);         // banking holds you in
+  const slope=(seg.p2.world.y-seg.p1.world.y)/SEG;
+  if(r.prevSeg!==seg.index){if(r.prevSlope!=null&&r.prevSlope-slope>.06&&sp>.6&&!(r.air>0)){r.airMax=r.air=.22+.35*Math.min(1,(r.prevSlope-slope)*3)*sp}r.prevSlope=slope;r.prevSeg=seg.index}
+  const grip=r.air>0?.2:1;if(r.air>0){r.air-=dt;if(r.air<=0)fx.land(r)}
+  r.x+=dx*inp.steer*1.35*grip; r.st=inp.steer;
   if(inp.brake>0) r.v-=BRAKE*inp.brake*dt;
   else if(inp.throttle>0){if(r.v<top)r.v+=ACCEL*inp.throttle*(1-.6*clamp(r.v/top,0,1))*(nitroOn?1.9:1)*dt}
   else r.v-=DECEL*dt;
@@ -913,6 +972,7 @@ function updateLocal(r,dt,inp,running){
   if(Math.abs(r.x)>1&&r.v>OFF_LIMIT) r.v-=OFF_DECEL*dt*(.6+.4*Math.min(1,Math.abs(r.x)-1));
   r.x=clamp(r.x,-2.5,2.5); r.v=clamp(r.v,0,MAXV*1.4);
   if(seg.drop&&r.x*seg.drop>1.05){r.x=1.05*seg.drop;scrape(r,dt,seg.drop)}       // guard rail over the drop
+  if(seg.rails&&Math.abs(r.x)>1.05){const sd=Math.sign(r.x);r.x=1.05*sd;scrape(r,dt,sd)}   // steel barriers both sides
   if(seg.wall&&r.x*seg.wall>1.1){r.x=1.1*seg.wall;scrape(r,dt,seg.wall)}          // cliff wall
   r.nitro=nitroOn?Math.max(0,r.nitro-.3*dt):Math.min(1,r.nitro+.012*dt);
   r.d+=r.v*dt;
@@ -955,7 +1015,7 @@ function updateBot(r,dt,running){
   r.hitCD=Math.max(0,r.hitCD-dt);
   if(!running){r.v=0;return}
   const z=mod(r.d,L), seg=segAt(z), ac=Math.abs(seg.curve);
-  let target=MAXV*r.skill; if(ac>2)target*=1-(ac-2)*.035;
+  let target=MAXV*r.skill; if(ac>2&&!seg.bank)target*=1-(ac-2)*.035;
   if(race.rubber!=null&&!r.local)target*=clamp(1+(race.rubber-r.d)/30000,.88,1.08);
   r.boostT=Math.max(0,r.boostT-dt);
   if(r.boostT<=0&&r.nitro>.55&&ac<1&&Math.random()<dt*.35)r.boostT=1.6+Math.random();
@@ -970,7 +1030,7 @@ function updateBot(r,dt,running){
   for(const t of race.traffic){const dz=sdz(t.z,z);if(dz>-CAR_LEN*.5&&dz<CAR_LEN&&Math.abs(t.x-r.x)<t.w*.5+CAR_HALF&&r.v>t.v){r.v=t.v*.8;r.d-=Math.max(0,CAR_LEN-dz)*.3}}
   for(const o of race.racers){if(o===r||o.gone)continue;const dz=sdz(mod(o.d,L),z),dxx=o.x-r.x;
     if(Math.abs(dz)<CAR_LEN&&Math.abs(dxx)<CAR_HALF*2){r.x-=Math.sign(dxx||.01)*(CAR_HALF*2-Math.abs(dxx))*.4;if(dz>0&&r.v>o.v)r.v=lerp(r.v,o.v,.3)}}
-  r.x=clamp(r.x,seg.drop||seg.wall?-1:-1.1,seg.drop||seg.wall?1:1.1);
+  r.x=clamp(r.x,seg.drop||seg.wall||seg.rails?-1:-1.1,seg.drop||seg.wall||seg.rails?1:1.1);
   r.d+=r.v*dt;
 }
 function updateRemote(r,dt,now){
@@ -1195,7 +1255,9 @@ function drawSegment(seg){
   poly(x1-w1,y1,x1+w1,y1,x2+w2,y2,x2-w2,y2,c.road);
   if(seg.index===0){const cols=14;for(let row=0;row<2;row++){const ya=lerp(y1,y2,row/2),yb=lerp(y1,y2,(row+1)/2),xa=lerp(x1,x2,row/2),xb=lerp(x1,x2,(row+1)/2),wa=lerp(w1,w2,row/2),wb=lerp(w1,w2,(row+1)/2);
       for(let k=0;k<cols;k++)poly(xa-wa+2*wa*k/cols,ya,xa-wa+2*wa*(k+1)/cols,ya,xb-wb+2*wb*(k+1)/cols,yb,xb-wb+2*wb*k/cols,yb,(row+k)%2?'#111':'#f4f4f4')}}
-  else if(c.lane){const l1=w1/32,l2=w2/32;let lx1=x1-w1+w1*2/LANES,lx2=x2-w2+w2*2/LANES;
+  if(seg.bank){for(let k=1;k<4;k++){const f=-1+k*.5;poly(x1+f*w1-w1/90,y1,x1+f*w1+w1/90,y1,x2+f*w2+w2/90,y2,x2+f*w2-w2/90,y2,'#6e6c68')}}       // concrete slabs
+  if(c.edge){const e1=w1*.9,e2=w2*.9,t1=w1/45,t2=w2/45;poly(x1-e1,y1,x1-e1+t1,y1,x2-e2+t2,y2,x2-e2,y2,'#ececec');poly(x1+e1-t1,y1,x1+e1,y1,x2+e2,y2,x2+e2-t2,y2,'#ececec')}
+  if(c.lane&&seg.index!==0){const l1=w1/32,l2=w2/32;let lx1=x1-w1+w1*2/LANES,lx2=x2-w2+w2*2/LANES;
     for(let l=1;l<LANES;l++){poly(lx1-l1/2,y1,lx1+l1/2,y1,lx2+l2/2,y2,lx2-l2/2,y2,c.lane);lx1+=w1*2/LANES;lx2+=w2*2/LANES}}
   if(seg.fog>.01){ctx.globalAlpha=seg.fog;if(dp)poly(ex,y1,e1,y1,e2,y2,ex,y2,c.fog);else{ctx.fillStyle=c.fog;ctx.fillRect(0,y2,CW,y1-y2)}ctx.globalAlpha=1}
 }
@@ -1356,13 +1418,21 @@ function bgMountain(off,skyLow,z){
   if(cl>0){ctx.fillStyle=`rgba(255,255,255,${.85*cl})`;for(let i=0;i<16;i++){const x=mod(hash(i+7)*CW*2.4-off*CW*2,CW*1.4)-CW*.2,y=HZ+K*(.02+hash(i+77)*.13),s=K*(.05+hash(i+5)*.06);ctx.beginPath();ctx.ellipse(x,y,s*2.4,s*.5,0,0,7);ctx.fill()}}
   if(LEVEL&&LEVEL.spiral){lowerTiers(dep);drawPeak()}
 }
+function bgGreenHell(off){
+  if(!ART||!ART.catalog['greenhell/far-misty-hills']){ridge(LAYERS.alpsMid,off*.5,HZ+1,K*.2,'#41694a');return}
+  const rw=Math.max(HZ*4,CW*.6),h=rw/4;
+  for(const [id,f] of [['far-misty-hills',.12],['mid-castle-ridge',.32],['near-treeline',.64]]){
+    const img=ART.get('greenhell/'+id),o=mod(off*rw*f*6,rw);
+    for(let x=-o;x<CW;x+=rw)ctx.drawImage(img,x,HZ-h+1,rw+1,h)}
+  setSun(CW*.5,HZ-h*.55);
+}
 function drawBackground(seg){
   const Z=ZONES.length,w=new Array(Z).fill(0);w[seg.za]+=1-seg.zt;w[seg.zb]+=seg.zt;
   const sky=[0,1,2].map(j=>{let c=[0,0,0];for(let z=0;z<Z;z++)if(w[z])c=c.map((v,i)=>v+ZONES[z].skyC[j][i]*w[z]);return rgb(c)});
   const gr=ctx.createLinearGradient(0,0,0,HZ);gr.addColorStop(0,sky[0]);gr.addColorStop(.62,sky[1]);gr.addColorStop(1,sky[2]);
   ctx.fillStyle=gr;ctx.fillRect(0,0,CW,HZ+1);ctx.fillStyle=seg.col.fog;ctx.fillRect(0,HZ,CW,CH-HZ);
   bloomK=0;sunA=0;sunW=0;for(let z=0;z<Z;z++)bloomK+=ZONES[z].bloom*w[z];
-  const fns=[bgCoast,bgCanyon,bgCity,bgMountain,bgMountain];
+  const fns=[bgCoast,bgCanyon,bgCity,bgMountain,bgMountain,bgGreenHell];
   if(w[3]>.01&&w[4]>.01){w[4]+=w[3];w[3]=0}           // both mountain zones share one backdrop
   for(let z=0;z<Z;z++)if(w[z]>.01){ctx.globalAlpha=w[z];fns[z](skyOff,sky[2],z);ctx.globalAlpha=1}
 }
@@ -1373,6 +1443,7 @@ const fx={crash(r,kind){if(r!==race.cam)return;shake=Math.max(shake,kind==='car'
     for(let i=0;i<16;i++)emit(CW/2+(Math.random()-.5)*K*.4,CH-K*.25,(Math.random()-.5)*K*2.4,-Math.random()*K*1.6,.45,2,'#fff',0,'spark');
     sfx.crash();vibrate(kind==='car'?50:90)},
   bump(r){if(r!==race.cam)return;shake=Math.max(shake,4);sfx.bump();vibrate(20)},
+  land(r){if(r!==race.cam)return;shake=Math.max(shake,7);sfx.bump();vibrate(35);for(let i=0;i<10;i++)emit(CW/2+(Math.random()-.5)*K*.6,CH-4,(Math.random()-.5)*K*1.2,-Math.random()*K*.6,.4,2,'#fff',0,'spark')},
   scrape(r,side){if(r!==race.cam)return;shake=Math.max(shake,3);sfx.bump();vibrate(12);
     for(let i=0;i<7;i++)emit(CW/2+side*K*.42,CH-K*.12,side*K*(.2+Math.random()*.6),-Math.random()*K*1.2,.35,2,'#fff',0,'spark')}};
 function drawParticles(dt){
@@ -1384,7 +1455,8 @@ function drawParticles(dt){
 function drawHero(r,seg,sp,dt){
   const img=carSprite(r.liv,r.st),w=img.worldW/CAM_H*K,h=w*img.height/img.width,off=Math.abs(r.x)>1;
   const bounce=sp>.02?(Math.random()-.5)*(off?5:1.1)*(CH/540)*Math.min(1,sp*1.5):0;
-  const cx=CW/2,by=CH-CH*.008+bounce;
+  const lift=r.air>0&&r.airMax?Math.sin(Math.PI*clamp(1-r.air/r.airMax,0,1))*K*.09:0;
+  const cx=CW/2,by=CH-CH*.008+bounce-lift;
   ctx.save();ctx.translate(cx,by);ctx.rotate((r.st||0)*.03);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,-w/2,-h,w,h);
   ctx.globalCompositeOperation='lighter';
   const braking=r.local&&lastInput.brake>0&&state==='race', ly=-h*(ART?.3:.318), lr=w*(braking?(ART?.08:.11):(ART?.025:.045));
@@ -1430,7 +1502,8 @@ function render(dt){
     if(seg.p1.camera.z>DEPTH){
       if(seg.wall)drawWall(seg,seg.wall,alpha);
       if(seg.drop)drawRail(seg,seg.drop,alpha);
-      for(const sp2 of seg.sprites){const s=seg.p1.screen.scale,an=sp2.src.anchor;drawSprite(sp2.src,s,seg.p1.screen.x+s*sp2.off*ROAD_W*K,seg.p1.screen.y,an?-an[0]:sp2.off<0?-1:0,an?-an[1]:-1,seg.clip,alpha)}
+      if(seg.rails){drawRail(seg,-1,alpha);drawRail(seg,1,alpha)}
+      for(const sp2 of seg.sprites){const s=seg.p1.screen.scale,an=sp2.src.anchor,src=sp2.src.alt&&Math.floor(frameT*3)%2?sp2.src.alt:sp2.src;drawSprite(src,s,seg.p1.screen.x+s*sp2.off*ROAD_W*K,seg.p1.screen.y,an?-an[0]:sp2.off<0?-1:0,an?-an[1]:-1,seg.clip,alpha)}
       if(seg.cars.length>1)seg.cars.sort((a,b)=>sdz(b.z,a.z)>0?1:-1);
       for(const c of seg.cars){const pct=clamp((c.z-seg.p1.world.z)/SEG,0,1),s=lerp(seg.p1.screen.scale,seg.p2.screen.scale,pct);
         const an=c.src.anchor,rect=drawSprite(c.src,s,lerp(seg.p1.screen.x,seg.p2.screen.x,pct)+s*c.x*ROAD_W*K,lerp(seg.p1.screen.y,seg.p2.screen.y,pct),an?-an[0]:-.5,an?-an[1]:-1,seg.clip,alpha);
@@ -1513,7 +1586,7 @@ $('#nameInput2').value=$('#nameInput').value;
 $('#codeInput').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)});
 $('#optLevel').innerHTML=LEVELS.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
 ['optLevel','optLaps','optTraffic','optBots'].forEach(id=>$('#'+id).addEventListener('change',e=>{if(net.role!=='host')return;
-  const k={optLevel:'level',optLaps:'laps',optTraffic:'traffic',optBots:'bots'}[id];net.settings[k]=k==='level'?e.target.value:+e.target.value;net.broadcastLobby()}));
+  const k={optLevel:'level',optLaps:'laps',optTraffic:'traffic',optBots:'bots'}[id];net.settings[k]=k==='level'?e.target.value:+e.target.value;if(k==='level'){const lv=levelById(e.target.value);net.settings.laps=lv.laps||3;net.settings.traffic=lv.circuit?0:net.settings.traffic}net.broadcastLobby()}));
 
 function startAttract(){
   const ents=[0,1,2,3,4,5].map(i=>({id:'a'+i,name:BOT_NAMES[i],liv:(i+2)%8,bot:true,skill:.9+i*.012}));
@@ -1539,7 +1612,7 @@ function makeThumbs(){ // real in-game snapshots of every track for the select s
 function renderTracks(){
   makeThumbs();
   $('#trackGrid').innerHTML=LEVELS.map(l=>{const b=store.get('best_'+l.id,null);
-    return `<button class="tcard${l.spiral?' new':''}" data-level="${l.id}"><img src="${l.thumb}" alt=""><b>${l.name}</b><span>${l.desc}</span><em>${b?'RECORD '+fmt(b):'NO RECORD YET'}</em></button>`}).join('');
+    return `<button class="tcard${l.id==='greenhell'?' new':''}" data-level="${l.id}"><img src="${l.thumb}" alt=""><b>${l.name}</b><span>${l.desc}</span><em>${(l.laps||3)} LAPS · ${b?'RECORD '+fmt(b):'NO RECORD YET'}</em></button>`}).join('');
 }
 function startSolo(level){
   level=level||(race&&race.level)||store.get('lastLevel','tour');store.set('lastLevel',level);
@@ -1547,7 +1620,7 @@ function startSolo(level){
   const ents=[0,1,2,3,4].map(i=>({id:'bot'+i,name:BOT_NAMES[i],liv:botLiv[i],bot:true,skill:[.93,.945,.955,.965,.975][i]}));
   ents.unshift({id:'me',name:myName(),liv:myCar,local:true});
   ents.reverse(); // player starts at the back: chase them down
-  beginRace({mode:'solo',level,laps:3,traffic:levelById(level).traffic,seed:(Math.random()*2**31)|0,entrants:ents});
+  beginRace({mode:'solo',level,laps:levelById(level).laps||3,traffic:levelById(level).traffic,seed:(Math.random()*2**31)|0,entrants:ents});
 }
 function showResults(list){
   if(!race)return;state='results';setHUD(false);show('sResults');
@@ -1821,7 +1894,7 @@ startAttract();
 const jp=new URLSearchParams(location.search).get('join');
 if(jp){$('#codeInput').value=jp.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);show('sJoin');setStatus('#joinStatus','You\'ve been invited to race! Pick a driver name and tap JOIN.')}
 else show('sTitle');
-window.__cc={levelById,buildTrack,get LEVEL(){return LEVEL},get race(){return race},get state(){return state},act,net,keys,settings,get L(){return L},get N(){return N}};
+window.__cc={levelById,buildTrack,get segs(){return segments},get LEVEL(){return LEVEL},get race(){return race},get state(){return state},act,net,keys,settings,get L(){return L},get N(){return N}};
 requestAnimationFrame(frame);
 })();
 </script>

@@ -48,17 +48,31 @@ You can have up to 6 human drivers and 8 cars in total. When a race ends, the ho
 
 ## Tracks
 
+There are 6 tracks.
+
 | Track | What it's like |
 |---|---|
 | **Sunset Coast** | Beach boulevard with fast sweepers and palms |
 | **Red Canyon** | Desert switchbacks and blind crests under a synthwave sun |
 | **Neon City** | Midnight streets, long straights, heavy traffic |
 | **Summit Spiral** *(new)* | Spiral up the mountain, cross the snowy summit, then spiral back down |
+| **Green Hell** *(new)* | An original forest ring inspired by the classic German circuit. One lap is 2–3× any other track; 2 laps by default |
 | **Grand Tour** | Coast, canyon and city in one long lap |
 
 On Summit Spiral you drive on a ledge, with a cliff wall on the inside and a guard-railed drop on the outside. Rivals who aren't on your stretch of road still show up: cars above you appear on the spiral road wrapped around the peak, and cars below appear on the switchbacks in the valley, each with a name tag and a glow in their team colour.
 
 In **Solo**, you pick a track from cards showing live in-game previews, then race 3 laps against 5 AI rivals. Each track keeps its own record. In multiplayer, the host chooses the track in the lobby.
+
+## Green Hell
+
+A pure race circuit: there is no road traffic, and steel barriers line both sides for the whole lap, so you scrape along them instead of running wide.
+- **Five blind crests** where the car jumps. Steering goes light in the air and you feel the landing.
+- **Two banked concrete carousels:** the banking holds you in, so you can carry far more speed than on a flat corner.
+- **Three stone bridges, mist in the forest dips,** and a misty morning horizon with a castle on the ridge.
+- **Spectators** crowd the fences at the crests and carousels. There are campsites, marshal huts with marshals waving yellow flags, and warning arrows before every hard corner.
+- **A long back straight** for slipstream and N₂O battles before the final chicane.
+
+In the lobby, picking Green Hell sets 2 laps and turns traffic off automatically. The host can still change both.
 
 ## The HD-2D look
 
@@ -103,7 +117,7 @@ The tracks have billboards that say **YOUR AD HERE**: two face the starting grid
 
 ## Art credits
 
-The cars, traffic, roadside scenery, chevrons, barriers, tire walls, cones and start gantry come from the **Coastal Chase vehicle and roadside art pack** (`coastal-chase-art.js`, loaded from its own file). The mountain pines, flags, city tower blocks and canyon rocks are generated in code. If `coastal-chase-art.js` is missing, the game falls back to its built-in art.
+The cars, traffic, roadside scenery, chevrons, barriers, tire walls, cones and start gantry come from the **Coastal Chase vehicle and roadside art pack**, and the forest, bridges, marshals, spectators and horizon on Green Hell come from the **Green Hell art pack** (`coastal-chase-art.js`, loaded from its own file). The mountain pines, flags, city tower blocks and canyon rocks are generated in code. If `coastal-chase-art.js` is missing, the game falls back to its built-in art.
 
 ## Tweaking
 
