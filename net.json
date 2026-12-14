@@ -1,0 +1,6 @@
+{
+  "_help": "Optional. Paste your free Open Relay (Metered) TURN link below so friends on cell data can join. See README > Multiplayer > Relay.",
+  "turnCredentialsUrl": "",
+  "iceServers": [],
+  "peerServer": null
+}

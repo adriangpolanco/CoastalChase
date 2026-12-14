@@ -7,7 +7,7 @@ The whole game is one `index.html` file: no build step and no dependencies to in
 ## Deploy to GitHub Pages
 
 1. Create a new **public** repo, for example `coastal-chase`.
-2. Upload all the files, **including the `art` folder** (`index.html`, `coastal-chase-art.js`, `ads.json`, `manifest.webmanifest`, the `icon-*.png`, `apple-touch-icon.png` and `favicon.png` images, and `README.md`) to the repo root. On a phone, use **Add file → Upload files** on github.com.
+2. Upload all the files, **including the `art` folder** (`index.html`, `coastal-chase-art.js`, `ads.json`, `net.json`, `manifest.webmanifest`, the `icon-*.png`, `apple-touch-icon.png` and `favicon.png` images, and `README.md`) to the repo root. On a phone, use **Add file → Upload files** on github.com.
 3. Go to **Settings → Pages**. Set *Source* to **Deploy from a branch**, set *Branch* to `main` and `/ (root)`, then tap **Save**.
 4. After about a minute the game is live at `https://<your-username>.github.io/coastal-chase/`
 
@@ -16,7 +16,7 @@ Tip: open that URL on your phone and choose **Add to Home Screen**. The game the
 ## Playing with friends
 
 1. Tap **HOST**. You get a code like `K7QP`.
-2. Tap **💬 TEXT INVITE**. Your messaging app opens with the code and a link already filled in. **SHARE LINK** opens the share sheet, or copies the link on desktop.
+2. Tap **💬 TEXT INVITE**. The share sheet opens with the code and a link already filled in. After you send it, **come back to the game and leave it on screen**. **SHARE LINK** opens the share sheet, or copies the link on desktop.
 3. A friend who taps the link lands on the Join screen with the code filled in. They pick a name and tap **JOIN**. Friends can also open the site and type the code.
 4. The host picks the laps (1, 2, 3 or 5), the traffic level and 0–4 AI rivals, then taps **START RACE**.
 
@@ -29,10 +29,15 @@ You can have up to 6 human drivers and 8 cars in total. When a race ends, the ho
 - The connection is a star: each guest sends its own car's state to the host 15 times a second. The host relays everyone's state, runs the AI rivals and decides the final results. Traffic is deterministic, so it is the same on every phone without being sent over the network.
 - Codes leave out vowels and characters that are easy to confuse (`0/O`, `1/I`), so a random code can't spell a word.
 
-**Limitations to know about**
-- The host has to keep the game open and on screen. Phone browsers pause tabs that are in the background.
-- Some strict networks (certain carriers, corporate Wi-Fi) block direct WebRTC connections. PeerJS's default setup includes public relay servers. If friends still can't connect, add your own TURN server in the `new Peer(...)` options in `index.html`.
-- The public PeerJS server is free and has no uptime guarantee. To run your own, see `peerjs-server`.
+**If friends can't join**
+- **The host has to keep the game on screen.** Phones pause the browser while you're in Messages, so the room goes quiet. Now when the host comes back, the room reconnects with the same code. A friend who taps JOIN keeps trying for 30 seconds while they wait.
+- **Cell data needs a relay (TURN) server.** Most phone carriers block direct phone-to-phone links. Without a relay, it usually only works when everyone is on Wi-Fi. If the join screen says *"Found room … but couldn't link the phones"*, this is the cause. To fix it for free:
+  1. Sign up at **metered.ca** (the free Open Relay plan; no card needed).
+  2. In the dashboard, create an app and copy its **TURN credentials API link**. It looks like `https://YOURAPP.metered.live/api/v1/turn/credentials?apiKey=…`
+  3. Paste it into `net.json` as `"turnCredentialsUrl"`, then upload `net.json` to the repo. Nothing else needs to change.
+
+  You can also list your own servers under `"iceServers"`. When a relay is set up, the lobby stops showing the "may need Wi-Fi" hint.
+- **The matchmaking server.** The public PeerJS server is free and has no uptime guarantee. To use your own, put `{"host":"…","port":443,"path":"/","secure":true}` in `net.json` as `"peerServer"`.
 
 ## Controls
 
@@ -48,7 +53,7 @@ You can have up to 6 human drivers and 8 cars in total. When a race ends, the ho
 
 ## Tracks
 
-There are 8 tracks.
+There are 9 tracks.
 
 | Track | What it's like |
 |---|---|
@@ -59,6 +64,7 @@ There are 8 tracks.
 | **Green Hell** *(new)* | An original forest ring inspired by the classic German circuit. One lap is 2–3× any other track; 2 laps by default |
 | **SBA** *(new)* | An original Ardennes circuit that follows the classic Belgian lap. The weather is random, and rain means less grip |
 | **The Big Easy** *(new)* | A New Orleans-inspired night race: the Quarter, the riverfront, a river bridge and the bayou |
+| **Boriken** *(new)* | A Puerto Rico-inspired race: Old San Juan, the beachfront strip and the El Yunque rainforest, set to a reggaeton beat |
 | **Grand Tour** | Coast, canyon and city in one long lap |
 
 On Summit Spiral you drive on a ledge, with a cliff wall on the inside and a guard-railed drop on the outside. Rivals who aren't on your stretch of road still show up: cars above you appear on the spiral road wrapped around the peak, and cars below appear on the switchbacks in the valley, each with a name tag and a glow in their team colour.
@@ -103,6 +109,15 @@ A night street race:
 - **The bayou causeway:** moss-hung cypress, gators on logs, fireflies and drifting swamp mist.
 - **The finish:** back past the cemetery gates to the line.
 
+## Boriken
+
+A Puerto Rico-inspired lap:
+- **Viejo San Juan:** the start runs along the green lawn under El Morro's fortress walls and garitas (sentry boxes). Then the road climbs and drops through the colonial grid, on blue adoquín cobblestones. The houses come in red, orange, blue, green, yellow and pink, with iron balconies, street lamps and power lines. Crowds wave Puerto Rican flags.
+- **La Costa:** the beachfront strip, with condo towers on one side and beach umbrellas and palms on the other. There are food kiosks and the "Bosque Nacional El Yunque" sign.
+- **El Yunque:** switchbacks climb through the rainforest. You'll see tree ferns, bamboo, flame trees and a cotorra (Puerto Rican parrot), with rain showers overhead and the Caribbean below. At the summit is the stone lookout tower. Then you go back down to the coast.
+- **Traffic:** 1990s Corolla-style sedans and a wagon, a blue hatchback, an old tuned E30-style coupe, a winged purple tuner and a beach van.
+- **Music:** a reggaeton (dembow) beat.
+
 ## The HD-2D look
 
 The look mixes pixel-art sprites with modern lighting:
@@ -146,7 +161,7 @@ The tracks have billboards that say **YOUR AD HERE**: two face the starting grid
 
 ## Art credits
 
-The cars, traffic, roadside scenery, chevrons, barriers, tire walls, cones and start gantry come from the **Coastal Chase vehicle and roadside art pack**, and the forest, bridges, marshals, spectators and horizon on Green Hell come from the **Green Hell art pack** (`coastal-chase-art.js`, loaded from its own file). The mountain pines, flags, city tower blocks and canyon rocks are generated in code. If `coastal-chase-art.js` is missing, the game falls back to its built-in art.
+The cars, traffic, roadside scenery, chevrons, barriers, tire walls, cones and start gantry come from the **Coastal Chase vehicle and roadside art pack**, the forest, bridges, marshals, spectators and horizon on Green Hell come from the **Green Hell art pack**, and SBA, The Big Easy and Boriken use their own art sets (the `art` folder) (`coastal-chase-art.js`, loaded from its own file). The mountain pines, flags, city tower blocks and canyon rocks are generated in code. If `coastal-chase-art.js` is missing, the game falls back to its built-in art.
 
 ## Tweaking
 

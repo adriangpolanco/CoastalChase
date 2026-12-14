@@ -455,7 +455,10 @@ const ZONES=[
  {name:'THE BIG EASY',sky:['#181248','#462d5c','#933973'],fog:'#2a1840',grass:['#3b3442','#342e3b'],road:['#2b2934','#26242e'],rumble:['#8a3ff7','#ffcf3d'],lane:'#ffcf3d',bloom:.5,mote:'beads'},
  {name:'BAYOU',       sky:['#181248','#462d5c','#933973'],fog:'#1d2a2c',grass:['#173a35','#14332f'],road:['#2e2f35','#2a2b30'],rumble:['#e6e6e6','#3b7b45'],lane:'#e6e6e6',bloom:.42,mote:'firefly'},
  {name:'SBA',         sky:['#65a6b9','#8cb4b2','#c9d6b4'],fog:'#d6e2d6',grass:['#4f8f3f','#478536'],road:['#4c4f57','#474a52'],rumble:['#f2f2f2','#d42828'],lane:'#f2f2f2',noLane:true,bloom:.2,mote:'dust'},
- {name:'SBA RAIN',    sky:['#394659','#5a6876','#8a979b'],fog:'#9aa6aa',grass:['#3e6e37','#386530'],road:['#3a3d45','#35383f'],rumble:['#d6d6d6','#a32020'],lane:'#d6d6d6',noLane:true,bloom:.3,mote:'rain'}
+ {name:'SBA RAIN',    sky:['#394659','#5a6876','#8a979b'],fog:'#9aa6aa',grass:['#3e6e37','#386530'],road:['#3a3d45','#35383f'],rumble:['#d6d6d6','#a32020'],lane:'#d6d6d6',noLane:true,bloom:.3,mote:'rain'},
+ {name:'VIEJO SAN JUAN',sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#bba98b','#b09e80'],road:['#3e5a78','#39536f'],rumble:['#f4f4f4','#d42828'],lane:'#f4f4f4',bloom:.24,mote:'dust'},  // blue adoquines
+ {name:'LA COSTA',    sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#ead59f','#dfc78b'],road:['#7c7e86','#74767e'],rumble:['#f6f6f6','#1e5bd8'],lane:'#f6f6f6',bloom:.24,mote:'dust'},
+ {name:'EL YUNQUE',   sky:['#5f7f96','#93adb8','#d3e2dc'],fog:'#c9dbd0',grass:['#2f7a34','#286f2d'],road:['#4c4f57','#474a52'],rumble:['#f2f2f2','#2f9a3a'],lane:'#f2f2f2',bloom:.26,mote:'rain'}
 ].map(z=>({...z,skyC:z.sky.map(hex),fogC:hex(z.fog),grassC:z.grass.map(hex),roadC:z.road.map(hex),rumbleC:z.rumble.map(hex),laneC:hex(z.lane)}));
 
 const LIVERIES=[ // car models from the Coastal Chase art pack (+2 recoloured variants); colours drive name tags and the fallback renderer
@@ -502,6 +505,9 @@ const LEVELS=[
   build(T){buildSBA(T)}},
  {id:'bigeasy',name:'THE BIG EASY',desc:'Night race through the Quarter, along the river, over the bridge and out across the bayou.',traffic:2,laps:3,extras:true,isNew:true,
   build(T){buildBigEasy(T)}},
+ {id:'boriken',name:'BORIKEN',desc:'Old San Juan\'s blue cobblestones and fortress walls, the beachfront strip, then up into the El Yunque rainforest and back.',traffic:2,laps:3,extras:true,isNew:true,
+  trafficIds:['boriken/car-corolla','boriken/car-wagon','boriken/car-hatch-blue','boriken/van','boriken/car-e30','boriken/car-tuned','boriken/car-corolla'],music:'dembow',
+  build(T){buildBoriken(T)}},
  {id:'tour',name:'GRAND TOUR',desc:'Coast, canyon and city in one long lap.',traffic:2,
   build(T){const{S,M,LG,E,MD,HD,HL,HM}=T;T.mark(0);T.st(S);T.addRoad(M,M,M,E,0);T.hill(S,HL);T.addRoad(M,LG,M,-MD,0);T.hill(S,-HL);T.sc(MD,S);T.st(S);
     T.mark(1);T.addRoad(M,M,M,HD,HM);T.addRoad(S,M,S,-MD,0);T.hill(M,-HM);T.addRoad(M,M,M,-HD,HL);T.sc(HD,S);T.addRoad(M,S,M,E,-HL);
@@ -569,6 +575,20 @@ function buildBigEasy(T){
   T.mark(6);a=T.len();T.st(M);turn(-HD);T.st(S);turn(HD);T.st(S);area(a,'cemetery');
   T.endY();
 }
+function buildBoriken(T){
+  const{S,M,LG,E,MD,HD,HL}=T,tags=T.tags,area=(a,n)=>tags.push([a,T.len(),n]),turn=c=>addRoad(10,12,10,c,0);
+  T.mark(10);
+  let a=T.len();T.st(M);addRoad(M,LG,M,-E,0);addRoad(S,M,S,MD,0);area(a,'fort');            // the lawn under El Morro's walls
+  turn(HD);T.st(20);turn(-HD);T.hill(S,HL/2);turn(-HD);T.st(M);turn(HD);T.hill(S,-HL/2);turn(HD);T.st(S);   // up and down the old city's grid
+  T.mark(11);addRoad(M,LG,M,E,0);T.st(LG);addRoad(M,M,M,-MD,0);T.st(M);                       // the beachfront strip
+  a=T.len();T.st(30);area(a,'gate');
+  T.mark(12);a=T.len();addPath([[50,HD],[34,-HD],[50,HD],[34,-HD],[40,MD],[30,0]],70);area(a,'climb');  // switchbacks up El Yunque
+  a=T.len();T.st(30);area(a,'summit');
+  addPath([[40,-MD],[34,HD],[50,-HD],[34,HD],[50,-E]],-70);                                    // and back down
+  T.mark(11);addRoad(M,LG,M,-E,0);T.st(M);
+  T.mark(10);turn(-HD);T.st(S);turn(HD);T.st(M);
+  T.endY();
+}
 const levelById=id=>LEVELS.find(l=>l.id===id)||LEVELS[4];
 function buildTrack(id,wet=false){
   LEVEL=levelById(id);LEVEL.wet=!!wet;segments=[];zoneMarks=[];
@@ -581,6 +601,7 @@ function buildTrack(id,wet=false){
   LEVEL.maxY=segments.reduce((m,s)=>Math.max(m,s.p2.world.y),0);
   applyZones();
   for(const [a,b,tag] of LEVEL.tags||[])for(let i=a;i<b&&i<N;i++){const sg=segments[i];
+    if(tag==='fort'){const d=Math.floor(i/RUMBLE)%2;sg.col.grass=d?'#6aa84f':'#62a048';sg.col.dust=[106,168,79]}
     if(tag==='span'||tag==='river'){const d=Math.floor(i/RUMBLE)%2;sg.col.grass=d?'#16244a':'#1a2a52';sg.col.fog='#241a46'}
     if(tag==='bank'){sg.bank=true;const d=Math.floor(i/RUMBLE)%2;sg.col.road=d?'#9a968e':'#a29e96';sg.col.lane=null}else sg[tag]=true}
   placeSprites();
@@ -790,7 +811,7 @@ var ART_HIT={'coast/wind-palm':.14,'coast/lifeguard-hut':.7,'coast/beach-chair':
   'city/midnight-kiosk':.85,'city/bolt-tower':.4,'circuit/chevron-left':.9,'circuit/chevron-right':.9,'circuit/striped-barrier':.95,'circuit/tire-wall':.95,'circuit/cone-pair':.8,'circuit/afterglow-board':.85};
 const ART=window.CoastalChaseArt||null;                 // art pack renderer (coastal-chase-art.js); falls back to built-in art if missing
 const ARTCAT=Object.assign({},ART?ART.catalog:{}), EXTRA_IMG={};
-function artGet(id){return EXTRA_IMG[id]||(ART?ART.get(id):null)}
+function artGet(id){return EXTRA_IMG[id]||(ART&&ART.catalog[id]?ART.get(id):null)}  // null until a loose image has downloaded
 // painted skies and the Big Easy set ship as image files in /art (loaded once at startup)
 const EXTRAS={ // id: [file, worldWidth (car widths), anchorY]
  'sba/far-sunny':['sba/far-hills-sunny.webp'],'sba/mid-sunny':['sba/mid-forest-ridge-sunny.webp'],'sba/near-sunny':['sba/near-tree-line-sunny.webp'],
@@ -802,7 +823,20 @@ const EXTRAS={ // id: [file, worldWidth (car widths), anchorY]
  'bigeasy/float-crown':['bigeasy/float-crown.webp',3.6],'bigeasy/float-mask':['bigeasy/float-mask.webp',3.6],'bigeasy/cemetery-gate':['bigeasy/cemetery-gate.webp',3.4],
  'bigeasy/riverboat':['bigeasy/riverboat.webp',8],'bigeasy/bayou-dock':['bigeasy/bayou-dock.webp',3],'bigeasy/swamp-fog':['bigeasy/swamp-fog.webp',4.5],
  'bigeasy/fireflies':['bigeasy/fireflies.webp',2.4],'bigeasy/live-oak':['bigeasy/live-oak.webp',6],'bigeasy/cypress':['bigeasy/cypress.webp',3],
- 'bigeasy/cypress-lean':['bigeasy/cypress-lean.webp',3.4],'bigeasy/gator-log':['bigeasy/gator-log.webp',2]};
+ 'bigeasy/cypress-lean':['bigeasy/cypress-lean.webp',3.4],'bigeasy/gator-log':['bigeasy/gator-log.webp',2],
+ 'boriken/far':['boriken/far-island.webp'],'boriken/rain-cloud':['boriken/rain-cloud.webp'],
+ 'boriken/fort-wall':['boriken/fort-wall.webp',9],'boriken/garita':['boriken/garita.webp',1.7],'boriken/house-red':['boriken/house-red.webp',5],'boriken/house-orange':['boriken/house-orange.webp',5.4],
+ 'boriken/condo-a':['boriken/condo-a.webp',6],'boriken/condo-b':['boriken/condo-b.webp',8],'boriken/beach':['boriken/beach.webp',15],'boriken/kioskos':['boriken/kioskos.webp',12],
+ 'boriken/palm':['boriken/palm.webp',2.4],'boriken/palm-sway':['boriken/palm-sway.webp',2.1],'boriken/palm-lean':['boriken/palm-lean.webp',3],
+ 'boriken/jungle-palms':['boriken/jungle-palms.webp',5],'boriken/tree-fern':['boriken/tree-fern.webp',4],'boriken/bamboo':['boriken/bamboo.webp',4],'boriken/flame-tree':['boriken/flame-tree.webp',5],
+ 'boriken/parrot':['boriken/parrot.webp',.6],'boriken/parrot-sleep':['boriken/parrot-sleep.webp',.6],'boriken/tower':['boriken/tower.webp',3.4],'boriken/sign':['boriken/sign.webp',3.6],
+ 'boriken/crowd':['boriken/crowd.webp',1.4],'boriken/fan-flag':['boriken/fan-flag.webp',.46],'boriken/fan-clap':['boriken/fan-clap.webp',.42],'boriken/fan-fan':['boriken/fan-fan.webp',.54],  // people sized to the sedans
+ 'boriken/lamp':['boriken/lamp.webp',.4],'boriken/power-lines':['boriken/power-lines.webp',6],'boriken/planter':['boriken/planter.webp',2],'boriken/barrier':['boriken/barrier.webp',2.1],
+ 'boriken/car-corolla':['boriken/car-corolla.webp',.9],'boriken/car-wagon':['boriken/car-wagon.webp',.88],'boriken/car-hatch-blue':['boriken/car-hatch-blue.webp',.92],
+ 'boriken/van':['boriken/van.webp',.95],'boriken/car-e30':['boriken/car-e30.webp',.92],'boriken/car-tuned':['boriken/car-tuned.webp',.98]};
+Object.assign(ART_HIT,{'boriken/fort-wall':.95,'boriken/garita':.8,'boriken/house-red':.95,'boriken/house-orange':.95,'boriken/condo-a':.9,'boriken/condo-b':.9,'boriken/kioskos':.9,
+ 'boriken/palm':.12,'boriken/palm-sway':.12,'boriken/palm-lean':.12,'boriken/jungle-palms':.5,'boriken/tree-fern':.3,'boriken/bamboo':.5,'boriken/flame-tree':.2,'boriken/tower':.7,'boriken/sign':.85,
+ 'boriken/sign-bienvenidos':.85,'boriken/sign-yunque':.85,'boriken/crowd':.8,'boriken/fan-flag':.6,'boriken/fan-clap':.6,'boriken/fan-fan':.6,'boriken/lamp':.25,'boriken/planter':.7,'boriken/barrier':.9});
 Object.assign(ART_HIT,{'bigeasy/creole-townhouse':.95,'bigeasy/jazz-club':.95,'bigeasy/gas-lamp':.2,'bigeasy/streetcar':.9,'bigeasy/streetcar-stop':.8,'bigeasy/brass-band':.8,
  'bigeasy/balcony-crowd':.8,'bigeasy/barrier-crowd':.9,'bigeasy/barrier-bunting':.9,'bigeasy/float-crown':.85,'bigeasy/float-mask':.85,'bigeasy/cemetery-gate':.9,'bigeasy/bayou-dock':.6,
  'bigeasy/live-oak':.15,'bigeasy/cypress':.15,'bigeasy/cypress-lean':.15,'bigeasy/gator-log':.6,
@@ -813,7 +847,15 @@ Object.assign(ART_HIT,{'bigeasy/creole-townhouse':.95,'bigeasy/jazz-club':.95,'b
 let extrasDone=false;
 const extrasReady=Promise.all(Object.entries(EXTRAS).map(([id,[file,ww,ay=.985]])=>new Promise(res=>{const im=new Image();
   im.onload=()=>{const c=mkc(im.naturalWidth,im.naturalHeight);c.getContext('2d').drawImage(im,0,0);EXTRA_IMG[id]=c;if(ww)ARTCAT[id]={worldWidth:ww,anchor:[.5,ay],size:[c.width,c.height]};res()};
-  im.onerror=()=>res();im.src='art/'+file}))).then(()=>{extrasDone=true});
+  im.onerror=()=>res();im.src='art/'+file}))).then(()=>{paintSigns();extrasDone=true});
+function paintSigns(){const base=EXTRA_IMG['boriken/sign'];if(!base)return;
+  for(const [id,l1,l2] of [['boriken/sign-bienvenidos','BIENVENIDOS A','BORIKEN'],['boriken/sign-yunque','BOSQUE NACIONAL','EL YUNQUE']]){
+    const c=mkc(base.width,base.height),g=c.getContext('2d');g.drawImage(base,0,0);const w=c.width,h=c.height;
+    g.save();g.translate(w*.5,h*.4);g.rotate(-.045);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+    const line=(t,y,px)=>{g.font=`900 ${px}px "Arial Black",Impact,sans-serif`;while(g.measureText(t).width>w*.72&&px>8){px-=2;g.font=`900 ${px}px "Arial Black",Impact,sans-serif`}
+      g.lineWidth=px*.22;g.strokeStyle='#2a1406';g.strokeText(t,0,y);g.fillStyle='#ffe7b0';g.fillText(t,0,y)};
+    line(l1,-h*.11,Math.round(h*.11));line(l2,h*.07,Math.round(h*.2));g.restore();
+    EXTRA_IMG[id]=c;ARTCAT[id]={worldWidth:3.6,anchor:[.5,.985],size:[w,h]}}}
 const CAR_FRAME_W=CAR_W/.82;                            // pack frames include transparent padding around the car body
 
 const MIRRORABLE=new Set(['coast/wind-palm','coast/beach-chair','coast/surf-rack','canyon/saguaro','canyon/blue-agave','canyon/twin-buttes','canyon/sandstone-arch']);
@@ -931,6 +973,8 @@ function placeArtSprites(){ // scenery from the Coastal Chase art pack
   const adAt=(i,sd)=>{const sp=adSprite(ad++%ADS.SLOTS);add(i,sp,sd*(1.3+sp.worldW/ROAD_W*.5))};
   if((segments[0].za===8||segments[0].za===9)&&ARTCAT['sba/pit-garages-dry']){const w=segments[0].za===9?'-wet':'-dry';
     for(let i=-48;i<48;i+=9)put(i,'sba/pit-garages'+w,-1,1.45,1);for(let i=-40;i<50;i+=30)put(i,'sba/main-grandstand'+w,1,1.7,1);put(5,'sba/pit-wall-timing-tower'+w,-1,1.08,1)}
+  else if(segments[0].za===10&&ARTCAT['boriken/crowd']){for(let i=-30;i<44;i+=6){put(i,'boriken/barrier',-1,1.06,1);put(i+3,'boriken/barrier',1,1.06,1);put(i+1,'boriken/crowd',-1,1.25,1);put(i+4,'boriken/crowd',1,1.25,1)}
+    put(26,'boriken/sign-bienvenidos',1,2.3,1.2)}
   else if(segments[0].za===5&&ARTCAT['greenhell/grandstand']){for(let i=-30;i<40;i+=14){put(i,'greenhell/grandstand',-1,1.5,1);put(i+7,'greenhell/grandstand',1,1.5,1)}}
   else for(let i=6;i<46;i+=5){put(i,'circuit/tire-wall',-1,1.15,1);put(i,'circuit/tire-wall',1,1.15,1)}
   put(2,'circuit/cone-pair',-1,1.05,1);put(2,'circuit/cone-pair',1,1.05,1);put(N-12,'circuit/striped-barrier',-1,1.1,1);put(N-12,'circuit/striped-barrier',1,1.1,1);
@@ -1005,6 +1049,40 @@ function placeArtSprites(){ // scenery from the Coastal Chase art pack
       if(i%70===35)put(i,'bigeasy/gator-log',side(),1.35,1);
       if(i%90===10)put(i,'bigeasy/bayou-dock',side(),1.4,1);
       if(i%160===80)adAt(i,side());
+    }else if(z>=10&&z<=12){
+      if(!ARTCAT['boriken/palm']){if(i%8===0)add(i,pick(SPR.palm,R),side()*1.6);continue}
+      const palms=['boriken/palm','boriken/palm-sway','boriken/palm-lean'];
+      if(z===10){
+        if(s.fort){if(i%5===0)put(i,'boriken/fort-wall',1,1.25,1);if(i%30===15)put(i,'boriken/garita',1,1.15,1.1);
+          if(i%7===2)put(i,pick(palms,R),-1,1.3+R()*1.5,1);if(i%9===4)put(i,'boriken/lamp',-1,1.05,1);if(i%23===11)put(i,pick(['boriken/fan-flag','boriken/fan-clap','boriken/fan-fan'],R),-1,1.6+R(),1);
+          if(i%110===55)adAt(i,-1);continue}
+        const HUES=[0,0,40,95,170,200,300];
+        if(i%4===0){const sp=artSprite(R()<.5?'boriken/house-red':'boriken/house-orange',1,false,HUES[Math.floor(R()*HUES.length)]);add(i,sp,-(1.5+sp.worldW/ROAD_W*.5))}
+        if(i%4===2){const sp=artSprite(R()<.5?'boriken/house-orange':'boriken/house-red',1,true,HUES[Math.floor(R()*HUES.length)]);add(i,sp,1.5+sp.worldW/ROAD_W*.5)}
+        if(i%6===1){put(i,'boriken/lamp',-1,1.05,1);put(i+3,'boriken/lamp',1,1.05,1)}
+        if(i%22===11)put(i,'boriken/power-lines',side(),1.1,1);
+        if(i%5===3)put(i,R()<.5?'boriken/barrier':'boriken/crowd',side(),1.08,1);
+        if(i%13===6)put(i,'boriken/planter',side(),1.08,1);
+        if(i%120===60)adAt(i,side());
+      }else if(z===11){
+        if(s.gate&&!s._g){for(let k=0;k<30;k++)segments[mod(i+k,N)]._g=1;put(i+10,'boriken/sign-yunque',1,1.3,1.1)}
+        if(i%10===0)put(i,pick(['boriken/condo-a','boriken/condo-b','boriken/condo-a'],R),-1,1.7+R()*.6,1);
+        if(i%10===5&&R()<.15)put(i,'boriken/kioskos',-1,1.4,1);
+        if(i%9===3)put(i,'boriken/beach',1,1.9,1);
+        if(i%5===1)put(i,pick(palms,R),1,1.2+R()*.6,1);
+        if(i%6===4)put(i,pick(palms,R),-1,1.15+R()*.3,1);
+        if(i%17===8)put(i,'boriken/power-lines',-1,1.1,1);
+        if(i%19===9)put(i,pick(['boriken/fan-flag','boriken/fan-clap','boriken/fan-fan','boriken/crowd'],R),side(),1.2,1);
+        if(i%140===70)adAt(i,side());
+      }else{
+        if(s.summit&&!s._t){for(let k=0;k<30;k++)segments[mod(i+k,N)]._t=1;put(i+14,'boriken/tower',-1,1.5,1.2);put(i+6,'boriken/flame-tree',1,1.4,1);put(i+8,'boriken/parrot',1,1.12,1);continue}
+        const fl=['boriken/jungle-palms','boriken/tree-fern','boriken/bamboo','boriken/jungle-palms','boriken/tree-fern'];
+        if(i%3===0)put(i,pick(fl,R),side(),1.25+R()*1.2,1);
+        if(i%4===2)put(i,pick(fl,R),side(),2.8+R()*3,1);
+        if(i%19===9)put(i,'boriken/flame-tree',side(),1.6+R()*2,1);
+        if(i%47===23)put(i,R()<.75?'boriken/parrot':'boriken/parrot-sleep',side(),1.1,1);
+        if(i%150===75)adAt(i,side());
+      }
     }else if(z===8||z===9){
       const v=id=>'sba/'+id+(z===9?'-wet':'-dry'),P=(j,id,sd,gap,sc=1)=>put(j,v(id),sd,gap,sc);
       if(!ARTCAT[v('spruce-01')])continue;
@@ -1056,7 +1134,8 @@ function makeTraffic(seed,dens){
   const R=mulberry((seed^0x9e3779b9)>>>0), n=[0,12,22,34][dens|0]||0, out=[];
   for(let i=0;i<n;i++){const type=Math.floor(R()*4),col=Math.floor(R()*TRAFFIC_COLS.length),lane=Math.floor(R()*3);
     let src=trafficSprite(type,col),w=(type===3?1150:1000)/ROAD_W;
-    if(ART){src=artSprite(TRAFFIC_IDS[Math.floor(R()*TRAFFIC_IDS.length)]);w=src.worldW*.95/ROAD_W}
+    const ids=LEVEL.trafficIds&&ARTCAT[LEVEL.trafficIds[0]]?LEVEL.trafficIds:TRAFFIC_IDS;
+    if(ART||ids!==TRAFFIC_IDS){src=artSprite(ids[Math.floor(R()*ids.length)]);w=src.worldW*.95/ROAD_W}
     out.push({z0:4000+R()*(L-9000),x:LANE_X[lane],v:MAXV*(.28+R()*.2),src,w,z:0})}
   return out;
 }
@@ -1288,7 +1367,27 @@ const sfx={ctx:null,mTimer:null,
   ui(){this.tone(1200,.05,'square',.06)},
   musicStart(){if(!this.ctx||this.mTimer)return;this.mStep=0;this.mNext=this.ctx.currentTime+.06;this.mTimer=setInterval(()=>this.sched(),30)},
   musicStop(){clearInterval(this.mTimer);this.mTimer=null},
-  sched(){const c=this.ctx,spb=60/118/4;while(this.mNext<c.currentTime+.15){this.step(this.mStep,this.mNext);this.mNext+=spb;this.mStep++}},
+  sched(){const c=this.ctx,style=(state==='race'||state==='results')&&LEVEL&&LEVEL.music||'synth';
+    if(style!==this.mStyle){this.mStyle=style;this.mStep=0}
+    const spb=60/(style==='dembow'?96:118)/4;
+    while(this.mNext<c.currentTime+.15){style==='dembow'?this.dembow(this.mStep,this.mNext):this.step(this.mStep,this.mNext);this.mNext+=spb;this.mStep++}},
+  // reggaeton: the dembow "boom-ch-boom-chick" over an 808 bass, i-VI-III-VII in A minor, marimba-style tresillo plucks
+  dembow(i,t){
+    const s=i%16,bar=Math.floor(i/16)%4,phrase=Math.floor(i/64)%4,m2f=m=>440*Math.pow(2,(m-69)/12),bus=this.mus;
+    const ch=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]][bar];
+    if(s%4===0){this.tone(130,.34,'sine',.62,36,t,bus);this.hit(.02,'lowpass',2200,.18,t,bus)}                // kick on every beat
+    if(s===3||s===6||s===11||s===14){this.hit(.11,'bandpass',2300,.42,t,bus);this.tone(230,.06,'triangle',.16,160,t,bus)}  // the dembow snare
+    if(s%2===0)this.hit(.03,'highpass',8200,.06,t,bus);
+    if(s===15||(phrase%2&&s===7))this.hit(.12,'highpass',6000,.08,t,bus);                                       // open hat lifts
+    if(s===2||s===10)this.tone(1250,.03,'square',.03,0,t,bus);                                                    // rim / timbal tick
+    if(bar===3&&s>=12&&phrase%2)this.tone(m2f(76+(s-12)*2),.07,'triangle',.06,0,t,bus);                           // timbal-style fill
+    const root=ch[0]-24;
+    if(s===0)this.tone(m2f(root),.55,'sine',.34,0,t,this.bassLP);
+    if(s===6||s===10)this.tone(m2f(root+(s===10?7:0)),.22,'sine',.28,0,t,this.bassLP);
+    if(s===0||s===3||s===6||s===8||s===11||s===14){const n=ch[[0,1,2,1,2,0][[0,3,6,8,11,14].indexOf(s)]]+12+(phrase>=2&&s>=8?12:0);
+      this.tone(m2f(n),.16,'triangle',.07,0,t,bus);this.tone(m2f(n+12),.05,'sine',.025,0,t,bus)}
+    if(s===0)for(const m of ch)this.tone(m2f(m),1.9,'sawtooth',.022,0,t,this.padLP);
+  },
   step(i,t){
     const s=i%16, bar=Math.floor(i/16)%4, m2f=m=>440*Math.pow(2,(m-69)/12);
     const ch=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]][bar];
@@ -1547,6 +1646,13 @@ function bgStrips(ids,factors,skylineAt=1){
   const first=artGet(ids[0]);if(!first)return false;const ar=first.width/first.height,rw=Math.max(HZ*ar/skylineAt,CW*.6),h=rw/ar;
   ids.forEach((id,k)=>{const img=artGet(id);if(!img)return;const o=mod(skyOff*rw*factors[k]*6,rw),top=HZ-h*skylineAt+1;for(let x=-o;x<CW;x+=rw)ctx.drawImage(img,x,top,rw+1,h)});return true}
 function bgSBA(off){const w=LEVEL.wet?'rain':'sunny';if(!bgStrips(['sba/far-'+w,'sba/mid-'+w,'sba/near-'+w],[.12,.32,.64]))ridge(LAYERS.alpsMid,off*.5,HZ+1,K*.2,'#41694a');if(!LEVEL.wet)setSun(CW*.68,HZ*.25)}
+function bgBoriken(off,skyLow,z){
+  if(!bgStrips(['boriken/far'],[.1],.81)){ridge(LAYERS.alpsMid,off*.5,HZ+1,K*.2,'#2f7f45')}
+  const sea=ctx.createLinearGradient(0,HZ,0,CH);sea.addColorStop(0,'#5fd6d2');sea.addColorStop(.35,'#2bb3c0');sea.addColorStop(1,'#137f9c');
+  ctx.fillStyle=sea;ctx.fillRect(0,HZ+1,CW,CH-HZ);                                   // the Caribbean far below the mountain road
+  if(z===12){const c=artGet('boriken/rain-cloud');if(c){const cw=CW*.42,ch=cw*c.height/c.width;   // showers over the rainforest
+    for(let k=0;k<3;k++){const x=mod(-skyOff*CW*(.8+k*.25)*3+k*CW*.47,CW+cw)-cw*.5;ctx.globalAlpha*=.9;ctx.drawImage(c,x-cw/2,HZ*(.12+k*.16),cw,ch);ctx.globalAlpha/=.9}}}
+  else setSun(CW*.74,HZ*.2)}
 function bgBigEasy(off,skyLow,z){bgStrips(['bigeasy/far'],[.1],.68);ridge(LAYERS.alpsMid,off*.6,HZ+1,K*(z===7?.13:.05),z===7?'#120c22':'#1a1030')}
 function drawBackground(seg){
   const Z=ZONES.length,w=new Array(Z).fill(0);w[seg.za]+=1-seg.zt;w[seg.zb]+=seg.zt;
@@ -1554,7 +1660,7 @@ function drawBackground(seg){
   const gr=ctx.createLinearGradient(0,0,0,HZ);gr.addColorStop(0,sky[0]);gr.addColorStop(.62,sky[1]);gr.addColorStop(1,sky[2]);
   ctx.fillStyle=gr;ctx.fillRect(0,0,CW,HZ+1);ctx.fillStyle=seg.col.fog;ctx.fillRect(0,HZ,CW,CH-HZ);
   bloomK=0;sunA=0;sunW=0;for(let z=0;z<Z;z++)bloomK+=ZONES[z].bloom*w[z];
-  const fns=[bgCoast,bgCanyon,bgCity,bgMountain,bgMountain,bgGreenHell,bgBigEasy,bgBigEasy,bgSBA,bgSBA],groups=new Map();
+  const fns=[bgCoast,bgCanyon,bgCity,bgMountain,bgMountain,bgGreenHell,bgBigEasy,bgBigEasy,bgSBA,bgSBA,bgBoriken,bgBoriken,bgBoriken],groups=new Map();
   for(let z=0;z<Z;z++)if(w[z]>.01){const g=groups.get(fns[z])||{w:0,z,best:0};g.w+=w[z];if(w[z]>g.best){g.best=w[z];g.z=z}groups.set(fns[z],g)}   // zones sharing a backdrop draw it once
   for(const [fn,g] of groups){ctx.globalAlpha=Math.min(1,g.w);fn(skyOff,sky[2],g.z);ctx.globalAlpha=1}
 }
@@ -1800,7 +1906,9 @@ function act(a){
 document.addEventListener('click',e=>{const t=e.target.closest('[data-level]');if(t){sfx.ui();startSolo(t.dataset.level);return}const b=e.target.closest('[data-act]');if(b)act(b.dataset.act)});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(state==='race'&&race.mode==='solo'&&!paused)act('pause');if(sfx.ctx)sfx.ctx.suspend()}
-  else if(sfx.ctx)sfx.ctx.resume();
+  else{if(sfx.ctx)sfx.ctx.resume();
+    const p=net.peer;if(net.role==='host'&&(!p||p.destroyed||p.disconnected))hostRelink();
+    else if(net.role==='guest'&&p&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(_){}}
 });
 
 // ---------- text chat (relayed by the host) ----------
@@ -1885,27 +1993,53 @@ const net={peer:null,role:null,code:null,conns:new Map(),host:null,myId:null,pla
 };
 function startNetRace(m){beginRace({mode:net.role,level:m.level||'tour',wet:m.wet,laps:m.laps,traffic:m.traffic,seed:m.seed,entrants:m.ents.map(e=>({...e,local:e.id===net.myId}))})}
 let peerLoading=null;
-function loadPeerJS(){if(window.Peer)return Promise.resolve();if(peerLoading)return peerLoading;
-  return peerLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-    s.onload=()=>res();s.onerror=()=>{peerLoading=null;rej(new Error('load'))};document.head.appendChild(s)})}
+// Public STUN finds each phone's address. TURN relays traffic when a cell network or strict wifi blocks a direct link (see net.json / README).
+const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}];
+const netCfg={iceServers:STUN.slice(),turn:false,server:null,loaded:null};
+const fetchJSON=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal,cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(t))};
+function loadNetCfg(){if(netCfg.loaded)return netCfg.loaded;
+  return netCfg.loaded=(async()=>{const cfg=await fetchJSON('net.json',3000)||{};let extra=Array.isArray(cfg.iceServers)?cfg.iceServers:[];
+    if(cfg.turnCredentialsUrl){const t=await fetchJSON(cfg.turnCredentialsUrl,4000);if(Array.isArray(t))extra=extra.concat(t)}
+    extra=extra.filter(x=>x&&x.urls);netCfg.iceServers=STUN.concat(extra);netCfg.turn=extra.some(x=>[].concat(x.urls).some(u=>/^turns?:/.test(u)));
+    if(cfg.peerServer&&cfg.peerServer.host)netCfg.server=cfg.peerServer})()}
+const peerOpts=()=>Object.assign({debug:0,config:{iceServers:netCfg.iceServers}},netCfg.server||{});
+function loadPeerJS(){const cfg=loadNetCfg();if(window.Peer)return cfg;if(peerLoading)return peerLoading;
+  return peerLoading=Promise.all([cfg,new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+    s.onload=()=>res();s.onerror=()=>{peerLoading=null;rej(new Error('load'))};document.head.appendChild(s)})])}
 const genCode=()=>{let s='';for(let i=0;i<4;i++)s+=CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)];return s};
 const netErr=e=>({network:"Can't reach the matchmaking server. Check your connection.",'browser-incompatible':"This browser doesn't support WebRTC.",
-  'server-error':'Matchmaking server error. Try again in a moment.','socket-error':'Lost connection to the matchmaking server.',webrtc:'Peer connection failed (strict network or firewall).'}[e&&e.type]||('Connection problem: '+(e&&(e.type||e.message)||'unknown')));
+  'server-error':'Matchmaking server error. Try again in a moment.','socket-error':'Lost connection to the matchmaking server.',webrtc:'Phones found each other but could not link. One of the networks is blocking it. Try both on Wi-Fi.'}[e&&e.type]||('Connection problem: '+(e&&(e.type||e.message)||'unknown')));
 function setStatus(id,msg,err){const el=$(id);el.textContent=msg;el.classList.toggle('err',!!err)}
 
 async function hostGame(){
   net.reset();net.role='host';net.players=[];show('sLobby');setStatus('#lobbyStatus','Creating room…');$('#roomCode').textContent='····';$('#startBtn').disabled=true;
   try{await loadPeerJS()}catch(e){setStatus('#lobbyStatus','Could not load multiplayer. Are you online?',true);return}
-  let tries=0;
-  const open=()=>{const code=genCode();const p=new Peer(PREFIX+code,{debug:0});net.peer=p;
-    p.on('open',id=>{if(net.peer!==p)return;net.code=code;net.myId=id;net.players=[{id,name:myName(),liv:myCar,host:true}];
-      $('#startBtn').disabled=false;renderLobby();mpUI();setStatus('#lobbyStatus','Text the code to friends. Start whenever you like; AI fills the grid.')});
-    p.on('connection',c=>{if(net.peer===p)hostOnConn(c)});
-    p.on('call',c=>{if(net.peer===p)voice.onCall(c);else try{c.close()}catch(e){}});
-    p.on('error',e=>{if(net.peer!==p)return;if(e.type==='unavailable-id'&&tries++<6){net.peer=null;try{p.destroy()}catch(_){}open()}else setStatus('#lobbyStatus',netErr(e),true)});
-    p.on('disconnected',()=>{if(net.peer===p&&!p.destroyed)try{p.reconnect()}catch(_){}});
-  };open();
+  hostOpen(null,0);
 }
+// keep=code to re-claim after the phone dropped its server link (e.g. while the host was in Messages sending the invite)
+function hostOpen(keep,tries){
+  const code=keep||genCode(),p=new Peer(PREFIX+code,peerOpts());net.peer=p;
+  p.on('open',id=>{if(net.peer!==p)return;net.myId=id;
+    if(keep&&net.code===code){setStatus('#lobbyStatus',lobbyHint());return}
+    net.code=code;net.players=[{id,name:myName(),liv:myCar,host:true}];
+    $('#startBtn').disabled=false;renderLobby();mpUI();setStatus('#lobbyStatus',lobbyHint())});
+  p.on('connection',c=>{if(net.peer===p)hostOnConn(c)});
+  p.on('call',c=>{if(net.peer===p)voice.onCall(c);else try{c.close()}catch(e){}});
+  p.on('error',e=>{if(net.peer!==p)return;
+    if(e.type==='unavailable-id'&&tries<8){net.peer=null;try{p.destroy()}catch(_){}
+      // a brand-new room just picks another code; a re-claim waits for the server to free the old one
+      if(keep)setTimeout(()=>{if(net.role==='host'&&!net.peer)hostOpen(keep,tries+1)},2500);else hostOpen(null,tries+1);return}
+    if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){hostRelink();return}
+    setStatus('#lobbyStatus',netErr(e),true)});
+  p.on('disconnected',()=>{if(net.peer===p)hostRelink()});
+}
+const lobbyHint=()=>'Text the code to friends. Start whenever you like; AI fills the grid.'+(netCfg.turn?'':' Friends on cell data may need Wi-Fi.');
+let relinkT=0;
+function hostRelink(){clearTimeout(relinkT);if(net.role!=='host'||document.hidden)return;const p=net.peer;
+  if(curScreen==='sLobby')setStatus('#lobbyStatus','Reconnecting room '+(net.code||'')+'…');
+  if(p&&!p.destroyed&&p.disconnected){try{p.reconnect()}catch(_){}}
+  else if(!p||p.destroyed){if(net.code)hostOpen(net.code,0);return}
+  relinkT=setTimeout(()=>{const q=net.peer;if(net.role==='host'&&q===p&&p.disconnected){net.peer=null;try{p.destroy()}catch(_){}hostOpen(net.code,0)}},6000)}
 function hostOnConn(c){
   c.on('data',m=>{
     if(!m||typeof m!=='object')return;
@@ -1930,15 +2064,33 @@ async function joinGame(raw){
   setStatus('#joinStatus','Connecting to '+code+'…');
   try{await loadPeerJS()}catch(e){setStatus('#joinStatus','Could not load multiplayer. Are you online?',true);return}
   net.reset();net.role='guest';net.code=code;
-  const p=new Peer({debug:0});net.peer=p;let opened=false;
-  const to=setTimeout(()=>{if(!opened&&net.peer===p){setStatus('#joinStatus','No answer from room '+code+'. Check the code and try again.',true);net.reset()}},12000);
-  p.on('call',c=>{if(net.peer===p)voice.onCall(c);else try{c.close()}catch(e){}});
-  p.on('open',id=>{if(net.peer!==p)return;net.myId=id;const c=p.connect(PREFIX+code,{reliable:true,serialization:'json'});net.host=c;
-    c.on('open',()=>{opened=true;clearTimeout(to);c.send({t:'hello',name:myName(),car:myCar})});
-    c.on('data',m=>{if(net.peer===p)guestOnData(m)});
-    const lost=()=>{if(net.peer!==p||net.role!=='guest')return;if(opened)leaveToTitle('Disconnected: the host closed the room.')};
-    c.on('close',lost);c.on('error',lost)});
-  p.on('error',e=>{if(net.peer!==p)return;clearTimeout(to);setStatus('#joinStatus',e.type==='peer-unavailable'?'No game found with code '+code+'.':netErr(e),true);
+  const p=new Peer(peerOpts());net.peer=p;let opened=false,found=false,iceFail=false,tries=0,c=null;const t0=performance.now(),LIMIT=30000;
+  const fail=msg=>{if(net.peer!==p)return;clearTimeout(to);clearTimeout(retry);setStatus('#joinStatus',msg,true);net.reset()};
+  const to=setTimeout(()=>{if(opened)return;
+    fail(iceFail||found?"Found room "+code+" but couldn't link the phones. A network (often cell data) is blocking it. Try both on Wi-Fi"+(netCfg.turn?'.':', or set up the free relay in net.json.')
+      :'No answer from room '+code+'. Ask the host to keep the game open on screen, then try again.')},LIMIT);
+  let retry=0;
+  const attempt=()=>{if(net.peer!==p||opened)return;tries++;
+    if(c)try{c.close()}catch(_){}
+    c=p.connect(PREFIX+code,{reliable:true,serialization:'json'});net.host=c;const cc=c;
+    cc.on('open',()=>{if(cc!==c)return;opened=true;clearTimeout(to);clearTimeout(retry);cc.send({t:'hello',name:myName(),car:myCar})});
+    cc.on('data',m=>{if(net.peer===p&&cc===c)guestOnData(m)});
+    const lost=()=>{if(net.peer!==p||net.role!=='guest'||cc!==c)return;if(opened)leaveToTitle('Disconnected: the host closed the room.')};
+    cc.on('close',lost);cc.on('error',lost);
+    // watch the link itself: 'checking' means the room answered; 'failed' means the networks can't reach each other
+    const watch=setInterval(()=>{const pc=cc.peerConnection;if(cc!==c||opened||net.peer!==p){clearInterval(watch);return}if(!pc)return;const st=pc.iceConnectionState;
+      if(st==='checking'||st==='connected')found=true;
+      if(st==='failed'){iceFail=true;clearInterval(watch);if(performance.now()-t0<LIMIT-6000){setStatus('#joinStatus','Linking phones… retrying');retry=setTimeout(attempt,1500)}}},400)};
+  p.on('call',c2=>{if(net.peer===p)voice.onCall(c2);else try{c2.close()}catch(e){}});
+  p.on('open',id=>{if(net.peer!==p)return;net.myId=id;attempt()});
+  p.on('disconnected',()=>{if(net.peer===p&&!p.destroyed)setTimeout(()=>{if(net.peer===p&&p.disconnected&&!p.destroyed)try{p.reconnect()}catch(_){}},800)});
+  p.on('error',e=>{if(net.peer!==p)return;
+    if(!opened&&e.type==='peer-unavailable'){
+      // the host may be in Messages sending invites; keep knocking for a while
+      if(performance.now()-t0<LIMIT-3000){setStatus('#joinStatus',tries<2?'Looking for room '+code+'…':'Waiting for the host to come back to the game…');clearTimeout(retry);retry=setTimeout(attempt,2500);return}
+      fail('No game found with code '+code+'. Check the code, and ask the host to keep the game open.');return}
+    if(opened&&(e.type==='network'||e.type==='socket-error'||e.type==='server-error'||e.type==='peer-unavailable'))return;  // the race link is peer-to-peer and survives server hiccups
+    if(!opened){fail(netErr(e));return}
     if(curScreen!=='sJoin')leaveToTitle('Disconnected from the room.');else net.reset()});
 }
 function guestOnData(m){
@@ -1974,7 +2126,8 @@ function renderLobby(){
 function inviteURL(){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('join',net.code);return u.toString()}
 async function shareInvite(sms){
   if(!net.code)return;sfx.ui();const url=inviteURL(),msg=`Race me in Coastal Chase 🏁 Code: ${net.code}`;
-  if(sms){location.href='sms:?&body='+encodeURIComponent(msg+'\n'+url);return}
+  if(navigator.share&&navigator.canShare&&navigator.canShare({text:msg,url})){try{await navigator.share({title:'Coastal Chase',text:msg,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(sms){toast('COME BACK HERE AFTER SENDING','#7ef0ff');setTimeout(()=>{location.href='sms:?&body='+encodeURIComponent(msg+'\n'+url)},700);return}
   if(navigator.share){try{await navigator.share({title:'Coastal Chase',text:msg,url});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(msg+' '+url);setStatus('#lobbyStatus','Invite link copied ✓')}
   catch(e){setStatus('#lobbyStatus',url)}
@@ -2022,7 +2175,7 @@ startAttract();
 const jp=new URLSearchParams(location.search).get('join');
 if(jp){$('#codeInput').value=jp.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);show('sJoin');setStatus('#joinStatus','You\'ve been invited to race! Pick a driver name and tap JOIN.')}
 else show('sTitle');
-window.__cc={levelById,buildTrack,get segs(){return segments},get LEVEL(){return LEVEL},get race(){return race},get state(){return state},act,net,keys,settings,get L(){return L},get N(){return N}};
+window.__cc={levelById,buildTrack,get segs(){return segments},get LEVEL(){return LEVEL},get race(){return race},get state(){return state},act,net,keys,settings,hostOpen,netCfg,get curScreen(){return curScreen},show,get L(){return L},get N(){return N}};
 requestAnimationFrame(frame);
 })();
 </script>
