@@ -7,7 +7,7 @@ The whole game is one `index.html` file: no build step and no dependencies to in
 ## Deploy to GitHub Pages
 
 1. Create a new **public** repo, for example `coastal-chase`.
-2. Upload all the files (`index.html`, `coastal-chase-art.js`, `ads.json`, `manifest.webmanifest`, the `icon-*.png`, `apple-touch-icon.png` and `favicon.png` images, and `README.md`) to the repo root. On a phone, use **Add file → Upload files** on github.com.
+2. Upload all the files, **including the `art` folder** (`index.html`, `coastal-chase-art.js`, `ads.json`, `manifest.webmanifest`, the `icon-*.png`, `apple-touch-icon.png` and `favicon.png` images, and `README.md`) to the repo root. On a phone, use **Add file → Upload files** on github.com.
 3. Go to **Settings → Pages**. Set *Source* to **Deploy from a branch**, set *Branch* to `main` and `/ (root)`, then tap **Save**.
 4. After about a minute the game is live at `https://<your-username>.github.io/coastal-chase/`
 
@@ -48,7 +48,7 @@ You can have up to 6 human drivers and 8 cars in total. When a race ends, the ho
 
 ## Tracks
 
-There are 6 tracks.
+There are 8 tracks.
 
 | Track | What it's like |
 |---|---|
@@ -57,6 +57,8 @@ There are 6 tracks.
 | **Neon City** | Midnight streets, long straights, heavy traffic |
 | **Summit Spiral** *(new)* | Spiral up the mountain, cross the snowy summit, then spiral back down |
 | **Green Hell** *(new)* | An original forest ring inspired by the classic German circuit. One lap is 2–3× any other track; 2 laps by default |
+| **SBA** *(new)* | An original Ardennes circuit that follows the classic Belgian lap. The weather is random, and rain means less grip |
+| **The Big Easy** *(new)* | A New Orleans-inspired night race: the Quarter, the riverfront, a river bridge and the bayou |
 | **Grand Tour** | Coast, canyon and city in one long lap |
 
 On Summit Spiral you drive on a ledge, with a cliff wall on the inside and a guard-railed drop on the outside. Rivals who aren't on your stretch of road still show up: cars above you appear on the spiral road wrapped around the peak, and cars below appear on the switchbacks in the valley, each with a name tag and a glow in their team colour.
@@ -73,6 +75,33 @@ A pure race circuit: there is no road traffic, and steel barriers line both side
 - **A long back straight** for slipstream and N₂O battles before the final chicane.
 
 In the lobby, picking Green Hell sets 2 laps and turns traffic off automatically. The host can still change both.
+
+## SBA and weather
+
+SBA follows the flow of the classic Belgian lap:
+- the hairpin right after the start
+- the plunge downhill and the left-right compression up the hill
+- the long climbing straight
+- a chicane at the top and a descending hairpin
+- the fast double-apex left
+- the flat-out left sweeper
+- the last-corner chicane
+
+The start gantry shows five red lights through the countdown and goes dark at GO. Braking boards (300/200/100) count you into the big stops. There are pit garages and a timing tower on the start straight, a grandstand opposite, spectator hills, marshal posts, camera towers and catch fences.
+
+**Rain:**
+- **In solo,** each race has a 40% chance of rain.
+- **Online,** the host picks **WEATHER: RANDOM / DRY / RAIN** in the lobby.
+- **What changes:** a stormy sky, rain streaks, spray behind every car, puddles, and wet versions of all the trackside art. You also get less grip: the car slides wider in corners and steers more slowly.
+
+## The Big Easy
+
+A night street race:
+- **The Quarter:** a square street grid lined with Creole townhouses in different colours, gas lamps, parade barriers, crowds throwing beads, brass bands, parade floats and a streetcar stop.
+- **The riverfront:** a lit paddle-wheel riverboat out on the water.
+- **The bridge:** over the river, then down an oak-lined avenue.
+- **The bayou causeway:** moss-hung cypress, gators on logs, fireflies and drifting swamp mist.
+- **The finish:** back past the cemetery gates to the line.
 
 ## The HD-2D look
 
