@@ -1,6 +1,6 @@
 {
-  "name": "APEX COAST",
-  "short_name": "APEX COAST",
+  "name": "Coastal Chase",
+  "short_name": "Coastal Chase",
   "description": "Arcade open-wheel racing. Race friends peer-to-peer with a 4-character code.",
   "start_url": "./",
   "scope": "./",
@@ -8,5 +8,8 @@
   "orientation": "landscape",
   "background_color": "#0b0620",
   "theme_color": "#0b0620",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }
