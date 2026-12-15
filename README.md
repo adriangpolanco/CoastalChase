@@ -111,12 +111,21 @@ A night street race:
 
 ## Boriken
 
-A Puerto Rico-inspired lap:
-- **Viejo San Juan:** the start runs along the green lawn under El Morro's fortress walls and garitas (sentry boxes). Then the road climbs and drops through the colonial grid, on blue adoquín cobblestones. The houses come in red, orange, blue, green, yellow and pink, with iron balconies, street lamps and power lines. Crowds wave Puerto Rican flags.
-- **La Costa:** the beachfront strip, with condo towers on one side and beach umbrellas and palms on the other. There are food kiosks and the "Bosque Nacional El Yunque" sign.
-- **El Yunque:** switchbacks climb through the rainforest. You'll see tree ferns, bamboo, flame trees and a cotorra (Puerto Rican parrot), with rain showers overhead and the Caribbean below. At the summit is the stone lookout tower. Then you go back down to the coast.
-- **Traffic:** 1990s Corolla-style sedans and a wagon, a blue hatchback, an old tuned E30-style coupe, a winged purple tuner and a beach van.
-- **Music:** a reggaeton (dembow) beat.
+The island run, 2 laps:
+1. **Viejo San Juan:** the grid sits under the Calle Fortaleza umbrellas, then the road winds through colonial streets on blue adoquines.
+2. **El Morro:** a sweep across the lawn under the fortress walls, past garitas and cannons, with kites (chiringas) overhead.
+3. **La Perla:** along Calle Norzagaray on top of the wall, with La Perla and the Atlantic below.
+4. **Condado:** over the Dos Hermanos bridge with the lagoon and skyline, then the condo strip.
+5. **Piñones:** narrow and twisty through Australian pines and sea grape, with fritter stands by the road.
+6. **Los Kioscos de Luquillo:** a long run past the kiosk row (Bacalaítos, Piña Colada, Coco Frío…), with PR-3's guardrail on the other side.
+7. **El Yunque:** rainforest switchbacks with coquís singing, up to the stone tower and back down.
+8. **The autopista home:** flat out over the Moscoso bridge, then back under the umbrellas to the line.
+
+Traffic is local: Corolla-style sedans, a wagon, an old tuned E30-style coupe, a winged tuner and a beach van. The music is a reggaeton (dembow) beat.
+
+## Engine sounds
+
+**Settings → ENGINE SOUND** picks your car's sound: **V10 SCREAM** (default, up to 18,500 rpm), **V8 RUMBLE** (low cross-plane burble), **TURBO V6** (turbo whistle and a blow-off hiss when you lift) or **CLASSIC** (the original arcade sound). Every engine is synthesized in code with gear shifts: a crack on upshifts, a throttle blip on downshifts, and pops on overrun.
 
 ## The HD-2D look
 

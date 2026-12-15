@@ -369,6 +369,7 @@ body.portrait #hTC{top:calc(54px + var(--sat))}
       <button class="opt" data-set="autoGas">AUTO-THROTTLE<b></b></button>
       <button class="opt" data-set="music">MUSIC<b></b></button>
       <button class="opt" data-set="sfx">SOUND FX<b></b></button>
+      <button class="opt" data-set="engine">ENGINE SOUND<b></b></button>
       <button class="opt" data-set="haptics">VIBRATION<b></b></button>
       <button class="opt" data-set="quality">GRAPHICS<b></b></button>
       <button class="opt" data-set="hd2d">HD-2D LIGHTING<b></b></button>
@@ -431,7 +432,7 @@ const pick=(arr,R)=>arr[Math.floor(R()*arr.length)];
 const store={get(k,d){try{const v=localStorage.getItem('coastalchase.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
              set(k,v){try{localStorage.setItem('coastalchase.'+k,JSON.stringify(v))}catch(e){}}};
 const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
-const settings=Object.assign({steer:'drag',autoGas:true,music:true,sfx:true,haptics:true,quality:'high',hd2d:true},store.get('settings',{}));
+const settings=Object.assign({steer:'drag',autoGas:true,music:true,sfx:true,engine:'v10',haptics:true,quality:'high',hd2d:true},store.get('settings',{}));
 const saveSettings=()=>store.set('settings',settings);
 const vibrate=p=>{if(settings.haptics&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
 
@@ -457,8 +458,13 @@ const ZONES=[
  {name:'SBA',         sky:['#65a6b9','#8cb4b2','#c9d6b4'],fog:'#d6e2d6',grass:['#4f8f3f','#478536'],road:['#4c4f57','#474a52'],rumble:['#f2f2f2','#d42828'],lane:'#f2f2f2',noLane:true,bloom:.2,mote:'dust'},
  {name:'SBA RAIN',    sky:['#394659','#5a6876','#8a979b'],fog:'#9aa6aa',grass:['#3e6e37','#386530'],road:['#3a3d45','#35383f'],rumble:['#d6d6d6','#a32020'],lane:'#d6d6d6',noLane:true,bloom:.3,mote:'rain'},
  {name:'VIEJO SAN JUAN',sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#bba98b','#b09e80'],road:['#3e5a78','#39536f'],rumble:['#f4f4f4','#d42828'],lane:'#f4f4f4',bloom:.24,mote:'dust'},  // blue adoquines
- {name:'LA COSTA',    sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#ead59f','#dfc78b'],road:['#7c7e86','#74767e'],rumble:['#f6f6f6','#1e5bd8'],lane:'#f6f6f6',bloom:.24,mote:'dust'},
- {name:'EL YUNQUE',   sky:['#5f7f96','#93adb8','#d3e2dc'],fog:'#c9dbd0',grass:['#2f7a34','#286f2d'],road:['#4c4f57','#474a52'],rumble:['#f2f2f2','#2f9a3a'],lane:'#f2f2f2',bloom:.26,mote:'rain'}
+ {name:'LUQUILLO',    sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#ead59f','#dfc78b'],road:['#7c7e86','#74767e'],rumble:['#f6f6f6','#1e5bd8'],lane:'#f6f6f6',bloom:.24,mote:'dust'},
+ {name:'EL YUNQUE',   sky:['#5f7f96','#93adb8','#d3e2dc'],fog:'#c9dbd0',grass:['#2f7a34','#286f2d'],road:['#4c4f57','#474a52'],rumble:['#f2f2f2','#2f9a3a'],lane:'#f2f2f2',bloom:.26,mote:'rain'},
+ {name:'EL MORRO',    sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#6aa84f','#62a048'],road:['#5d6168','#585c63'],rumble:['#f4f4f4','#d42828'],lane:'#f4f4f4',bloom:.24,mote:'dust'},
+ {name:'LA PERLA',    sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#bba98b','#b09e80'],road:['#55595f','#50545a'],rumble:['#f4f4f4','#d4a017'],lane:'#f4f4f4',bloom:.24,mote:'dust'},
+ {name:'CONDADO',     sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#d9d2c0','#cfc8b5'],road:['#606369','#5b5e64'],rumble:['#f6f6f6','#1e5bd8'],lane:'#f6f6f6',bloom:.24,mote:'dust'},
+ {name:'PIÑONES',     sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#e2cf98','#d8c48a'],road:['#6b6d73','#66686e'],rumble:['#f2f2f2','#e0b400'],lane:'#f2f2f2',bloom:.24,mote:'dust'},
+ {name:'AUTOPISTA',   sky:['#1f6fe0','#56a8f0','#bfe6ff'],fog:'#d4ecf8',grass:['#5f9f45','#58973f'],road:['#55585f','#50535a'],rumble:['#f2f2f2','#9a9da3'],lane:'#f2f2f2',bloom:.24,mote:'dust'}
 ].map(z=>({...z,skyC:z.sky.map(hex),fogC:hex(z.fog),grassC:z.grass.map(hex),roadC:z.road.map(hex),rumbleC:z.rumble.map(hex),laneC:hex(z.lane)}));
 
 const LIVERIES=[ // car models from the Coastal Chase art pack (+2 recoloured variants); colours drive name tags and the fallback renderer
@@ -505,7 +511,7 @@ const LEVELS=[
   build(T){buildSBA(T)}},
  {id:'bigeasy',name:'THE BIG EASY',desc:'Night race through the Quarter, along the river, over the bridge and out across the bayou.',traffic:2,laps:3,extras:true,isNew:true,
   build(T){buildBigEasy(T)}},
- {id:'boriken',name:'BORIKEN',desc:'Old San Juan\'s blue cobblestones and fortress walls, the beachfront strip, then up into the El Yunque rainforest and back.',traffic:2,laps:3,extras:true,isNew:true,
+ {id:'boriken',name:'BORIKEN',desc:'The island run: Viejo San Juan, El Morro, La Perla, Condado, Piñones, the Luquillo kioskos and El Yunque, then the autopista home.',traffic:2,laps:2,circuit:true,extras:true,isNew:true,
   trafficIds:['boriken/car-corolla','boriken/car-wagon','boriken/car-hatch-blue','boriken/van','boriken/car-e30','boriken/car-tuned','boriken/car-corolla'],music:'dembow',
   build(T){buildBoriken(T)}},
  {id:'tour',name:'GRAND TOUR',desc:'Coast, canyon and city in one long lap.',traffic:2,
@@ -576,17 +582,22 @@ function buildBigEasy(T){
   T.endY();
 }
 function buildBoriken(T){
-  const{S,M,LG,E,MD,HD,HL}=T,tags=T.tags,area=(a,n)=>tags.push([a,T.len(),n]),turn=c=>addRoad(10,12,10,c,0);
-  T.mark(10);
-  let a=T.len();T.st(M);addRoad(M,LG,M,-E,0);addRoad(S,M,S,MD,0);area(a,'fort');            // the lawn under El Morro's walls
-  turn(HD);T.st(20);turn(-HD);T.hill(S,HL/2);turn(-HD);T.st(M);turn(HD);T.hill(S,-HL/2);turn(HD);T.st(S);   // up and down the old city's grid
-  T.mark(11);addRoad(M,LG,M,E,0);T.st(LG);addRoad(M,M,M,-MD,0);T.st(M);                       // the beachfront strip
-  a=T.len();T.st(30);area(a,'gate');
-  T.mark(12);a=T.len();addPath([[50,HD],[34,-HD],[50,HD],[34,-HD],[40,MD],[30,0]],70);area(a,'climb');  // switchbacks up El Yunque
-  a=T.len();T.st(30);area(a,'summit');
-  addPath([[40,-MD],[34,HD],[50,-HD],[34,HD],[50,-E]],-70);                                    // and back down
-  T.mark(11);addRoad(M,LG,M,-E,0);T.st(M);
-  T.mark(10);turn(-HD);T.st(S);turn(HD);T.st(M);
+  const{S,M,LG,E,MD,HD,HL}=T,tags=T.tags,area=(a,n)=>tags.push([a,T.len(),n]),turn=c=>addRoad(10,12,10,c,0);let a;
+  T.mark(10);a=T.len();T.st(S);turn(HD);T.st(30);area(a,'fortaleza');                 // the grid sits under the Calle Fortaleza umbrellas
+  T.hill(S,HL/2);turn(-HD);T.st(10);turn(-HD);
+  T.mark(13);a=T.len();addRoad(S,M,S,E,0);T.st(S);addRoad(S,S,S,-MD,0);area(a,'lawn');   // across El Morro's lawn
+  T.mark(14);addRoad(S,M,S,E*.6,0);T.hill(15,-HL/2);addRoad(S,S,S,-MD,0);              // Calle Norzagaray, on top of the wall above La Perla
+  T.mark(15);a=T.len();T.st(S+10);area(a,'lagoon');                                     // Dos Hermanos bridge over the Condado lagoon
+  addRoad(S,M,S,-E,0);addRoad(S,S,S,MD,0);
+  T.mark(16);for(const c of [MD,-HD,MD,-MD,HD,-E])addRoad(S,S,S,c,0);                  // Piñones: narrow and twisty through the pines
+  T.mark(11);a=T.len();T.st(M+S);area(a,'kioskos');addRoad(S,S,S,E,0);                 // the run past the Luquillo kioskos
+  a=T.len();T.st(10);area(a,'gate');
+  T.mark(12);a=T.len();addPath([[44,HD],[30,-HD],[44,HD],[30,-HD],[36,MD],[24,0]],60);area(a,'climb');   // up El Yunque
+  a=T.len();T.st(10);area(a,'summit');
+  addPath([[36,-MD],[30,HD],[44,-HD],[30,HD],[44,-E]],-60);
+  T.mark(17);addRoad(S,M,S,E*.5,0);a=T.len();T.st(S+10);area(a,'moscoso');               // flat out on the autopista, over the Moscoso bridge
+  addRoad(S,M,S,-E,0);
+  T.mark(10);turn(-HD);T.st(10);a=T.len();turn(HD);T.st(S);area(a,'fortaleza');          // back under the umbrellas to the line
   T.endY();
 }
 const levelById=id=>LEVELS.find(l=>l.id===id)||LEVELS[4];
@@ -601,6 +612,7 @@ function buildTrack(id,wet=false){
   LEVEL.maxY=segments.reduce((m,s)=>Math.max(m,s.p2.world.y),0);
   applyZones();
   for(const [a,b,tag] of LEVEL.tags||[])for(let i=a;i<b&&i<N;i++){const sg=segments[i];
+    if(tag==='lagoon'||tag==='moscoso'){const d=Math.floor(i/RUMBLE)%2;sg.col.grass=d?'#2fb7b8':'#2aaeb0';sg.col.dust=[47,183,184];sg.col.fog='#bfe3ee'}
     if(tag==='fort'){const d=Math.floor(i/RUMBLE)%2;sg.col.grass=d?'#6aa84f':'#62a048';sg.col.dust=[106,168,79]}
     if(tag==='span'||tag==='river'){const d=Math.floor(i/RUMBLE)%2;sg.col.grass=d?'#16244a':'#1a2a52';sg.col.fog='#241a46'}
     if(tag==='bank'){sg.bank=true;const d=Math.floor(i/RUMBLE)%2;sg.col.road=d?'#9a968e':'#a29e96';sg.col.lane=null}else sg[tag]=true}
@@ -832,8 +844,21 @@ const EXTRAS={ // id: [file, worldWidth (car widths), anchorY]
  'boriken/parrot':['boriken/parrot.webp',.6],'boriken/parrot-sleep':['boriken/parrot-sleep.webp',.6],'boriken/tower':['boriken/tower.webp',3.4],'boriken/sign':['boriken/sign.webp',3.6],
  'boriken/crowd':['boriken/crowd.webp',1.4],'boriken/fan-flag':['boriken/fan-flag.webp',.46],'boriken/fan-clap':['boriken/fan-clap.webp',.42],'boriken/fan-fan':['boriken/fan-fan.webp',.54],  // people sized to the sedans
  'boriken/lamp':['boriken/lamp.webp',.4],'boriken/power-lines':['boriken/power-lines.webp',6],'boriken/planter':['boriken/planter.webp',2],'boriken/barrier':['boriken/barrier.webp',2.1],
+ 'boriken/far-laperla':['boriken/far-laperla.webp'],'boriken/far-condado':['boriken/far-condado.webp'],
+ 'boriken/umbrellas':['boriken/umbrellas.webp',4.8,2.8],'boriken/kite-a':['boriken/kite-a.webp',.5,5],'boriken/kite-b':['boriken/kite-b.webp',.5,6.5],'boriken/kite-c':['boriken/kite-c.webp',.75,4.5],
+ 'boriken/morro-bastion':['boriken/morro-bastion.webp',12],'boriken/morro-wall':['boriken/morro-wall.webp',14],'boriken/morro-parapet':['boriken/morro-parapet.webp',9],'boriken/morro-corner':['boriken/morro-corner.webp',12],
+ 'boriken/morro-railing':['boriken/morro-railing.webp',2.6],'boriken/cannon':['boriken/cannon.webp',1.6],'boriken/flamboyan':['boriken/flamboyan.webp',7],'boriken/flamboyan-young':['boriken/flamboyan-young.webp',4.2],
+ 'boriken/casuarina':['boriken/casuarina.webp',4.2],'boriken/palm-tall':['boriken/palm-tall.webp',2.2],'boriken/palm-curve':['boriken/palm-curve.webp',2.4],'boriken/seagrape':['boriken/seagrape.webp',2.6],
+ 'boriken/curb':['boriken/curb.webp',2.6],'boriken/guardrail':['boriken/guardrail.webp',2.4],'boriken/balustrade':['boriken/balustrade.webp',5],'boriken/bridge-lamp':['boriken/bridge-lamp.webp',1.1],
+ 'boriken/kiosk-end':['boriken/kiosk-end.webp',3.6],'boriken/table-set':['boriken/table-set.webp',1.3],'boriken/cooler':['boriken/cooler.webp',.45],'boriken/aframe':['boriken/aframe.webp',.5],
+ 'boriken/fryer':['boriken/fryer.webp',1.4],'boriken/billboard-lq':['boriken/billboard-lq.webp',3.2],
+ ...Object.fromEntries(['teal','coral','yellow','lime'].flatMap(c=>[1,2].map(v=>['boriken/kiosk-'+c+'-'+v,['boriken/kiosk-'+c+'-'+v+'.webp',6]]))),
  'boriken/car-corolla':['boriken/car-corolla.webp',.9],'boriken/car-wagon':['boriken/car-wagon.webp',.88],'boriken/car-hatch-blue':['boriken/car-hatch-blue.webp',.92],
  'boriken/van':['boriken/van.webp',.95],'boriken/car-e30':['boriken/car-e30.webp',.92],'boriken/car-tuned':['boriken/car-tuned.webp',.98]};
+Object.assign(ART_HIT,{'boriken/morro-bastion':.95,'boriken/morro-wall':.97,'boriken/morro-parapet':.97,'boriken/morro-corner':.95,'boriken/morro-railing':.95,'boriken/cannon':.8,
+ 'boriken/flamboyan':.12,'boriken/flamboyan-young':.12,'boriken/casuarina':.25,'boriken/palm-tall':.12,'boriken/palm-curve':.12,'boriken/seagrape':.6,'boriken/curb':.9,'boriken/guardrail':.97,
+ 'boriken/balustrade':.97,'boriken/bridge-lamp':.15,'boriken/kiosk-end':.9,'boriken/table-set':.8,'boriken/cooler':.8,'boriken/aframe':.7,'boriken/fryer':.85,'boriken/billboard-lq':.15,
+ ...Object.fromEntries(['teal','coral','yellow','lime'].flatMap(c=>[1,2].map(v=>['boriken/kiosk-'+c+'-'+v,.92])))});
 Object.assign(ART_HIT,{'boriken/fort-wall':.95,'boriken/garita':.8,'boriken/house-red':.95,'boriken/house-orange':.95,'boriken/condo-a':.9,'boriken/condo-b':.9,'boriken/kioskos':.9,
  'boriken/palm':.12,'boriken/palm-sway':.12,'boriken/palm-lean':.12,'boriken/jungle-palms':.5,'boriken/tree-fern':.3,'boriken/bamboo':.5,'boriken/flame-tree':.2,'boriken/tower':.7,'boriken/sign':.85,
  'boriken/sign-bienvenidos':.85,'boriken/sign-yunque':.85,'boriken/crowd':.8,'boriken/fan-flag':.6,'boriken/fan-clap':.6,'boriken/fan-fan':.6,'boriken/lamp':.25,'boriken/planter':.7,'boriken/barrier':.9});
@@ -1049,37 +1074,64 @@ function placeArtSprites(){ // scenery from the Coastal Chase art pack
       if(i%70===35)put(i,'bigeasy/gator-log',side(),1.35,1);
       if(i%90===10)put(i,'bigeasy/bayou-dock',side(),1.4,1);
       if(i%160===80)adAt(i,side());
-    }else if(z>=10&&z<=12){
+    }else if(z>=10&&z<=17){
       if(!ARTCAT['boriken/palm']){if(i%8===0)add(i,pick(SPR.palm,R),side()*1.6);continue}
-      const palms=['boriken/palm','boriken/palm-sway','boriken/palm-lean'];
+      const palms=['boriken/palm','boriken/palm-sway','boriken/palm-lean'],tall=['boriken/palm-tall','boriken/palm-curve'],fans=['boriken/fan-flag','boriken/fan-clap','boriken/fan-fan'];
+      const HUES=[0,0,40,95,170,200,300],house=(k,sd,gap)=>{const sp=artSprite(R()<.5?'boriken/house-red':'boriken/house-orange',1,sd>0,HUES[Math.floor(R()*HUES.length)]);add(k,sp,sd*(gap+sp.worldW/ROAD_W*.5))};
       if(z===10){
-        if(s.fort){if(i%5===0)put(i,'boriken/fort-wall',1,1.25,1);if(i%30===15)put(i,'boriken/garita',1,1.15,1.1);
-          if(i%7===2)put(i,pick(palms,R),-1,1.3+R()*1.5,1);if(i%9===4)put(i,'boriken/lamp',-1,1.05,1);if(i%23===11)put(i,pick(['boriken/fan-flag','boriken/fan-clap','boriken/fan-fan'],R),-1,1.6+R(),1);
-          if(i%110===55)adAt(i,-1);continue}
-        const HUES=[0,0,40,95,170,200,300];
-        if(i%4===0){const sp=artSprite(R()<.5?'boriken/house-red':'boriken/house-orange',1,false,HUES[Math.floor(R()*HUES.length)]);add(i,sp,-(1.5+sp.worldW/ROAD_W*.5))}
-        if(i%4===2){const sp=artSprite(R()<.5?'boriken/house-orange':'boriken/house-red',1,true,HUES[Math.floor(R()*HUES.length)]);add(i,sp,1.5+sp.worldW/ROAD_W*.5)}
+        if(s.fortaleza){if(i%3===0)add(i,artSprite('boriken/umbrellas'),0);                      // Calle Fortaleza: umbrellas overhead, houses close on both sides
+          if(i%3===1){house(i,-1,1.3);house(i,1,1.3)}if(i%8===4){put(i,'boriken/lamp',-1,1.04,1);put(i+4,'boriken/lamp',1,1.04,1)}
+          if(i%5===2)put(i,pick(fans,R),side(),1.12,1);continue}
+        if(i%4===0)house(i,-1,1.5);if(i%4===2)house(i,1,1.5);
         if(i%6===1){put(i,'boriken/lamp',-1,1.05,1);put(i+3,'boriken/lamp',1,1.05,1)}
         if(i%22===11)put(i,'boriken/power-lines',side(),1.1,1);
         if(i%5===3)put(i,R()<.5?'boriken/barrier':'boriken/crowd',side(),1.08,1);
         if(i%13===6)put(i,'boriken/planter',side(),1.08,1);
         if(i%120===60)adAt(i,side());
-      }else if(z===11){
+      }else if(z===13){                                                                        // El Morro: walls across the lawn, kites overhead
+        if(i%6===0)put(i,'boriken/morro-wall',1,2.6,1);if(i%54===27)put(i,'boriken/morro-bastion',1,2.4,1);if(i%54===45)put(i,'boriken/morro-corner',1,2.5,1);
+        if(i%40===20)put(i,'boriken/cannon',1,1.5,1);
+        if(i%11===5)put(i,pick(['boriken/kite-a','boriken/kite-b','boriken/kite-c'],R),side(),1.6+R()*3,1);
+        if(i%4===0)put(i,'boriken/morro-railing',-1,1.06,1);
+        if(i%9===3)put(i,'boriken/lamp',-1,1.3,1);if(i%13===7)put(i,pick(palms,R),-1,1.6+R()*1.5,1);
+        if(i%21===10)put(i,pick(fans.concat(['boriken/crowd']),R),side(),1.4+R(),1);
+        if(i%130===65)adAt(i,-1);
+      }else if(z===14){                                                                        // Norzagaray: the wall's parapet on the sea side, the old city on the other
+        if(i%4===0)put(i,'boriken/morro-parapet',1,1.12,.55);if(i%60===30)put(i,'boriken/morro-bastion',1,1.9,.7);
+        if(i%4===2)house(i,-1,1.5);if(i%6===1)put(i,'boriken/lamp',-1,1.05,1);if(i%24===12)put(i,'boriken/power-lines',-1,1.1,1);
+        if(i%31===15)put(i,'boriken/flamboyan-young',-1,1.3,1);if(i%17===8)put(i,pick(fans,R),-1,1.15,1);
+      }else if(z===15){
+        if(s.lagoon){if(i%3===0){put(i,'boriken/balustrade',-1,1.06,1);put(i,'boriken/balustrade',1,1.06,1)}if(i%10===5){put(i,'boriken/bridge-lamp',-1,1.12,1);put(i,'boriken/bridge-lamp',1,1.12,1)}continue}
+        if(i%8===0)put(i,pick(['boriken/condo-a','boriken/condo-b'],R),-1,1.7+R()*.5,1);if(i%10===5)put(i,pick(['boriken/condo-a','boriken/condo-b'],R),1,1.8+R()*.6,1);
+        if(i%5===2)put(i,pick(tall,R),side(),1.2+R()*.3,1);if(i%8===6)put(i,'boriken/bridge-lamp',side(),1.06,1);
+        if(i%19===9)put(i,pick(fans,R),side(),1.15,1);if(i%110===55)adAt(i,side());
+      }else if(z===16){                                                                        // Piñones: pines, sea grape, fritters by the road
+        if(i%3===0)put(i,'boriken/casuarina',side(),1.3+R()*1.6,1);if(i%5===2)put(i,'boriken/seagrape',side(),1.12+R()*.4,1);
+        if(i%7===4)put(i,pick(tall,R),side(),1.6+R()*2,1);if(i%11===6)put(i,'boriken/beach',1,2.4,1);
+        if(i%70===35){put(i,'boriken/fryer',1,1.3,1);put(i+2,'boriken/table-set',1,1.35,1);put(i+3,'boriken/cooler',1,1.18,1);put(i-3,'boriken/aframe',1,1.14,1);put(i+5,pick(fans,R),1,1.3,1)}
+      }else if(z===11){                                                                        // Luquillo: the kiosko row on the beach side, PR-3's guardrail on the other
         if(s.gate&&!s._g){for(let k=0;k<30;k++)segments[mod(i+k,N)]._g=1;put(i+10,'boriken/sign-yunque',1,1.3,1.1)}
-        if(i%10===0)put(i,pick(['boriken/condo-a','boriken/condo-b','boriken/condo-a'],R),-1,1.7+R()*.6,1);
-        if(i%10===5&&R()<.15)put(i,'boriken/kioskos',-1,1.4,1);
-        if(i%9===3)put(i,'boriken/beach',1,1.9,1);
-        if(i%5===1)put(i,pick(palms,R),1,1.2+R()*.6,1);
-        if(i%6===4)put(i,pick(palms,R),-1,1.15+R()*.3,1);
-        if(i%17===8)put(i,'boriken/power-lines',-1,1.1,1);
-        if(i%19===9)put(i,pick(['boriken/fan-flag','boriken/fan-clap','boriken/fan-fan','boriken/crowd'],R),side(),1.2,1);
+        if(s.kioskos){const K=['teal','coral','yellow','lime'];
+          if(i%5===0)put(i,'boriken/kiosk-'+K[Math.floor(i/5)%4]+'-'+(1+Math.floor(i/20)%2),1,1.75,1);
+          if(i%40===37)put(i,'boriken/kiosk-end',1,1.6,1);
+          if(i%9===4)put(i,pick(['boriken/table-set','boriken/cooler','boriken/aframe','boriken/table-set'],R),1,1.17,1);
+          if(i%13===8)put(i,pick(fans,R),1,1.2,1);if(i%6===3)put(i,R()<.5?'boriken/casuarina':'boriken/palm-tall',1,3.3+R(),1);
+          if(i%2===0)put(i,'boriken/guardrail',-1,1.05,1);if(i%7===1)put(i,pick(tall,R),-1,1.5+R()*.6,1);
+          if(i%400===10)put(i,'boriken/billboard-lq',-1,1.35,1);continue}
+        if(i%9===3)put(i,'boriken/beach',1,1.9,1);if(i%5===1)put(i,pick(palms,R),1,1.2+R()*.6,1);if(i%6===4)put(i,pick(tall,R),-1,1.15+R()*.3,1);
         if(i%140===70)adAt(i,side());
+      }else if(z===17){                                                                        // the autopista home
+        if(s.moscoso){if(i%2===0){put(i,'boriken/guardrail',-1,1.05,1);put(i,'boriken/guardrail',1,1.05,1)}if(i%12===6){put(i,'boriken/bridge-lamp',-1,1.1,1);put(i,'boriken/bridge-lamp',1,1.1,1)}continue}
+        if(i%2===0){put(i,'boriken/guardrail',-1,1.05,1);put(i,'boriken/guardrail',1,1.05,1)}
+        if(i%6===3)put(i,pick(tall,R),side(),1.5+R()*.8,1);if(i%19===9)put(i,pick(['boriken/flamboyan','boriken/flamboyan-young'],R),side(),2+R()*1.5,1);
+        if(i%14===7)put(i,pick(['boriken/condo-a','boriken/condo-b'],R),side(),3+R()*2,1);if(i%25===12)put(i,'boriken/power-lines',-1,1.6,1);
+        if(i%90===45)adAt(i,side());
       }else{
         if(s.summit&&!s._t){for(let k=0;k<30;k++)segments[mod(i+k,N)]._t=1;put(i+14,'boriken/tower',-1,1.5,1.2);put(i+6,'boriken/flame-tree',1,1.4,1);put(i+8,'boriken/parrot',1,1.12,1);continue}
         const fl=['boriken/jungle-palms','boriken/tree-fern','boriken/bamboo','boriken/jungle-palms','boriken/tree-fern'];
         if(i%3===0)put(i,pick(fl,R),side(),1.25+R()*1.2,1);
         if(i%4===2)put(i,pick(fl,R),side(),2.8+R()*3,1);
-        if(i%19===9)put(i,'boriken/flame-tree',side(),1.6+R()*2,1);
+        if(i%19===9)put(i,R()<.5?'boriken/flamboyan-young':'boriken/flame-tree',side(),1.6+R()*2,1);
         if(i%47===23)put(i,R()<.75?'boriken/parrot':'boriken/parrot-sleep',side(),1.1,1);
         if(i%150===75)adAt(i,side());
       }
@@ -1331,26 +1383,78 @@ const sfx={ctx:null,mTimer:null,
     this.bassLP=c.createBiquadFilter();this.bassLP.type='lowpass';this.bassLP.frequency.value=520;this.bassLP.Q.value=4;this.bassLP.connect(this.mus);
     this.padLP=c.createBiquadFilter();this.padLP.type='lowpass';this.padLP.frequency.value=1300;this.padLP.connect(this.mus);
     const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=nb;
-    this.eg=c.createGain();this.eg.gain.value=0;this.ef=c.createBiquadFilter();this.ef.type='lowpass';this.ef.Q.value=5;this.ef.frequency.value=900;
-    this.o1=c.createOscillator();this.o1.type='sawtooth';this.o2=c.createOscillator();this.o2.type='square';
-    const o2g=c.createGain();o2g.gain.value=.35;this.o1.connect(this.ef);this.o2.connect(o2g);o2g.connect(this.ef);this.ef.connect(this.eg);this.eg.connect(this.fx);
-    this.o1.frequency.value=80;this.o2.frequency.value=40;this.o1.start();this.o2.start();
+    this.buildEngine();
     this.wind=this.loopNoise('lowpass',700);this.boostN=this.loopNoise('bandpass',1700);
     if(settings.music)this.musicStart();
   },
   loopNoise(type,f){const c=this.ctx,s=c.createBufferSource();s.buffer=this.noise;s.loop=true;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=c.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(this.fx);s.start();return g},
+  // Engines are built from the crank's firing harmonics: a V10 fires 5 times per turn, a V8 4, a V6 3.
+  // Each profile maps the 0..1 rev needle onto a real rpm range, then shapes the tone with drive and resonances.
+  ENGINES:{
+    v10:{lo:5200,hi:18500,fire:5,parts:[[1,'sawtooth',.5],[.5,'square',.16],[2,'sawtooth',.2],[3,'triangle',.08]],drive:2.4,res:[2600,7000],q:3.2,lp:[1800,9500],vol:.11,crack:1},
+    v8:{lo:1300,hi:8200,fire:4,parts:[[1,'sawtooth',.5],[.5,'sawtooth',.35],[.25,'square',.22],[2,'triangle',.1]],drive:3.2,res:[240,900],q:2,lp:[700,3600],vol:.14,lope:.45,crack:1.3},
+    v6t:{lo:4200,hi:13000,fire:3,parts:[[1,'sawtooth',.5],[.5,'square',.14],[2,'triangle',.18]],drive:1.6,res:[900,3200],q:1.6,lp:[1000,4200],vol:.1,turbo:1,crack:.5},
+  },
+  buildEngine(){const c=this.ctx;if(!c)return;
+    if(this.eng){const e=this.eng;e.oscs.forEach(o=>{try{o.o.stop()}catch(_){}});if(e.lfo)try{e.lfo.stop()}catch(_){};if(e.whine)try{e.whine.stop()}catch(_){};
+      try{e.out.disconnect()}catch(_){};this.eng=null}
+    const key=settings.engine||'v10',P=this.ENGINES[key];
+    const out=c.createGain();out.gain.value=0;out.connect(this.fx);this.eg=out;
+    if(!P){                                                    // the original arcade synth
+      const ef=c.createBiquadFilter();ef.type='lowpass';ef.Q.value=5;ef.frequency.value=900;
+      const o1=c.createOscillator();o1.type='sawtooth';const o2=c.createOscillator();o2.type='square';const o2g=c.createGain();o2g.gain.value=.35;
+      o1.connect(ef);o2.connect(o2g);o2g.connect(ef);ef.connect(out);o1.start();o2.start();
+      this.eng={key,P:null,out,ef,oscs:[{o:o1,m:1},{o:o2,m:.5}]};return}
+    const pre=c.createGain(),amp=c.createGain(),sh=c.createWaveShaper(),res=c.createBiquadFilter(),lp=c.createBiquadFilter();
+    const curve=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;curve[i]=Math.tanh(x*P.drive)/Math.tanh(P.drive)}sh.curve=curve;sh.oversample='2x';
+    res.type='peaking';res.Q.value=P.q;res.gain.value=9;lp.type='lowpass';lp.Q.value=.8;
+    pre.connect(amp);amp.connect(sh);sh.connect(res);res.connect(lp);lp.connect(out);
+    const oscs=P.parts.map(([m,type,g])=>{const o=c.createOscillator();o.type=type;const gg=c.createGain();gg.gain.value=g;o.connect(gg);gg.connect(pre);o.start();return{o,m}});
+    const e=this.eng={key,P,out,pre,amp,res,lp,oscs,gear:1,crackT:0,spool:0};
+    if(P.lope){const lfo=c.createOscillator();lfo.type='sine';const lg=c.createGain();lg.gain.value=P.lope;lfo.connect(lg);lg.connect(amp.gain);amp.gain.value=1-P.lope*.5;lfo.start();e.lfo=lfo}   // cross-plane burble
+    if(P.turbo){const w=c.createOscillator();w.type='sine';const wg=c.createGain();wg.gain.value=0;w.connect(wg);wg.connect(out);w.start();e.whine=w;e.whineG=wg}
+  },
+  burst(f0,f1,dur,vol,type='bandpass',q=1.4){const c=this.ctx,t=c.currentTime,src=c.createBufferSource();src.buffer=this.noise;src.playbackRate.value=.6+Math.random()*.8;
+    const fl=c.createBiquadFilter();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);src.connect(fl);fl.connect(g);g.connect(this.fx);src.start(t,Math.random()*.5);src.stop(t+dur+.02)},
+  revDemo(){if(!this.ctx||!this.eng)return;const e=this.eng,t0=this.ctx.currentTime;let k=0;const tick=()=>{if(k>34||state==='race'){e.out.gain.setTargetAtTime(0,this.ctx.currentTime,.1);return}
+      const x=k<14?k/14:k<20?1:Math.max(.25,1-(k-20)/14);this.engineAt(x,k<20,.6);k++;setTimeout(tick,50)};tick()},
+  engineAt(rpm,throttle,load){const e=this.eng,t=this.ctx.currentTime;if(!e)return;
+    if(!e.P){const f=62+rpm*250;e.oscs[0].o.frequency.setTargetAtTime(f,t,.04);e.oscs[1].o.frequency.setTargetAtTime(f*.5,t,.04);
+      e.ef.frequency.setTargetAtTime(500+rpm*2500+(throttle?700:0),t,.05);e.out.gain.setTargetAtTime(.045+(throttle?.06:.02)+rpm*.03,t,.06);return}
+    const P=e.P,r=P.lo+(P.hi-P.lo)*clamp(rpm,0,1.08),fc=r/60*P.fire;
+    e.oscs.forEach(o=>o.o.frequency.setTargetAtTime(fc*o.m,t,.03));
+    if(e.lfo)e.lfo.frequency.setTargetAtTime(r/60*.5,t,.05);
+    e.res.frequency.setTargetAtTime(P.res[0]+(P.res[1]-P.res[0])*rpm,t,.05);
+    e.lp.frequency.setTargetAtTime(P.lp[0]+(P.lp[1]-P.lp[0])*rpm*(throttle?1:.6),t,.05);
+    e.pre.gain.setTargetAtTime(throttle?1:.45,t,.05);
+    e.out.gain.setTargetAtTime(P.vol*(throttle?.75+rpm*.4:.35+rpm*.2)*load,t,.06);
+    if(e.whine){e.spool=lerp(e.spool,throttle?rpm:0,throttle?.06:.15);e.whine.frequency.setTargetAtTime(2800+e.spool*7000,t,.08);e.whineG.gain.setTargetAtTime(e.spool*e.spool*.022,t,.08)}
+  },
   rev:.25,
   update(r,inp,dt,active){
     if(!this.ctx)return;const t=this.ctx.currentTime;
-    if(!r||!active){this.eg.gain.setTargetAtTime(0,t,.12);this.wind.gain.setTargetAtTime(0,t,.2);this.boostN.gain.setTargetAtTime(0,t,.1);return}
-    const s=r.v/MAXV;let {rpm}=gearOf(s);
-    if(race.t<0){this.rev=lerp(this.rev,inp.throttle?.9:.25,Math.min(1,dt*(inp.throttle?5:3)));rpm=this.rev}
-    const f=62+rpm*250+(r.boost?22:0);
-    this.o1.frequency.setTargetAtTime(f,t,.04);this.o2.frequency.setTargetAtTime(f*.5,t,.04);
-    this.ef.frequency.setTargetAtTime(500+rpm*2500+(inp.throttle?700:0),t,.05);
-    this.eg.gain.setTargetAtTime(.045+(inp.throttle?.06:.02)+rpm*.03,t,.06);
+    if(!r||!active){if(this.eg)this.eg.gain.setTargetAtTime(0,t,.12);if(this.eng&&this.eng.whineG)this.eng.whineG.gain.setTargetAtTime(0,t,.1);this.wind.gain.setTargetAtTime(0,t,.2);this.boostN.gain.setTargetAtTime(0,t,.1);return}
+    const s=r.v/MAXV;let {rpm,gear}=gearOf(s);const thr=!!inp.throttle;
+    if(race.t<0){this.rev=lerp(this.rev,thr?.9:.25,Math.min(1,dt*(thr?5:3)));rpm=this.rev;gear=1}
+    const e=this.eng;
+    if(e&&e.P){
+      if(gear!==e.gear&&race.t>0){                                  // gear change: upshift crack, downshift blip
+        if(gear>e.gear)this.burst(3200,700,.07,.14*e.P.crack,'bandpass',1.1);
+        else{this.burst(1800,500,.09,.1*e.P.crack);this.engineAt(Math.min(1.05,rpm+.25),true,1)}
+        e.gear=gear}
+      if(e.lastThr&&!thr&&rpm>.55){if(e.P.turbo&&e.spool>.4)this.burst(5200,1400,.32,.07,'highpass',.7);}   // blow-off valve
+      if(!thr&&rpm>.5&&e.P.crack>=1&&Math.random()<dt*7*rpm)this.burst(900+Math.random()*900,300,.05,.09*e.P.crack,'bandpass',2);  // overrun pops
+      e.lastThr=thr}
+    this.engineAt(rpm+(r.boost?.04:0),thr,1);
     this.wind.gain.setTargetAtTime(Math.min(1.2,s)*.12,t,.2);this.boostN.gain.setTargetAtTime(r.boost?.13:0,t,.08);
+    // coquís sing in the rainforest
+    if(LEVEL&&segments.length){const z=race.local?segAt(mod(race.local.d,L)).za:-1;if(z===12&&Math.random()<dt*1.6)this.coqui()}
   },
+  coqui(){const c=this.ctx,t=c.currentTime+Math.random()*.2,v=.03+Math.random()*.03,pan=c.createStereoPanner?c.createStereoPanner():null;const dst=pan||this.fx;if(pan){pan.pan.value=Math.random()*2-1;pan.connect(this.fx)}
+    const note=(f0,f1,at,d)=>{const o=c.createOscillator();o.type='sine';o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+d);const g=c.createGain();g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.008);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(dst);o.start(at);o.stop(at+d+.02)};
+    note(1150,1100,t,.09);note(1900,2350,t+.13,.16)},     // "co" … "kí"
+
   tone(f,d,type='square',vol=.12,slide=0,when=0,bus=null){const c=this.ctx;if(!c)return;const t=when||c.currentTime;
     const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -1646,6 +1750,12 @@ function bgStrips(ids,factors,skylineAt=1){
   const first=artGet(ids[0]);if(!first)return false;const ar=first.width/first.height,rw=Math.max(HZ*ar/skylineAt,CW*.6),h=rw/ar;
   ids.forEach((id,k)=>{const img=artGet(id);if(!img)return;const o=mod(skyOff*rw*factors[k]*6,rw),top=HZ-h*skylineAt+1;for(let x=-o;x<CW;x+=rw)ctx.drawImage(img,x,top,rw+1,h)});return true}
 function bgSBA(off){const w=LEVEL.wet?'rain':'sunny';if(!bgStrips(['sba/far-'+w,'sba/mid-'+w,'sba/near-'+w],[.12,.32,.64]))ridge(LAYERS.alpsMid,off*.5,HZ+1,K*.2,'#41694a');if(!LEVEL.wet)setSun(CW*.68,HZ*.25)}
+let perlaFaded=null;
+function bgPerla(off,skyLow,z){const img=artGet('boriken/far-laperla');if(!img){bgBoriken(off,skyLow,z);return}
+  if(!perlaFaded){const c=mkc(img.width,img.height),g=c.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='destination-in';   // melt its sky into ours
+    const m=g.createLinearGradient(0,0,0,img.height);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(.3,'#000');m.addColorStop(1,'#000');g.fillStyle=m;g.fillRect(0,0,c.width,c.height);perlaFaded=c}
+  const h=HZ*.7,w=h*img.width/img.height,o=mod(skyOff*w*.6,w);for(let x=-o;x<CW;x+=w)ctx.drawImage(perlaFaded,x,HZ-h+1,w+1,h)}
+function bgCondado(off,skyLow,z){if(!bgStrips(['boriken/far-condado'],[.1],.62))bgBoriken(off,skyLow,z);setSun(CW*.74,HZ*.2)}
 function bgBoriken(off,skyLow,z){
   if(!bgStrips(['boriken/far'],[.1],.81)){ridge(LAYERS.alpsMid,off*.5,HZ+1,K*.2,'#2f7f45')}
   const sea=ctx.createLinearGradient(0,HZ,0,CH);sea.addColorStop(0,'#5fd6d2');sea.addColorStop(.35,'#2bb3c0');sea.addColorStop(1,'#137f9c');
@@ -1660,7 +1770,7 @@ function drawBackground(seg){
   const gr=ctx.createLinearGradient(0,0,0,HZ);gr.addColorStop(0,sky[0]);gr.addColorStop(.62,sky[1]);gr.addColorStop(1,sky[2]);
   ctx.fillStyle=gr;ctx.fillRect(0,0,CW,HZ+1);ctx.fillStyle=seg.col.fog;ctx.fillRect(0,HZ,CW,CH-HZ);
   bloomK=0;sunA=0;sunW=0;for(let z=0;z<Z;z++)bloomK+=ZONES[z].bloom*w[z];
-  const fns=[bgCoast,bgCanyon,bgCity,bgMountain,bgMountain,bgGreenHell,bgBigEasy,bgBigEasy,bgSBA,bgSBA,bgBoriken,bgBoriken,bgBoriken],groups=new Map();
+  const fns=[bgCoast,bgCanyon,bgCity,bgMountain,bgMountain,bgGreenHell,bgBigEasy,bgBigEasy,bgSBA,bgSBA,bgBoriken,bgBoriken,bgBoriken,bgBoriken,bgPerla,bgCondado,bgBoriken,bgCondado],groups=new Map();
   for(let z=0;z<Z;z++)if(w[z]>.01){const g=groups.get(fns[z])||{w:0,z,best:0};g.w+=w[z];if(w[z]>g.best){g.best=w[z];g.z=z}groups.set(fns[z],g)}   // zones sharing a backdrop draw it once
   for(const [fn,g] of groups){ctx.globalAlpha=Math.min(1,g.w);fn(skyOff,sky[2],g.z);ctx.globalAlpha=1}
 }
@@ -1800,12 +1910,13 @@ function drawGarage(){const c=$('#garageCv'),g=c.getContext('2d');g.clearRect(0,
 const clean=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9 _.\-!]/g,'').trim().slice(0,12)||'RACER';
 function refreshTitle(){renderTitleCar();const n=LEVELS.filter(l=>store.get('best_'+l.id,null)!=null).length;$('#bestLine').textContent=n?`TRACK RECORDS  ${n} / ${LEVELS.length}`:'TAP THE CAR TO OPEN THE GARAGE';$('#raceSub').textContent=`${LEVELS.length} tracks · 5 AI rivals · beat the record`}
 function renderSettings(){
-  const lab={steer:settings.steer==='tilt'?'TILT':'DRAG STICK',autoGas:settings.autoGas?'ON':'OFF',music:settings.music?'ON':'OFF',sfx:settings.sfx?'ON':'OFF',haptics:settings.haptics?'ON':'OFF',quality:settings.quality==='high'?'HIGH':'FAST',hd2d:settings.hd2d?'ON':'OFF'};
+  const lab={steer:settings.steer==='tilt'?'TILT':'DRAG STICK',autoGas:settings.autoGas?'ON':'OFF',music:settings.music?'ON':'OFF',sfx:settings.sfx?'ON':'OFF',engine:{v10:'V10 SCREAM',v8:'V8 RUMBLE',v6t:'TURBO V6',classic:'CLASSIC'}[settings.engine]||'V10 SCREAM',haptics:settings.haptics?'ON':'OFF',quality:settings.quality==='high'?'HIGH':'FAST',hd2d:settings.hd2d?'ON':'OFF'};
   $$('.opt').forEach(o=>o.querySelector('b').textContent=lab[o.dataset.set]);
 }
 $$('.opt').forEach(o=>o.addEventListener('click',async()=>{
   const k=o.dataset.set;sfx.ui();
   if(k==='steer'){if(settings.steer==='drag'){const ok=await enableTilt();if(ok)settings.steer='tilt';else $('#setNote').textContent='Tilt steering is not available on this device.'}else settings.steer='drag'}
+  else if(k==='engine'){const E=['v10','v8','v6t','classic'];settings.engine=E[(E.indexOf(settings.engine)+1)%E.length];sfx.buildEngine();setTimeout(()=>sfx.revDemo(),60)}
   else if(k==='quality'){settings.quality=settings.quality==='high'?'fast':'high';resize()}
   else settings[k]=!settings[k];
   saveSettings();sfx.setBus();renderSettings();
@@ -2175,7 +2286,7 @@ startAttract();
 const jp=new URLSearchParams(location.search).get('join');
 if(jp){$('#codeInput').value=jp.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);show('sJoin');setStatus('#joinStatus','You\'ve been invited to race! Pick a driver name and tap JOIN.')}
 else show('sTitle');
-window.__cc={levelById,buildTrack,get segs(){return segments},get LEVEL(){return LEVEL},get race(){return race},get state(){return state},act,net,keys,settings,hostOpen,netCfg,get curScreen(){return curScreen},show,get L(){return L},get N(){return N}};
+window.__cc={levelById,buildTrack,get segs(){return segments},get LEVEL(){return LEVEL},get race(){return race},get state(){return state},act,net,keys,settings,sfx,hostOpen,netCfg,get curScreen(){return curScreen},show,get L(){return L},get N(){return N}};
 requestAnimationFrame(frame);
 })();
 </script>
