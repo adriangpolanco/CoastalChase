@@ -1,6 +1,6 @@
 # Coastal Chase
 
-An arcade racing game with open-wheel (formula-style) cars, built mobile-first. It uses a pseudo-3D road renderer in the style of classic 80s arcade racers, and you can race friends peer-to-peer with a 4-character room code.
+An arcade racing game, built mobile-first. Race open-wheel (formula-style) cars on circuits, or cruise **San Juan Nights**: an open city at night with cops, pursuits and street races. It uses a pseudo-3D road renderer in the style of classic 80s arcade racers, and you can play with friends peer-to-peer using a 4-character room code.
 
 The whole game is one `index.html` file: no build step and no dependencies to install. Every car, palm tree, billboard and sound is generated in code. The only image files are the app icons.
 
@@ -18,7 +18,9 @@ Tip: open that URL on your phone and choose **Add to Home Screen**. The game the
 1. Tap **HOST**. You get a code like `K7QP`.
 2. Tap **💬 TEXT INVITE**. The share sheet opens with the code and a link already filled in. After you send it, **come back to the game and leave it on screen**. **SHARE LINK** opens the share sheet, or copies the link on desktop.
 3. A friend who taps the link lands on the Join screen with the code filled in. They pick a name and tap **JOIN**. Friends can also open the site and type the code.
-4. The host picks the laps (1, 2, 3 or 5), the traffic level and 0–4 AI rivals, then taps **START RACE**.
+4. The host picks a **MODE**:
+   - **Circuit race:** pick the laps (1, 2, 3 or 5), the traffic level and 0–4 AI rivals, then tap **START RACE**.
+   - **San Juan free roam:** tap **START FREE ROAM**. Everyone drives the same city and shows up on each other's minimap. Friends who join later go straight into the streets.
 
 You can have up to 6 human drivers and 8 cars in total. When a race ends, the host can tap **RACE AGAIN** or go back to the **LOBBY**.
 
@@ -48,6 +50,9 @@ You can have up to 6 human drivers and 8 cars in total. When a race ends, the ho
 | Brake | BRAKE | ↓ / S | LT |
 | Nitro | N₂O | Space / Shift | A / B / RB |
 | Pause | II button | Esc / P | Start |
+| U-turn (San Juan) | ↺ button | U | – |
+| City map (San Juan) | MAP on the minimap | M | – |
+| Start race at a marker | START on the card | Enter | – |
 
 **Earning N₂O:** your nitro tank fills when you pass traffic closely (*NEAR MISS*), when you sit in another car's slipstream, and slowly on its own over time.
 
@@ -123,6 +128,31 @@ The island run, 2 laps:
 
 Traffic is local: Corolla-style sedans, a wagon, an old tuned E30-style coupe, a winged tuner and a beach van. The music is a reggaeton (dembow) beat.
 
+## San Juan Nights (free roam)
+
+Tap **SAN JUAN** on the title screen. The city is a street network with real junctions. You turn at intersections and can drive anywhere.
+
+**The map:** Viejo San Juan (blue adoquines), El Morro, La Perla below the wall, Puerta de Tierra, the piers and the Puerto Nuevo container port, the Dos Hermanos and Esteves bridges, Condado, Santurce, the autopista (PR-26), Hato Rey, the Moscoso bridge, the airport and Isla Verde.
+
+**Turning:** as you near a junction, arrows at the top show each exit with its street name. Steer, or move into the left or right lane, to pick a turn. The highlighted exit locks in just before the crossing. Straight is the default. Brake for a 90° corner, or you'll run wide into the kerb. The ↺ button turns you around when you're slow.
+
+**Minimap and GPS:** the minimap turns with you. It shows race markers, friends (with names), cops, roadblocks and the helicopter. Tap **MAP** to see the whole city, then tap a race to set the GPS. A cyan line then leads you there, and at a T-junction the GPS exit is the default.
+
+**Street races:** drive into a coloured light beam to open the race card, then tap **START**.
+- **Sprint** (yellow): A to B.
+- **Circuit** (cyan): 2–3 laps of a loop.
+- **Checkpoint** (pink): reach each neon arch before the timer runs out. Each arch adds time.
+
+There are 8 races: Adoquines, Ruta 26, Fortaleza Loop, Condado Strip, Muelles, Moscoso Dash, La Perla Plunge and El Morro. Side streets are barricaded during a race, so the route turns for you. Solo races have 3 AI rivals. Online, the race card invites the whole room. Friends get 9 seconds to tap **JOIN**, and everyone who joins is moved to the grid.
+
+**Cops:** patrol cars cruise the city. Speeding past one (about 190 km/h or more), crashing near one, or ramming one starts a pursuit.
+- **Heat 1–5** (the stars at the top) rises the longer you run. Higher heat brings more units, then spike strips (2+), roadblocks with a gap to thread (3+), heavier SUVs (4+) and a helicopter with a spotlight (5).
+- **BUSTED:** if you stop with a cop on top of you, the red bar fills. You lose some bounty and restart at the station in Puerta de Tierra.
+- **EVADED:** break line of sight to fill the blue bar, then hide out until the green **COOLDOWN** bar fills. Green dots on the minimap are hideouts (La Perla, the container stacks, the Morro lawn, under the Moscoso bridge). Cooldown runs 3× faster in one.
+- Spikes slow you for about 25 seconds. Disabling a cop, evading a roadblock and escaping all add **bounty**, which is saved on your phone.
+
+**Online roam:** each phone runs its own cops and the city's traffic. Traffic follows the clock, so every phone shows the same cars without sending them. Positions travel through the host 10 times a second.
+
 ## Engine sounds
 
 **Settings → ENGINE SOUND** picks your car's sound: **V10 SCREAM** (default, up to 18,500 rpm), **V8 RUMBLE** (low cross-plane burble), **TURBO V6** (turbo whistle and a blow-off hiss when you lift) or **CLASSIC** (the original arcade sound). Every engine is synthesized in code with gear shifts: a crack on upshifts, a throttle blip on downshifts, and pops on overrun.
@@ -139,7 +169,11 @@ Settings → **HD-2D LIGHTING** turns off the blur, glow, sun rays and particles
 
 ## Garage
 
-The art-pack racers are all in the game: Scarlet Kite, Tidal Fin, Solar Flare, Night Relay, Orchid X and Brass Comet, plus two special paint jobs. Pick yours under **GARAGE** on the title screen. Your car is saved on your phone and goes with you into multiplayer. If two drivers in a room pick the same car, the host gives the joiner the next free one.
+The garage has two classes. Switch between them with the **FORMULA** and **STREET TUNERS** tabs.
+- **Formula:** the art-pack racers Scarlet Kite, Tidal Fin, Solar Flare, Night Relay, Orchid X and Brass Comet, plus two special paint jobs.
+- **Street tuners:** Borinquen R (three paints), Cajita (two paints), Neón GT and Rosa Libre. Tuners have a lower top speed than formula cars but grip a little harder.
+
+Any car works in every mode. Pick yours under **GARAGE** on the title screen. Your car is saved on your phone and goes with you into multiplayer. If two drivers in a room pick the same car, the host gives the joiner the next free one.
 
 ## Chat and voice (multiplayer)
 
@@ -170,7 +204,9 @@ The tracks have billboards that say **YOUR AD HERE**: two face the starting grid
 
 ## Art credits
 
-The cars, traffic, roadside scenery, chevrons, barriers, tire walls, cones and start gantry come from the **Coastal Chase vehicle and roadside art pack**, the forest, bridges, marshals, spectators and horizon on Green Hell come from the **Green Hell art pack**, and SBA, The Big Easy and Boriken use their own art sets (the `art` folder) (`coastal-chase-art.js`, loaded from its own file). The mountain pines, flags, city tower blocks and canyon rocks are generated in code. If `coastal-chase-art.js` is missing, the game falls back to its built-in art.
+The cars, traffic, roadside scenery, chevrons, barriers, tire walls, cones and start gantry come from the **Coastal Chase vehicle and roadside art pack**, the forest, bridges, marshals, spectators and horizon on Green Hell come from the **Green Hell art pack**, and SBA, The Big Easy and Boriken use their own art sets (the `art` folder) (`coastal-chase-art.js`, loaded from its own file). The mountain pines, flags, city tower blocks and canyon rocks are generated in code.
+
+**San Juan Nights** reuses the day art and turns it to night in code: sprites are tinted toward moonlight blue, and condo windows light up. The following are drawn in code: cones, spike strips, police barricades, race beams, neon checkpoint arches, green highway signs, traffic lights, the night skyline, police cruisers and SUVs, the helicopter, oncoming headlights, container stacks, cranes, hotels, shopfronts and glass towers. To swap in painted police, street-car or night-building sheets, cut them into the `art/` folder and list them in `EXTRAS`. If `coastal-chase-art.js` is missing, the game falls back to its built-in art.
 
 ## Tweaking
 
@@ -180,6 +216,8 @@ Everything is in `index.html`:
 - **Car liveries:** the `LIVERIES` array.
 - **Handling:** the constants near the top (`MAXV`, `ACCEL`, `CENTRIFUGAL`, and so on).
 - **Roadside objects:** `placeSprites()`.
+- **San Juan streets:** `CNODES` (junctions: map position, elevation) and `CEDGES` (streets: kind, district, name, bend points). District night colours are in `CDIST`. Street races are in `CRACES`, and hideouts in `HIDEOUTS`.
+- **Police:** `HEAT_UNITS` (units per heat level) and `updateCops()`.
 
 ## Credits
 
