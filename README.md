@@ -107,6 +107,14 @@ An original, counter-clockwise California road course, 3 laps.
 6. **Turn 9:** keeps falling into a fast sweeping left with its inside left open, so the exit curb stays in view. The whole drop from the top of the Corkscrew to Turn 9 is about 30 road units, scaled the same way.
 7. **Turns 10–11:** a right, then a tight left onto the straight, with room to take a late apex and get on the throttle early. Boards count you down to it too. Pick a different line from a rival and drag-race to the line.
 
+Around the lap:
+- **Start/finish:** a gantry with start lights, a pit building, a covered grandstand, a race-control tower, timing pylons and pit walls.
+- **Turn 2 and Turn 11:** bleachers, fans, catch fence, hay bales and marshal posts.
+- **Spectator ridge (Turns 5–6):** motorhomes, pickups, canopies, a food stand and portable toilets.
+- **The climb:** a footbridge over the track and a ranch fence up the hill.
+- **Corkscrew hilltop:** a water tank.
+- **Everywhere:** golden oak hills and groves, with a hills panorama on the horizon.
+
 The forked oak only appears at the Corkscrew, so you can use it as a landmark. Other oaks, dry grass, campers and tire walls line the rest of the lap. The track-select card uses the Dry Lagoon poster, and the dry-lake panorama is the distant background.
 
 ## SBA and weather

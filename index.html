@@ -1057,6 +1057,14 @@ const EXTRAS={ // id: [file, worldWidth (car widths), anchorY]
  'boriken/car-corolla':['boriken/car-corolla.webp',.9],'boriken/car-wagon':['boriken/car-wagon.webp',.88],'boriken/car-hatch-blue':['boriken/car-hatch-blue.webp',.92],
  'drylagoon/valley':['drylagoon/dry-lake-valley.webp'],'drylagoon/crest-oak':['drylagoon/crest-oak.webp',7],'drylagoon/lookout':['drylagoon/lookout-tower.webp',3.6],
  'drylagoon/windsock':['drylagoon/ridge-windsock.webp',3.4],'drylagoon/sandstone':['drylagoon/sandstone-outcrop.webp',6],'drylagoon/camper':['drylagoon/spectator-camper.webp',3.2],'drylagoon/tyres':['drylagoon/tire-wall.webp',2.6],
+ 'drylagoon/hills':['drylagoon/hills-panorama.webp'],'drylagoon/gantry':['drylagoon/start-finish-gantry.webp',5],'drylagoon/footbridge':['drylagoon/pedestrian-footbridge.webp',5],
+ 'drylagoon/grandstand':['drylagoon/covered-grandstand.webp',9],'drylagoon/bleachers':['drylagoon/open-grandstand.webp',7],'drylagoon/pits':['drylagoon/pit-building.webp',8],
+ 'drylagoon/tower':['drylagoon/race-control-tower.webp',3],'drylagoon/pylon':['drylagoon/timing-pylon.webp',1.1],'drylagoon/marshal':['drylagoon/marshal-post.webp',3],
+ 'drylagoon/fence':['drylagoon/catch-fence.webp',3],'drylagoon/wall':['drylagoon/concrete-wall.webp',2.2],
+ 'drylagoon/hill':['drylagoon/golden-oak-hill.webp',12],'drylagoon/hill-wide':['drylagoon/golden-oak-hill-wide.webp',16],'drylagoon/grove':['drylagoon/three-oak-grove.webp',7.5],
+ 'drylagoon/hay':['drylagoon/hay-bale-barrier.webp',1.7],'drylagoon/fans':['drylagoon/spectators-on-bank.webp',4.5],'drylagoon/canopy':['drylagoon/canopy-chairs-cooler.webp',2.6],
+ 'drylagoon/pickups':['drylagoon/parked-pickups-and-suv.webp',4.2],'drylagoon/motorhome':['drylagoon/motorhome-campsite.webp',4.4],'drylagoon/food':['drylagoon/striped-awning-food-stand.webp',2.4],
+ 'drylagoon/toilets':['drylagoon/portable-toilets.webp',3],'drylagoon/ranch-fence':['drylagoon/wooden-fence-gate.webp',3.6],'drylagoon/tank':['drylagoon/hilltop-water-tank.webp',3],
  'boriken/van':['boriken/van.webp',.95],'boriken/car-e30':['boriken/car-e30.webp',.92],'boriken/car-tuned':['boriken/car-tuned.webp',.98],
  // San Juan Nights
  'night/cop-rear':['night/cop-rear.webp',.95],'night/cop-rear-on':['night/cop-rear-on.webp',.95],'night/cop-front':['night/cop-front.webp',.95],'night/suv-rear':['night/suv-rear.webp',1.02],
@@ -1081,6 +1089,9 @@ Object.assign(ART_HIT,{'boriken/morro-bastion':.95,'boriken/morro-wall':.97,'bor
 Object.assign(ART_HIT,{'boriken/fort-wall':.95,'boriken/garita':.8,'boriken/house-red':.95,'boriken/house-orange':.95,'boriken/condo-a':.9,'boriken/condo-b':.9,'boriken/kioskos':.9,
  'boriken/palm':.12,'boriken/palm-sway':.12,'boriken/palm-lean':.12,'boriken/jungle-palms':.5,'boriken/tree-fern':.3,'boriken/bamboo':.5,'boriken/flame-tree':.2,'boriken/tower':.7,'boriken/sign':.85,
  'boriken/sign-bienvenidos':.85,'boriken/sign-yunque':.85,'boriken/crowd':.8,'boriken/fan-flag':.6,'boriken/fan-clap':.6,'boriken/fan-fan':.6,'boriken/lamp':.25,'boriken/planter':.7,'boriken/barrier':.9});
+Object.assign(ART_HIT,{'drylagoon/grandstand':.95,'drylagoon/bleachers':.95,'drylagoon/pits':.95,'drylagoon/tower':.9,'drylagoon/pylon':.8,'drylagoon/marshal':.9,
+ 'drylagoon/fence':1,'drylagoon/wall':1,'drylagoon/grove':.3,'drylagoon/hay':1,'drylagoon/fans':.8,'drylagoon/canopy':.9,'drylagoon/pickups':.95,'drylagoon/motorhome':.95,
+ 'drylagoon/food':.9,'drylagoon/toilets':.95,'drylagoon/ranch-fence':1,'drylagoon/tank':.6});
 Object.assign(ART_HIT,{'drylagoon/crest-oak':.15,'drylagoon/lookout':.7,'drylagoon/windsock':.08,'drylagoon/sandstone':.85,'drylagoon/camper':.9,'drylagoon/tyres':.95});
 Object.assign(ART_HIT,{'bigeasy/creole-townhouse':.95,'bigeasy/jazz-club':.95,'bigeasy/gas-lamp':.2,'bigeasy/streetcar':.9,'bigeasy/streetcar-stop':.8,'bigeasy/brass-band':.8,
  'bigeasy/balcony-crowd':.8,'bigeasy/barrier-crowd':.9,'bigeasy/barrier-bunting':.9,'bigeasy/float-crown':.85,'bigeasy/float-mask':.85,'bigeasy/cemetery-gate':.9,'bigeasy/bayou-dock':.6,
@@ -1129,7 +1140,7 @@ function paintBody(c,{h,s:sm,l:lm}){try{const g=c.getContext('2d'),id=g.getImage
   g.putImageData(id,0,0)}catch(e){}}
 function streetSprite(lv,k,v){
   if(carCache[k])return carCache[k];let c;
-  if(v!==1&&lv.turn&&artGet(lv.turn)){c=artSprite(lv.turn,1,v===0);carCache[k]=c;return c}
+  if(v!==1&&lv.turn&&artGet(lv.turn)){c=artSprite(lv.turn,1,v===2);carCache[k]=c;return c}
   if(v!==1)return streetSprite(lv,k.slice(0,-2)+'_1',1);
   if(lv.art&&ARTCAT[lv.art]&&artGet(lv.art)){const a=artSprite(lv.art,1,false,lv.hue);c=mkc(a.width,a.height);c.getContext('2d').drawImage(a,0,0);if(lv.recolor)paintBody(c,lv.recolor);c.worldW=CAR_FRAME_W*.98;c.anchor=a.anchor||[.5,.985];c.hit=0;carCache[k]=c;return c}
   c=mk(260,173,CAR_FRAME_W*.98,(g,w,h)=>drawTuner(g,w,h,lv.code||lv.main));c.anchor=[.5,.975];if(!lv.art)carCache[k]=c;return c}
@@ -1235,6 +1246,11 @@ function placeArtSprites(){ // scenery from the Coastal Chase art pack
     for(let i=-48;i<48;i+=9)put(i,'sba/pit-garages'+w,-1,1.45,1);for(let i=-40;i<50;i+=30)put(i,'sba/main-grandstand'+w,1,1.7,1);put(5,'sba/pit-wall-timing-tower'+w,-1,1.08,1)}
   else if(segments[0].za===10&&ARTCAT['boriken/crowd']){for(let i=-30;i<44;i+=6){put(i,'boriken/barrier',-1,1.06,1);put(i+3,'boriken/barrier',1,1.06,1);put(i+1,'boriken/crowd',-1,1.25,1);put(i+4,'boriken/crowd',1,1.25,1)}
     put(26,'boriken/sign-bienvenidos',1,2.3,1.2)}
+  else if(segments[0].za===18&&ARTCAT['drylagoon/wall']){
+    for(let i=-56;i<64;i+=2){put(i,'drylagoon/wall',-1,.22,1);put(i,'drylagoon/wall',1,.22,1)}
+    put(-24,'drylagoon/pits',1,.55,1);put(6,'drylagoon/pits',1,.55,1);put(36,'drylagoon/tower',1,.6,1);
+    put(-10,'drylagoon/grandstand',-1,.5,1);put(20,'drylagoon/grandstand',-1,.5,1);put(48,'drylagoon/bleachers',-1,.5,1);
+    put(-38,'drylagoon/pylon',-1,.3,1);put(62,'drylagoon/pylon',1,.3,1)}
   else if(segments[0].za===18&&ARTCAT['drylagoon/tyres']){for(let i=-36;i<46;i+=6){put(i,'drylagoon/tyres',-1,1.12,1);put(i+3,'drylagoon/tyres',1,1.12,1)}for(let i=-30;i<40;i+=17)put(i,'drylagoon/camper',-1,2.4,1)}
   else if(segments[0].za===5&&ARTCAT['greenhell/grandstand']){for(let i=-30;i<40;i+=14){put(i,'greenhell/grandstand',-1,1.5,1);put(i+7,'greenhell/grandstand',1,1.5,1)}}
   else for(let i=6;i<46;i+=5){put(i,'circuit/tire-wall',-1,1.15,1);put(i,'circuit/tire-wall',1,1.15,1)}
@@ -1381,6 +1397,36 @@ function placeArtSprites(){ // scenery from the Coastal Chase art pack
       if(s.tyresR&&i%5===0)put(i,'drylagoon/tyres',1,1.55,1);
       if(s.tyresL&&i%5===0)put(i,'drylagoon/tyres',-1,1.55,1);
       if(s.campers&&i%13===0)put(i,'drylagoon/camper',-1,2.6+R()*1.6,1);
+      if(ARTCAT['drylagoon/hill']){const B=n=>'drylagoon/'+n,Ls=s.campers,j=i;
+        // spectator ridge (Turns 5-6): motorhomes, trucks, tents, food, fans
+        if(Ls&&j%13===6)put(j,B(['motorhome','pickups','canopy','food','toilets','fans','motorhome','canopy'][(j/13|0)%8]),-1,1.3+R()*.8,1);
+        if(Ls&&j%9===4)put(j,B(['fans','canopy','pickups'][(j/9|0)%3]),1,1.6+R()*1.2,1);
+        // Turn 2: bleachers and fans on the outside, hay bales and catch fence, a marshal on the inside
+        if(j===226)put(j,B('marshal'),-1,.6,1);
+        if(j>=244&&j<=300&&j%4===0)put(j,B('fence'),1,.35,1);
+        if(j===262||j===296)put(j,B('bleachers'),1,1.1,1);
+        if(j===280)put(j,B('fans'),1,1.2,1);
+        if(j>=240&&j<=304&&j%6===2)put(j,B('hay'),1,.3,1);
+        // the climb: a footbridge over the track and ranch fence up the hill
+        if(j===742){const f=artSprite(B('footbridge'),1,false);f.worldW=ROAD_W*2.8;f.hit=0;add(j,f,0)}
+        if(j>=690&&j<=812&&j%7===0)put(j,B('ranch-fence'),1,1.25,1);
+        // the Corkscrew: water tank on the hilltop, marshal beyond the gravel
+        if(j===826)put(j,B('tank'),1,4.5,1);
+        if(j===868)put(j,B('marshal'),1,1.6,1);
+        if(j===884)put(j,B('fans'),-1,2.5,1);
+        // Turn 9: fans and bales on the outside only
+        if(s.open&&j%14===0)put(j,B(j%28?'fans':'hay'),1,j%28?1.3:.35,1);
+        // Turn 11 and the run to the line: bleachers, fence, bales, marshal
+        if(j===1150)put(j,B('marshal'),-1,.7,1);
+        if(j>=1166&&j<=1230&&j%4===2)put(j,B('fence'),1,.35,1);
+        if(j===1190||j===1226)put(j,B('bleachers'),1,1.1,1);
+        if(j===1206)put(j,B('food'),-1,1.4,1);
+        if(j>=1166&&j<=1236&&j%6===0)put(j,B('hay'),1,.3,1);
+        // the golden hills: big oak hills and groves far out, so the field never runs flat to the horizon
+        if(j%23===11)put(j,B(R()<.5?'hill':'hill-wide'),side(),5+R()*6,1);
+        if(j%17===8&&!s.open)put(j,B('grove'),side(),2.8+R()*3,1);
+        if(!Ls&&!s.runoff&&!s.open&&j%61===30)put(j,B(['toilets','canopy','pickups'][(j/61|0)%3]),-1,2+R(),1);
+      }
       const busy=s.oak||s.open||s.runoff;
       if(!busy&&i%11===0)add(i,pick(D.oaks,R),side()*(2+R()*3));                          // crooked oaks on the golden hills
       if(s.open){if(i%11===0)add(i,pick(D.oaks,R),2+R()*2)}                              // Turn 9: keep the inside (left) clear
@@ -1893,6 +1939,7 @@ function drawSprite(img,scale,x,y,ox,oy,clipY,alpha=1){
 function drawGantry(seg,alpha){
   const p=seg.p1;if(p.camera.z<=DEPTH)return;
   if(LEVEL.id==='sba'&&ARTCAT['sba/start-gantry-off-dry']){const g=artSprite('sba/start-gantry-'+(race&&race.t<0&&race.mode!=='attract'?'red':'off')+(LEVEL.wet?'-wet':'-dry'),1,false);g.worldW=ROAD_W*2.7;drawSprite(g,p.screen.scale,p.screen.x,p.screen.y,-.5,-g.anchor[1],seg.clip,alpha);return}
+  if(LEVEL.id==='drylagoon'&&ARTCAT['drylagoon/gantry']){const g=artSprite('drylagoon/gantry',1,false);g.worldW=ROAD_W*2.7;drawSprite(g,p.screen.scale,p.screen.x,p.screen.y,-.5,-g.anchor[1],seg.clip,alpha);return}
   if(ART){const g=artSprite('circuit/start-gantry',1,false);g.worldW=ROAD_W*2.7;drawSprite(g,p.screen.scale,p.screen.x,p.screen.y,-.5,-g.anchor[1],seg.clip,alpha);return}
   const s=p.screen.scale,hw=p.screen.w*1.2,xL=p.screen.x-hw,xR=p.screen.x+hw,y=p.screen.y,postW=Math.max(1.5,s*170*K),postH=s*2700*K,bh=s*720*K;
   const vis=Math.max(0,Math.min(y,seg.clip)-(y-postH));ctx.globalAlpha=alpha;
@@ -2041,7 +2088,9 @@ function bgBoriken(off,skyLow,z){
 // Dry Lagoon: the dry-lake panorama sits low behind a near ridge of golden hills; over the Corkscrew the ridge drops away and the valley opens
 function bgDryLagoon(off,skyLow,z){const valley=z===19;
   bgStrips(['drylagoon/valley'],[.1],valley?.72:.5);
-  if(!valley)ridge(LAYERS.alpsMid,off*.5,HZ+1,K*.13,'#c8a35a');
+  if(!valley){const img=artGet('drylagoon/hills');
+    if(img){const h=Math.min(HZ*.5,CW*.26),w=h*img.width/img.height,o=mod(skyOff*w*1.3,w);for(let x=-o;x<CW;x+=w)ctx.drawImage(img,x,HZ-h+2,w+1,h)}
+    else ridge(LAYERS.alpsMid,off*.5,HZ+1,K*.13,'#c8a35a')}
   setSun(CW*.24,HZ*.18)}
 function bgBigEasy(off,skyLow,z){bgStrips(['bigeasy/far'],[.1],.68);ridge(LAYERS.alpsMid,off*.6,HZ+1,K*(z===7?.13:.05),z===7?'#120c22':'#1a1030')}
 function drawBackground(seg){
