@@ -115,6 +115,8 @@ Around the lap:
 - **Corkscrew hilltop:** a water tank.
 - **Everywhere:** golden oak hills and groves, with a hills panorama on the horizon.
 
+Street cars are drawn a little smaller than before, so they sit right next to the formula cars and the scenery. The Boriken street cars and the Boriken traffic have turning (3/4) and front views. The formula cars show their own painted fronts in the rear-view mirror and to oncoming traffic in San Juan.
+
 The forked oak only appears at the Corkscrew, so you can use it as a landmark. Other oaks, dry grass, campers and tire walls line the rest of the lap. The track-select card uses the Dry Lagoon poster, and the dry-lake panorama is the distant background.
 
 ## SBA and weather
