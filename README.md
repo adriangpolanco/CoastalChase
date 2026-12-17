@@ -59,18 +59,26 @@ You can have up to 6 human drivers and 8 cars in total. When a race ends, the ho
 
 ## Tracks
 
-There are 9 tracks.
+There are 10 tracks in two groups. Track select and the multiplayer lobby show them under these headings.
+
+**TRACKS** (road courses)
+
+| Track | What it's like |
+|---|---|
+| **Green Hell** | An original forest ring inspired by the classic German circuit. One lap is 2–3× any other track; 2 laps by default |
+| **SBA** | An original Ardennes circuit that follows the classic Belgian lap. The weather is random, and rain means less grip |
+| **Dry Lagoon** *(new)* | An original California road course in golden hills: a double-apex hairpin, a long climb, the blind Corkscrew, and a fast descent toward a dry lake |
+
+**ROUTES**
 
 | Track | What it's like |
 |---|---|
 | **Sunset Coast** | Beach boulevard with fast sweepers and palms |
 | **Red Canyon** | Desert switchbacks and blind crests under a synthwave sun |
 | **Neon City** | Midnight streets, long straights, heavy traffic |
-| **Summit Spiral** *(new)* | Spiral up the mountain, cross the snowy summit, then spiral back down |
-| **Green Hell** *(new)* | An original forest ring inspired by the classic German circuit. One lap is 2–3× any other track; 2 laps by default |
-| **SBA** *(new)* | An original Ardennes circuit that follows the classic Belgian lap. The weather is random, and rain means less grip |
-| **The Big Easy** *(new)* | A New Orleans-inspired night race: the Quarter, the riverfront, a river bridge and the bayou |
-| **Boriken** *(new)* | A Puerto Rico-inspired race: Old San Juan, the beachfront strip and the El Yunque rainforest, set to a reggaeton beat |
+| **Summit Spiral** | Spiral up the mountain, cross the snowy summit, then spiral back down |
+| **The Big Easy** | A New Orleans-inspired night race: the Quarter, the riverfront, a river bridge and the bayou |
+| **Boriken** | A Puerto Rico-inspired race: Old San Juan, the beachfront strip and the El Yunque rainforest, set to a reggaeton beat |
 | **Grand Tour** | Coast, canyon and city in one long lap |
 
 On Summit Spiral you drive on a ledge, with a cliff wall on the inside and a guard-railed drop on the outside. Rivals who aren't on your stretch of road still show up: cars above you appear on the spiral road wrapped around the peak, and cars below appear on the switchbacks in the valley, each with a name tag and a glow in their team colour.
@@ -87,6 +95,19 @@ A pure race circuit: there is no road traffic, and steel barriers line both side
 - **A long back straight** for slipstream and N₂O battles before the final chicane.
 
 In the lobby, picking Green Hell sets 2 laps and turns traffic off automatically. The host can still change both.
+
+## Dry Lagoon
+
+An original, counter-clockwise California road course, 3 laps.
+1. **Turn 1:** a left kink over a blind rise, then down to the hairpin.
+2. **Turn 2:** a broad left that tightens to a late second apex. Each apex has its own short curb with a gap between them, and the sandstone outcrop marks the second one. 3, 2, 1 boards count you down to it.
+3. **Turns 3–6:** two rights, then two uphill lefts past campers on the spectator ridge.
+4. **The climb:** a long uphill straight. The orange windsock and the lookout come into view on the skyline, and large 3, 2, 1 boards count down to the Corkscrew.
+5. **The Corkscrew (Turns 8 and 8A):** you turn left while still climbing, so the hill hides the road below. The first apex is at the lip, marked by the forked oak. Then the road plunges into a steep right, and the right-hand curb and the dry-lake valley appear together. The real corner's grades (about 12 % to 18 %) are scaled up 1.5× to match the other hills in the game, so the drop reads from the chase camera. Green painted runoff and gravel sit beside the curbs.
+6. **Turn 9:** keeps falling into a fast sweeping left with its inside left open, so the exit curb stays in view. The whole drop from the top of the Corkscrew to Turn 9 is about 30 road units, scaled the same way.
+7. **Turns 10–11:** a right, then a tight left onto the straight, with room to take a late apex and get on the throttle early. Boards count you down to it too. Pick a different line from a rival and drag-race to the line.
+
+The forked oak only appears at the Corkscrew, so you can use it as a landmark. Other oaks, dry grass, campers and tire walls line the rest of the lap. The track-select card uses the Dry Lagoon poster, and the dry-lake panorama is the distant background.
 
 ## SBA and weather
 
@@ -131,7 +152,7 @@ Traffic is local: Corolla-style sedans, a wagon, an old tuned E30-style coupe, a
 
 ## San Juan Nights (free roam)
 
-Tap **SAN JUAN** on the title screen. The city is a street network with real junctions. You turn at intersections and can drive anywhere.
+Tap **SAN JUAN** on the title screen. The city is a street network with real junctions. You turn at intersections and can drive anywhere. In San Juan you always work the throttle yourself (the **GAS** button), even if *Auto-throttle* is on in Settings, so you can stop at race beams and junctions. **MAP → HOW TO PLAY** has the instructions in the game.
 
 **The map:** Viejo San Juan (blue adoquines), El Morro, La Perla below the wall, Puerta de Tierra, the piers and the Puerto Nuevo container port, the Dos Hermanos and Esteves bridges, Condado, Santurce, the autopista (PR-26), Hato Rey, the Moscoso bridge, the airport and Isla Verde.
 
@@ -176,7 +197,7 @@ Settings → **HD-2D LIGHTING** turns off the blur, glow, sun rays and particles
 
 The garage has two classes. Switch between them with the **FORMULA** and **STREET TUNERS** tabs.
 - **Formula:** the art-pack racers Scarlet Kite, Tidal Fin, Solar Flare, Night Relay, Orchid X and Brass Comet, plus two special paint jobs.
-- **Street tuners:** Borinquen R (three paints), Cajita (two paints), Lima Hatch, Morado GT, Plata RS, Blanco 85, Naranja Rotor and Negro V8. Tuners have a lower top speed than formula cars but grip a little harder. The six newest tuners have their own turning frames, and every tuner has its own engine sound: a high-revving four with a cam kick (Lima Hatch), turbo straight-sixes with a blow-off valve (Borinquen R, Morado GT), a burbly turbo boxer (Plata RS), a raspy straight-six (Cajita, Blanco 85), a brapping rotary (Naranja Rotor) and a supercharged V8 (Negro V8). You hear yours rev when you pick it in the garage. Some of them also show up in the city's traffic, and a friend driving toward you online shows their car's front view.
+- **Street tuners:** Borinquen R, Boriken Oro and Boriken Menta (the last two are repainted gold and mint, keeping red taillights and the real Puerto Rico flag), Cajita (two paints), Lima Hatch, Morado GT, Plata RS, Blanco 85, Naranja Rotor and Negro V8. Tuners have a lower top speed than formula cars but grip a little harder. The six newest tuners have their own turning frames, and every tuner has its own engine sound: a high-revving four with a cam kick (Lima Hatch), turbo straight-sixes with a blow-off valve (Borinquen R, Morado GT), a burbly turbo boxer (Plata RS), a raspy straight-six (Cajita, Blanco 85), a brapping rotary (Naranja Rotor) and a supercharged V8 (Negro V8). You hear yours rev when you pick it in the garage. Some of them also show up in the city's traffic, and a friend driving toward you online shows their car's front view.
 
 Any car works in every mode. Pick yours under **GARAGE** on the title screen. Your car is saved on your phone and goes with you into multiplayer. If two drivers in a room pick the same car, the host gives the joiner the next free one.
 
@@ -211,7 +232,7 @@ The tracks have billboards that say **YOUR AD HERE**: two face the starting grid
 
 The cars, traffic, roadside scenery, chevrons, barriers, tire walls, cones and start gantry come from the **Coastal Chase vehicle and roadside art pack**, the forest, bridges, marshals, spectators and horizon on Green Hell come from the **Green Hell art pack**, and SBA, The Big Easy and Boriken use their own art sets (the `art` folder) (`coastal-chase-art.js`, loaded from its own file). The mountain pines, flags, city tower blocks and canyon rocks are generated in code.
 
-**San Juan Nights** mixes the Boriken day art, turned to night in code (sprites are tinted toward moonlight blue, and condo windows light up), with painted night art in `art/night/`:
+**San Juan Nights** mixes the Boriken day art with painted night art in `art/night/`. The Boriken art is turned to night in code: the houses, walls, trees and lamps get a light, warm tint, so Old San Juan, La Perla and El Morro still look like the Boriken track. The Morro bastion, corner and railing, the flamboyanes on Paseo de la Princesa, the casuarinas on the beach roads, and the colonial houses on the cruise-pier streets all come from the Boriken set. The painted night art in `art/night/` covers:
 - police: sedan from behind (light bar off and on), from the front, and from the side for roadblocks; an SUV from behind and from the front; and the helicopter with its searchlight
 - six street tuners: front, rear and turning
 - five Santurce storefronts, a gas station, and the safehouse garage at every hideout
