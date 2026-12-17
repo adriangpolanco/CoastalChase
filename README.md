@@ -50,6 +50,7 @@ You can have up to 6 human drivers and 8 cars in total. When a race ends, the ho
 | Brake | BRAKE | ↓ / S | LT |
 | Nitro | N₂O | Space / Shift | A / B / RB |
 | Pause | II button | Esc / P | Start |
+| Rear-view mirror | Settings → REAR-VIEW MIRROR | – | – |
 | U-turn (San Juan) | ↺ button | U | – |
 | City map (San Juan) | MAP on the minimap | M | – |
 | Start race at a marker | START on the card | Enter | – |
@@ -153,6 +154,10 @@ There are 8 races: Adoquines, Ruta 26, Fortaleza Loop, Condado Strip, Muelles, M
 
 **Online roam:** each phone runs its own cops and the city's traffic. Traffic follows the clock, so every phone shows the same cars without sending them. Positions travel through the host 10 times a second.
 
+## Rear-view mirror
+
+Turn on **REAR-VIEW MIRROR** in Settings. A mirror appears at the top of the screen in races and in San Juan. It shows the road behind you with the cars, cops and friends following you, including headlights and flashing light bars at night.
+
 ## Engine sounds
 
 **Settings → ENGINE SOUND** picks your car's sound: **V10 SCREAM** (default, up to 18,500 rpm), **V8 RUMBLE** (low cross-plane burble), **TURBO V6** (turbo whistle and a blow-off hiss when you lift) or **CLASSIC** (the original arcade sound). Every engine is synthesized in code with gear shifts: a crack on upshifts, a throttle blip on downshifts, and pops on overrun.
@@ -171,7 +176,7 @@ Settings → **HD-2D LIGHTING** turns off the blur, glow, sun rays and particles
 
 The garage has two classes. Switch between them with the **FORMULA** and **STREET TUNERS** tabs.
 - **Formula:** the art-pack racers Scarlet Kite, Tidal Fin, Solar Flare, Night Relay, Orchid X and Brass Comet, plus two special paint jobs.
-- **Street tuners:** Borinquen R (three paints), Cajita (two paints), Neón GT and Rosa Libre. Tuners have a lower top speed than formula cars but grip a little harder.
+- **Street tuners:** Borinquen R (three paints), Cajita (two paints), Lima Hatch, Morado GT, Plata RS, Blanco 85, Naranja Rotor and Negro V8. Tuners have a lower top speed than formula cars but grip a little harder. The six newest tuners have their own turning frames, and every tuner has its own engine sound: a high-revving four with a cam kick (Lima Hatch), turbo straight-sixes with a blow-off valve (Borinquen R, Morado GT), a burbly turbo boxer (Plata RS), a raspy straight-six (Cajita, Blanco 85), a brapping rotary (Naranja Rotor) and a supercharged V8 (Negro V8). You hear yours rev when you pick it in the garage. Some of them also show up in the city's traffic, and a friend driving toward you online shows their car's front view.
 
 Any car works in every mode. Pick yours under **GARAGE** on the title screen. Your car is saved on your phone and goes with you into multiplayer. If two drivers in a room pick the same car, the host gives the joiner the next free one.
 
@@ -206,7 +211,15 @@ The tracks have billboards that say **YOUR AD HERE**: two face the starting grid
 
 The cars, traffic, roadside scenery, chevrons, barriers, tire walls, cones and start gantry come from the **Coastal Chase vehicle and roadside art pack**, the forest, bridges, marshals, spectators and horizon on Green Hell come from the **Green Hell art pack**, and SBA, The Big Easy and Boriken use their own art sets (the `art` folder) (`coastal-chase-art.js`, loaded from its own file). The mountain pines, flags, city tower blocks and canyon rocks are generated in code.
 
-**San Juan Nights** reuses the day art and turns it to night in code: sprites are tinted toward moonlight blue, and condo windows light up. The following are drawn in code: cones, spike strips, police barricades, race beams, neon checkpoint arches, green highway signs, traffic lights, the night skyline, police cruisers and SUVs, the helicopter, oncoming headlights, container stacks, cranes, hotels, shopfronts and glass towers. To swap in painted police, street-car or night-building sheets, cut them into the `art/` folder and list them in `EXTRAS`. If `coastal-chase-art.js` is missing, the game falls back to its built-in art.
+**San Juan Nights** mixes the Boriken day art, turned to night in code (sprites are tinted toward moonlight blue, and condo windows light up), with painted night art in `art/night/`:
+- police: sedan from behind (light bar off and on), from the front, and from the side for roadblocks; an SUV from behind and from the front; and the helicopter with its searchlight
+- six street tuners: front, rear and turning
+- five Santurce storefronts, a gas station, and the safehouse garage at every hideout
+- hotels for Condado and Isla Verde, office towers for Hato Rey, and containers and cranes for the port
+- cones, the police sawhorse, the spike strip, and the overhead traffic light (the red and amber versions are made in code from the green one)
+- four skyline backdrops: Old San Juan, Condado, the port and the highway hills
+
+The following are still drawn in code: race beams, neon checkpoint arches, highway signs, Santurce's two-storey shops when the storefront art is missing, and the warehouses and airport buildings. To add more painted art, put it in `art/night/` and list it in `EXTRAS`. If `coastal-chase-art.js` is missing, the game falls back to its built-in art.
 
 ## Tweaking
 
