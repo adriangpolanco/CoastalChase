@@ -566,7 +566,7 @@ const pick=(arr,R)=>arr[Math.floor(R()*arr.length)];
 const store={get(k,d){try{const v=localStorage.getItem('coastalchase.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
              set(k,v){try{localStorage.setItem('coastalchase.'+k,JSON.stringify(v))}catch(e){}}};
 const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
-const settings=Object.assign({steer:'drag',autoGas:true,music:true,sfx:true,engine:'v10',haptics:true,quality:'high',hd2d:true},store.get('settings',{}));
+const settings=Object.assign({steer:'drag',autoGas:true,music:true,sfx:true,engine:'v8',haptics:true,quality:'high',hd2d:true},store.get('settings',{}));
 const saveSettings=()=>store.set('settings',settings);
 const vibrate=p=>{if(settings.haptics&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
 
@@ -617,13 +617,16 @@ const LIVERIES=[ // car models from the Coastal Chase art pack (+2 recoloured va
  {street:true,art:'boriken/car-tuned',turn:'boriken/car-tuned-turn',front:'boriken/car-tuned-front',hue:0,recolor:{h:44,s:1.05,l:1.3},engine:'i6t',name:'BORIKEN ORO',desc:'Street tuner · gold paint',main:'#ffd23d',dark:'#5e4a00',accent:'#ffffff',helmet:'#ffffff',num:'',code:'#ffd23d'},
  {street:true,art:'boriken/car-tuned',turn:'boriken/car-tuned-turn',front:'boriken/car-tuned-front',hue:0,recolor:{h:158,s:.85,l:1.12},engine:'i6t',name:'BORIKEN MENTA',desc:'Street tuner · mint paint',main:'#39e0a0',dark:'#0a4a30',accent:'#ffffff',helmet:'#ffffff',num:'',code:'#39e0a0'},
  {street:true,art:'boriken/car-e30',turn:'boriken/car-e30-turn',front:'boriken/car-e30-front',hue:0,  engine:'i6',name:'CAJITA',desc:'Boxy classic · blue stripe',main:'#f2f2f2',dark:'#4c4f55',accent:'#2e6bff',helmet:'#ffffff',num:'',code:'#f2f2f2'},
- {street:true,art:'boriken/car-e30',turn:'boriken/car-e30-turn',front:'boriken/car-e30-front',hue:180,engine:'i6',name:'CAJITA NARANJA',desc:'Boxy classic · orange stripe',main:'#ff8a1a',dark:'#6e3000',accent:'#ffffff',helmet:'#ffffff',num:'',code:'#ff8a1a'},
+ {street:true,art:'boriken/car-e30',turn:'boriken/car-e30-turn',front:'boriken/car-e30-front',hue:0,recolor:{h:26,s:1.1,l:1.08,from:[195,250],smin:.62,lmin:.16},engine:'i6',name:'CAJITA NARANJA',desc:'Boxy classic · orange stripe',main:'#ff8a1a',dark:'#6e3000',accent:'#ffffff',helmet:'#ffffff',num:'',code:'#ff8a1a'},
  {street:true,art:'night/tuner-lime-hatchback',front:'night/tuner-lime-hatchback-front',turn:'night/tuner-lime-hatchback-turn',engine:'i4',hue:0,name:'LIMA HATCH',desc:'90s hot hatch · black vinyl',main:'#a6ff3a',dark:'#2f5a00',accent:'#111111',helmet:'#ffffff',num:'',code:'#a6ff3a'},
  {street:true,art:'night/tuner-purple-widebody',front:'night/tuner-purple-widebody-front',turn:'night/tuner-purple-widebody-turn',engine:'i6t',hue:0,name:'MORADO GT',desc:'Widebody coupe · huge wing',main:'#9a3ff0',dark:'#300a5e',accent:'#ff9af0',helmet:'#ffffff',num:'',code:'#9a3ff0'},
  {street:true,art:'night/tuner-silver-sedan',front:'night/tuner-silver-sedan-front',turn:'night/tuner-silver-sedan-turn',engine:'flat4',hue:0,name:'PLATA RS',desc:'Sport sedan · blue underglow',main:'#c8ccd6',dark:'#4a4e58',accent:'#2e6bff',helmet:'#ffffff',num:'',code:'#c8ccd6'},
  {street:true,art:'night/tuner-white-box-coupe',front:'night/tuner-white-box-coupe-front',turn:'night/tuner-white-box-coupe-turn',engine:'i6',hue:0,name:'BLANCO 85',desc:'Boxy 80s coupe · race stripes',main:'#f2f2f2',dark:'#4c4f55',accent:'#e8262a',helmet:'#ffffff',num:'',code:'#f2f2f2'},
  {street:true,art:'night/tuner-orange-rotary',front:'night/tuner-orange-rotary-front',turn:'night/tuner-orange-rotary-turn',engine:'rotary',hue:0,name:'NARANJA ROTOR',desc:'Rotary sports car',main:'#ff8a1a',dark:'#6e3000',accent:'#ffffff',helmet:'#ffffff',num:'',code:'#ff8a1a'},
  {street:true,art:'night/tuner-black-muscle',front:'night/tuner-black-muscle-front',turn:'night/tuner-black-muscle-turn',engine:'v8m',hue:0,name:'NEGRO V8',desc:'Muscle car · red stripes',main:'#1c1c22',dark:'#000000',accent:'#e8262a',helmet:'#ffffff',num:'',code:'#e8262a'},
+ {street:true,art:'night/tuner-yellow-drift',front:'night/tuner-yellow-drift-front',turn:'night/tuner-yellow-drift-turn',engine:'i4',hue:0,name:'AMARILLO DRIFT',desc:'Drift coupe · carbon hood',main:'#ffc61a',dark:'#5a4300',accent:'#1c1c22',helmet:'#ffffff',num:'',code:'#ffc61a'},
+ {street:true,art:'night/tuner-teal-r',front:'night/tuner-teal-r-front',turn:'night/tuner-teal-r-turn',engine:'i6t',hue:0,name:'TURQUESA R',desc:'Twin-turbo coupe · GT wing',main:'#17a3a8',dark:'#063c40',accent:'#d8dde6',helmet:'#ffffff',num:'',code:'#17a3a8'},
+ {street:true,art:'night/tuner-silver-r',front:'night/tuner-silver-r-front',turn:'night/tuner-silver-r-turn',engine:'i6t',hue:0,name:'ACERO R',desc:'Twin-turbo coupe · steel grey',main:'#c4c8cf',dark:'#4a4e56',accent:'#2ee6ff',helmet:'#ffffff',num:'',code:'#c4c8cf'},
 ];
 const BOT_NAMES=['VEGA','ROSSO','KAITO','MARLOWE','NAVARRO','IVANKA','DUPRE'];
 const TRAFFIC_IDS=['traffic/surf-wagon','traffic/courier-van','traffic/fastback','traffic/service-pickup','traffic/shuttle-bus','traffic/blue-hatch'];
@@ -1069,10 +1072,11 @@ const EXTRAS={ // id: [file, worldWidth (car widths), anchorY]
  // San Juan Nights
  'night/cop-rear':['night/cop-rear.webp',.95],'night/cop-rear-on':['night/cop-rear-on.webp',.95],'night/cop-front':['night/cop-front.webp',.95],'night/suv-rear':['night/suv-rear.webp',1.02],
  'night/cop-side':['night/cop-side.webp',1.9],'night/heli':['night/heli.webp',6],
- ...Object.fromEntries(['lime-hatchback','purple-widebody','silver-sedan','white-box-coupe','orange-rotary','black-muscle'].flatMap(k=>[['night/tuner-'+k,['night/tuner-'+k+'.webp',.98]],['night/tuner-'+k+'-front',['night/tuner-'+k+'-front.webp',.98]]])),
+ ...Object.fromEntries(['lime-hatchback','purple-widebody','silver-sedan','white-box-coupe','orange-rotary','black-muscle','yellow-drift','teal-r','silver-r'].flatMap(k=>[['night/tuner-'+k,['night/tuner-'+k+'.webp',.98]],['night/tuner-'+k+'-front',['night/tuner-'+k+'-front.webp',.98]]])),
  ...Object.fromEntries(['barberia','car-audio-tint-shop','colmado','nightclub','panaderia'].map(k=>['night/shop-'+k,['night/shop-'+k+'.webp',5]])),
  ...Object.fromEntries(['old-san-juan','condado-lagoon','san-juan-port','highway-hills'].map(k=>['night/bd-'+k,['night/bd-'+k+'.webp']])),
  'night/tuner-white-box-coupe-turn':['night/tuner-white-box-coupe-turn.webp',1.13],'night/tuner-orange-rotary-turn':['night/tuner-orange-rotary-turn.webp',1.147],'night/tuner-black-muscle-turn':['night/tuner-black-muscle-turn.webp',1.174],
+ 'night/tuner-yellow-drift-turn':['night/tuner-yellow-drift-turn.webp',1.6],'night/tuner-teal-r-turn':['night/tuner-teal-r-turn.webp',1.6],'night/tuner-silver-r-turn':['night/tuner-silver-r-turn.webp',1.6],
  'night/tuner-lime-hatchback-turn':['night/tuner-lime-hatchback-turn.webp',1.253],'night/tuner-purple-widebody-turn':['night/tuner-purple-widebody-turn.webp',1.15],'night/tuner-silver-sedan-turn':['night/tuner-silver-sedan-turn.webp',1.21],
  'night/condado-hotel':['night/condado-hotel.webp',9,.975],'night/isla-verde-hotel':['night/isla-verde-hotel.webp',9,.975],'night/hato-rey-grid-tower':['night/hato-rey-grid-tower.webp',7,.975],'night/milla-de-oro-tower':['night/milla-de-oro-tower.webp',10,.975],
  'night/port-containers':['night/port-containers.webp',8,.95],'night/port-gantry-crane':['night/port-gantry-crane.webp',20,.97],
@@ -1108,6 +1112,39 @@ Object.assign(EXTRAS,{
  'f1/scarlet-kite':['f1/scarlet-kite.webp',.86,.97],'f1/tidal-fin':['f1/tidal-fin.webp',.86,.97],'f1/solar-flare':['f1/solar-flare.webp',.86,.97],
  'f1/night-relay':['f1/night-relay.webp',.86,.97],'f1/orchid-x':['f1/orchid-x.webp',.86,.97],'f1/brass-comet':['f1/brass-comet.webp',.86,.97]});
 for(const m of ['scarlet-kite','tidal-fin','solar-flare','night-relay','orchid-x','brass-comet'])for(const d of ['l','r'])EXTRAS['f1/'+m+'-'+d]=['f1/'+m+'-'+d+'.webp',1.08,.97];
+// third art pack: San Juan houses and props, classic-track props, traffic fronts/turns, police turns, tuner turning fronts
+Object.assign(EXTRAS,{
+ 'sanjuan/house-yellow':['sanjuan/house-yellow.webp',6.9],'sanjuan/house-coral':['sanjuan/house-coral.webp',7.2],'sanjuan/house-turquoise':['sanjuan/house-turquoise.webp',6.6],
+ 'sanjuan/house-lavender':['sanjuan/house-lavender.webp',7],'sanjuan/house-mint':['sanjuan/house-mint.webp',6.9],'sanjuan/house-sky':['sanjuan/house-sky.webp',7],
+ 'sanjuan/house-corner':['sanjuan/house-corner.webp',8.4],'sanjuan/house-saffron':['sanjuan/house-saffron.webp',4.2],
+ 'sanjuan/perla-red':['sanjuan/perla-red.webp',5.1],'sanjuan/perla-teal':['sanjuan/perla-teal.webp',5],'sanjuan/perla-yellow':['sanjuan/perla-yellow.webp',5.1],
+ 'sanjuan/church':['sanjuan/church.webp',8.3],'sanjuan/arcade':['sanjuan/arcade.webp',12.4],'sanjuan/gate-wall':['sanjuan/gate-wall.webp',7.3],
+ 'sanjuan/lamp-modern':['sanjuan/lamp-modern.webp',1.36],'sanjuan/lamp-colonial':['sanjuan/lamp-colonial.webp',.74],'sanjuan/palm-night':['sanjuan/palm-night.webp',4.1],
+ 'sanjuan/sound-wall':['sanjuan/sound-wall.webp',4.7],'sanjuan/runway-light':['sanjuan/runway-light.webp',.18],'sanjuan/hangar':['sanjuan/hangar.webp',8.6],
+ 'sanjuan/office-tower':['sanjuan/office-tower.webp',7.2],'sanjuan/warehouse-metal':['sanjuan/warehouse-metal.webp',7.3],'sanjuan/warehouse-old':['sanjuan/warehouse-old.webp',7.3],
+ 'props/boulder-s':['props/boulder-s.webp',.96],'props/boulder-m':['props/boulder-m.webp',1.4],'props/boulder-l':['props/boulder-l.webp',1.9],
+ 'props/nc-brick':['props/nc-brick.webp',3.96],'props/nc-glass':['props/nc-glass.webp',3.9],'props/nc-violet':['props/nc-violet.webp',4.2],'props/nc-classic':['props/nc-classic.webp',4.1],
+ 'props/pine-tall':['props/pine-tall.webp',1.84],'props/pine-med':['props/pine-med.webp',1.6],'props/snowpine-tall':['props/snowpine-tall.webp',1.85],'props/snowpine-med':['props/snowpine-med.webp',1.6],
+ 'props/summit-flag':['props/summit-flag.webp',.78],
+ 'night/cop-fturn':['night/cop-fturn.webp',1.6],'night/cop-fturn-on':['night/cop-fturn-on.webp',1.6],'night/suv-fturn':['night/suv-fturn.webp',1.9],'night/suv-fturn-on':['night/suv-fturn-on.webp',1.9],
+ 'night/cop-turn':['night/cop-turn.webp',1.6],'night/cop-turn-on':['night/cop-turn-on.webp',1.6],'night/suv-turn':['night/suv-turn.webp',1.9],'night/suv-turn-on':['night/suv-turn-on.webp',1.9]});
+for(const t of ['surf-wagon','courier-van','fastback','service-pickup','shuttle-bus','blue-hatch'])for(const v of ['front','turn'])EXTRAS['traffic/'+t+'-'+v]=['traffic/'+t+'-'+v+'.webp',1];
+for(const t of ['lime-hatchback','purple-widebody','silver-sedan','white-box-coupe','orange-rotary','black-muscle','yellow-drift','teal-r','silver-r'])EXTRAS['night/tuner-'+t+'-fturn']=['night/tuner-'+t+'-fturn.webp',1.5];
+EXTRAS['props/summit-panorama']=['props/summit-panorama.webp'];EXTRAS['props/summit-signature']=['props/summit-signature.webp'];
+for(const t of ['surf-wagon','courier-van','fastback','service-pickup','shuttle-bus','blue-hatch'])EXTRAS['traffic/'+t+'-fturn']=['traffic/'+t+'-fturn.webp',1];
+for(const t of ['car-corolla','car-wagon','car-hatch-blue','car-e30','car-tuned','van'])EXTRAS['boriken/'+t+'-fturn']=['boriken/'+t+'-fturn.webp',1];
+Object.assign(ART_HIT,{'sanjuan/sound-wall':1,'sanjuan/warehouse-metal':.95,'sanjuan/warehouse-old':.95,'sanjuan/hangar':.95,'sanjuan/office-tower':.9,'sanjuan/church':.9,'sanjuan/arcade':.95,'sanjuan/gate-wall':1,
+ 'props/boulder-s':.75,'props/boulder-m':.75,'props/boulder-l':.75,'props/nc-brick':.95,'props/nc-glass':.95,'props/nc-violet':.95,'props/nc-classic':.95,'props/pine-tall':.2,'props/pine-med':.2,'props/snowpine-tall':.2,'props/snowpine-med':.2,'props/summit-flag':.15});
+// size a view (front, 3/4) so it stands as tall as the car's own rear sprite
+function matchH(a,ref){if(a&&ref&&ref.width&&a.height)a.worldW=ref.worldW*ref.height/ref.width*a.width/a.height;return a}
+// the painted classic-track props replace the code-drawn rocks, city blocks, pines and summit flags
+function classicArtSwap(){if(SPR.artProps||!ARTCAT['props/boulder-s']||!artGet('props/boulder-s'))return;SPR.artProps=1;
+  const A=(id,m)=>artSprite(id,1,!!m);
+  SPR.rock=[A('props/boulder-s'),A('props/boulder-m'),A('props/boulder-l'),A('props/boulder-m',1)];
+  SPR.bldg=[A('props/nc-brick'),A('props/nc-glass'),A('props/nc-violet'),A('props/nc-classic'),A('props/nc-glass',1),A('props/nc-brick',1)];
+  SPR.pine=[A('props/pine-tall'),A('props/pine-med'),A('props/pine-tall',1)];
+  SPR.snowPine=[A('props/snowpine-tall'),A('props/snowpine-med'),A('props/snowpine-tall',1)];
+  SPR.flag=[A('props/summit-flag'),A('props/summit-flag',1)]}
 let extrasDone=false;
 const extrasReady=Promise.all(Object.entries(EXTRAS).map(([id,[file,ww,ay=.985]])=>new Promise(res=>{const im=new Image();
   im.onload=()=>{const c=mkc(im.naturalWidth,im.naturalHeight);c.getContext('2d').drawImage(im,0,0);EXTRA_IMG[id]=c;if(ww)ARTCAT[id]={worldWidth:ww,anchor:[.5,ay],size:[c.width,c.height]};res()};
@@ -1139,10 +1176,10 @@ function artSprite(id,scale=1,mirror=false,hue=0){ // a pack sprite with world s
   return artCache[k]=src;
 }
 // repaint only the purple body panels: taillights, glass, mirrors and the Puerto Rico flag keep their real colours
-function paintBody(c,{h,s:sm,l:lm}){try{const g=c.getContext('2d'),id=g.getImageData(0,0,c.width,c.height),d=id.data;
+function paintBody(c,{h,s:sm,l:lm,from,smin,lmin}){const H0=from?from[0]:250,H1=from?from[1]:335,SM=smin==null?.18:smin,LM=lmin||0;try{const g=c.getContext('2d'),id=g.getImageData(0,0,c.width,c.height),d=id.data;
   for(let i=0;i<d.length;i+=4){if(d[i+3]<20)continue;const r=d[i]/255,gg=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),L=(mx+mn)/2,D=mx-mn;if(D<.08)continue;
     const S=D/(1-Math.abs(2*L-1)||1);let H=mx===r?((gg-b)/D)%6:mx===gg?(b-r)/D+2:(r-gg)/D+4;H*=60;if(H<0)H+=360;
-    if(H<250||H>335||S<.18)continue;
+    if(H<H0||H>H1||S<SM||L<LM)continue;
     const L2=Math.min(.95,L*lm),S2=Math.min(1,S*sm),C2=(1-Math.abs(2*L2-1))*S2,X=C2*(1-Math.abs((h/60)%2-1)),m=L2-C2/2;
     const [r1,g1,b1]=h<60?[C2,X,0]:h<120?[X,C2,0]:h<180?[0,C2,X]:h<240?[0,X,C2]:h<300?[X,0,C2]:[C2,0,X];d[i]=(r1+m)*255;d[i+1]=(g1+m)*255;d[i+2]=(b1+m)*255}
   g.putImageData(id,0,0)}catch(e){}}
@@ -1246,7 +1283,7 @@ function placeSprites(){
   }
   segments[0].gantry=true;
 }
-function placeArtSprites(){ // scenery from the Coastal Chase art pack
+function placeArtSprites(){classicArtSwap(); // scenery from the Coastal Chase art pack
   const R=mulberry(1234+N), side=()=>R()<.5?-1:1;let ad=0;
   const add=(i,src,off)=>segments[mod(i,N)].sprites.push({src,off});
   const put=(i,id,sd,gap,scale=1.25)=>{const sp=artSprite(id,scale,sd<0&&MIRRORABLE.has(id));add(i,sp,sd*(gap+sp.worldW/ROAD_W*.5));return sp};
@@ -1509,9 +1546,9 @@ function makeTraffic(seed,dens){
   for(let i=0;i<n;i++){const type=Math.floor(R()*4),col=Math.floor(R()*TRAFFIC_COLS.length),lane=Math.floor(R()*3);
     let src=trafficSprite(type,col),w=(type===3?1150:1000)/ROAD_W;
     const ids=LEVEL.trafficIds&&ARTCAT[LEVEL.trafficIds[0]]?LEVEL.trafficIds:TRAFFIC_IDS;
-    let front=null,turn=null;
-    if(ART||ids!==TRAFFIC_IDS){const id=ids[Math.floor(R()*ids.length)];src=artSprite(id);w=src.worldW*.95/ROAD_W;if(ARTCAT[id+'-front'])front=artSprite(id+'-front');if(ARTCAT[id+'-turn'])turn=id+'-turn'}
-    out.push({z0:4000+R()*(L-9000),x:LANE_X[lane],v:MAXV*(.28+R()*.2),src,w,z:0,front,turn})}
+    let front=null,turn=null,fturn=null;
+    if(ART||ids!==TRAFFIC_IDS){const id=ids[Math.floor(R()*ids.length)];src=artSprite(id);w=src.worldW*.95/ROAD_W;if(ARTCAT[id+'-front']&&artGet(id+'-front'))front=matchH(artSprite(id+'-front'),src);if(ARTCAT[id+'-turn']&&artGet(id+'-turn'))turn=id+'-turn';if(ARTCAT[id+'-fturn']&&artGet(id+'-fturn'))fturn=id+'-fturn'}
+    out.push({z0:4000+R()*(L-9000),x:LANE_X[lane],v:MAXV*(.28+R()*.2),src,w,z:0,front,turn,fturn})}
   return out;
 }
 function rankRacers(){
@@ -1741,7 +1778,8 @@ const sfx={ctx:null,mTimer:null,
   burst(f0,f1,dur,vol,type='bandpass',q=1.4){const c=this.ctx,t=c.currentTime,src=c.createBufferSource();src.buffer=this.noise;src.playbackRate.value=.6+Math.random()*.8;
     const fl=c.createBiquadFilter();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+dur);
     const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);src.connect(fl);fl.connect(g);g.connect(this.fx);src.start(t,Math.random()*.5);src.stop(t+dur+.02)},
-  engineKey(){const lv=LIVERIES[myCar%LIVERIES.length];return lv&&lv.street&&lv.engine?lv.engine:settings.engine||'v10'},
+  engineKey(){if(!settings.v8default){settings.v8default=1;if(settings.engine==='v10')settings.engine='v8';try{store.set('settings',settings)}catch(_){}}
+    const lv=LIVERIES[myCar%LIVERIES.length];return lv&&lv.street&&lv.engine?lv.engine:settings.engine||'v8'},
   revDemo(){if(!this.ctx||!this.eng)return;const e=this.eng,t0=this.ctx.currentTime;let k=0;const tick=()=>{if(k>34||state==='race'){e.out.gain.setTargetAtTime(0,this.ctx.currentTime,.1);return}
       const x=k<14?k/14:k<20?1:Math.max(.25,1-(k-20)/14);this.engineAt(x,k<20,.6);k++;setTimeout(tick,50)};tick()},
   engineAt(rpm,throttle,load){const e=this.eng,t=this.ctx.currentTime;if(!e)return;
@@ -1762,8 +1800,10 @@ const sfx={ctx:null,mTimer:null,
   rev:.25,
   update(r,inp,dt,active){
     if(!this.ctx)return;const t=this.ctx.currentTime;if(this.eng&&this.eng.key!==this.engineKey())this.buildEngine();
-    if(!r||!active){if(this.eg)this.eg.gain.setTargetAtTime(0,t,.12);if(this.eng&&this.eng.whineG)this.eng.whineG.gain.setTargetAtTime(0,t,.1);this.wind.gain.setTargetAtTime(0,t,.2);this.boostN.gain.setTargetAtTime(0,t,.1);return}
+    if(!r||!active||paused||curScreen){this.rs=null;if(this.eg)this.eg.gain.setTargetAtTime(0,t,.12);if(this.eng&&this.eng.whineG)this.eng.whineG.gain.setTargetAtTime(0,t,.1);this.wind.gain.setTargetAtTime(0,t,.2);this.boostN.gain.setTargetAtTime(0,t,.1);return}
     const s=r.v/MAXV;let {rpm,gear}=gearOf(s);const thr=!!inp.throttle;
+    // revs climb progressively (and fall back fast on an upshift) instead of jumping straight to a held note
+    this.rs=this.rs==null?rpm:this.rs+(rpm-this.rs)*Math.min(1,dt*(rpm>this.rs?(thr?3.2:2):9));rpm=this.rs;
     if(race.t<0){this.rev=lerp(this.rev,thr?.9:.25,Math.min(1,dt*(thr?5:3)));rpm=this.rev;gear=1}
     const e=this.eng;
     if(e&&e.P){
@@ -1832,7 +1872,8 @@ const sfx={ctx:null,mTimer:null,
   },
   setBus(){if(!this.ctx)return;this.fx.gain.value=settings.sfx?1:0;this.mus.gain.value=settings.music?.5:0;if(settings.music)this.musicStart();else this.musicStop()}
 };
-function gearOf(s){const tops=[.14,.27,.41,.56,.71,.86,1.0];let g=0;while(g<6&&s>tops[g])g++;const lo=g?tops[g-1]:0;return{gear:g+1,rpm:clamp(.28+.72*(s-lo)/(tops[g]-lo),.25,1.05)}}
+// a long 7th gear: at top speed the engine is still pulling (about 3/4 revs) and keeps climbing with slipstream and N2O, so full throttle never sits on one screaming note
+function gearOf(s){const tops=[.13,.25,.38,.52,.66,.81,1.13];let g=0;while(g<6&&s>tops[g])g++;const lo=g?tops[g-1]:0;return{gear:g+1,rpm:clamp(.3+.72*Math.pow(clamp((s-lo)/(tops[g]-lo),0,1.1),.85),.25,1.05)}}
 addEventListener('pointerdown',()=>{sfx.init();if(settings.steer==='tilt')enableTilt()},{capture:true});
 addEventListener('keydown',()=>sfx.init(),{capture:true});
 
@@ -2060,8 +2101,14 @@ function bgMountain(off,skyLow,z){
   ctx.fillStyle='#fffdf2';ctx.beginPath();ctx.arc(sx,sy,sr,0,7);ctx.fill();setSun(sx,sy);
   for(let i=0;i<5;i++){const tile=CW*2.2,cx=mod(hash(i+31)*tile-off*.4*tile,tile)-CW*.3,cy=HZ-K*(.5+hash(i+8)*.35),s=K*(.04+hash(i+2)*.04);
     ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.ellipse(cx,cy,s*3,s*.7,0,0,7);ctx.ellipse(cx+s,cy-s*.4,s*1.6,s*.8,0,0,7);ctx.fill()}
-  ridgeCap(LAYERS.alpsFar,off*.3,HZ+1,K*.36,'#93a8cc','#f6f9ff',.55);
-  ridgeCap(LAYERS.alpsMid,off*.55,HZ+1,K*.2,snow?'#7f97c0':'#5e7fa8',snow?'#eef4ff':null,.7);
+  const pano=artGet('props/summit-panorama');
+  if(pano){const h=Math.min(HZ*.62,K*.5),w=h*pano.width/pano.height,o=mod(off*.35*w*2,w*2);
+    const sig=artGet('props/summit-signature'),hs=h*1.25,ws=sig?hs*sig.width/sig.height:0,P=sig?w*2+ws:w*2,o2=mod(off*.35*w*2,P);
+    for(let x=-o2,i=0;x<CW;i++){const k=sig?i%3:i%2;
+      if(sig&&k===1){ctx.drawImage(sig,x,HZ-hs+2,ws+1,hs);x+=ws;continue}
+      if(k===0)ctx.drawImage(pano,x,HZ-h+2,w+1,h);else{ctx.save();ctx.translate(x+w,0);ctx.scale(-1,1);ctx.drawImage(pano,0,HZ-h+2,w+1,h);ctx.restore()}x+=w}}
+  else{ridgeCap(LAYERS.alpsFar,off*.3,HZ+1,K*.36,'#93a8cc','#f6f9ff',.55);
+  ridgeCap(LAYERS.alpsMid,off*.55,HZ+1,K*.2,snow?'#7f97c0':'#5e7fa8',snow?'#eef4ff':null,.7)}
   // valley far below (seen over the guard rail)
   gr=ctx.createLinearGradient(0,HZ,0,CH);gr.addColorStop(0,'#d7e8f4');gr.addColorStop(.04+.12*dep,'#9fbfa6');gr.addColorStop(.2+.3*dep,'#4f7d58');gr.addColorStop(1,'#1d3d29');ctx.fillStyle=gr;ctx.fillRect(0,HZ,CW,CH-HZ);
   ctx.fillStyle='rgba(120,170,210,.7)';ctx.beginPath();ctx.ellipse(mod(CW*.7-off*CW*1.6,CW*1.6)-CW*.3,HZ+K*.12*dep,K*.35*dep,K*.03*dep,0,0,7);ctx.fill();
@@ -2174,7 +2221,7 @@ function render(dt){
   for(let n=0;n<DD;n++){const seg=segments[(base.index+n)%N];if(seg.vis){if(seg.cs)drawCitySeg(seg);else drawSegment(seg)}}
   if(C.on)cityGroundFX();
   const addCar=(z,cx,src,r,post)=>{const idx=Math.floor(z/SEG)%N;if(mod(idx-base.index,N)>=DD)return;segments[idx].cars.push({z,x:cx,src,r,post})};
-  for(const t of race.traffic){let src=t.src;if(t.turn){const sg=segments[Math.floor(mod(t.z,L)/SEG)%N],cv=sg?sg.curve:0;if(Math.abs(cv)>2.2)src=artSprite(t.turn,1,cv>0)}addCar(t.z,t.x,src,null,t.post)}
+  for(const t of race.traffic){let src=t.src;if(t.turn){const sg=segments[Math.floor(mod(t.z,L)/SEG)%N],cv=sg?sg.curve:0;if(Math.abs(cv)>2.2)src=matchH(artSprite(t.turn,1,cv>0),t.src)}addCar(t.z,t.x,src,null,t.post)}
   for(const r of race.racers)if(r!==cam&&!r.gone)addCar(mod(r.d,L),r.x,carSprite(r.liv,r.st),r);
   let heroDrawn=false;
   for(let n=DD-1;n>0;n--){
@@ -2349,7 +2396,7 @@ function act(a){
     case 'copy':shareInvite(false);break;
     case 'leave':sfx.ui();leaveToTitle();break;
     case 'start':sfx.ui();if(net.role==='host')net.hostStart();break;
-    case 'pause':if((state!=='race'&&state!=='city')||curScreen)return;if(state==='city'){if(!online())paused=true}else if(race.mode==='solo')paused=true;setHUD(false);
+    case 'pause':if((state!=='race'&&state!=='city')||curScreen)return;if(state==='city'){if(!online())paused=true}else if(race.mode==='solo')paused=true;setHUD(false);sfx.update(null,{},0,false);
       $('#restartBtn').style.display=state==='race'&&race.mode==='solo'?'':'none';$('#pauseNote').textContent=paused?'':state==='city'?'Online: the city keeps running while paused.':'Online race keeps running while paused.';show('sPause');break;
     case 'resume':if(state!=='race'&&state!=='city')return;sfx.ui();paused=false;show(null);setHUD(true);break;
     case 'city':sfx.ui();startCity('solo');break;
@@ -2359,7 +2406,7 @@ function act(a){
     case 'cityGo':if(C.inviteCard)cityNetSend({t:'crgo',rid:C.inviteCard.rid});break;
     case 'cityCancel':if(C.inviteCard)cityNetSend({t:'crx',rid:C.inviteCard.rid});break;
     case 'uturn':uturn();break;
-    case 'map':if(state!=='city'||curScreen)return;sfx.ui();if(!online())paused=true;setHUD(false);show('bigMap');renderRaceList();requestAnimationFrame(drawBigMap);break;
+    case 'map':if(state!=='city'||curScreen)return;sfx.ui();if(!online())paused=true;setHUD(false);sfx.update(null,{},0,false);show('bigMap');renderRaceList();requestAnimationFrame(drawBigMap);break;
     case 'mapClose':if(state!=='city')return;sfx.ui();paused=false;show(null);setHUD(true);break;
     case 'gpsOff':if(CP)CP.gps=null;ST.locked='';drawBigMap();break;
     case 'roam':sfx.ui();backToStreets();break;
@@ -2840,7 +2887,7 @@ function buildEdgeScenery(E){
   if(hide&&CSPR.safe){put(mid,1,CSPR.safe,1.35);res.push([mid-6,mid+6])}
   else if(CSPR.gas&&E.kind==='street'&&len>140&&['santurce','pdt','islaverde','hatorey','condado','airport'].includes(D)&&hash(E.i*7.3)<.45){put(mid,hash(E.i)<.5?-1:1,CSPR.gas,1.4);res.push([mid-9,mid+9])}
   const sea=E.kind==='beach'?(E.hd[0]>-Math.PI/2&&E.hd[0]<Math.PI/2?-1:1):0;   // the Atlantic lies north: left of an eastbound street
-  const lampSrc=D==='osj'||D==='morro'||D==='perla'?NS('boriken/lamp',1.6):D==='condado'||D==='santurce'?NS('city/neon-streetlight',.9,'neon'):CSPR.lamp;
+  const lampSrc=D==='osj'||D==='morro'||D==='perla'?(CSPR.lampCol||NS('boriken/lamp',1.6)):D==='condado'||D==='santurce'?NS('city/neon-streetlight',.9,'neon'):CSPR.lamp;
   for(let k=4;k<len;k++){
     if(open(k))continue;
     if(k%11===0){put(k,1,lampSrc,1.02,{lamp:1});put(k+5,-1,lampSrc,1.02,{lamp:1})}
@@ -2856,7 +2903,7 @@ function buildEdgeScenery(E){
         if(E.name==='PASEO DE LA PRINCESA'){                                       // the promenade: flamboyanes by the old wall
           if(k%7===0)put(k,L,NS(pick(['boriken/flamboyan','boriken/flamboyan-young'],R),1,'warm'),1.3+R()*.5);
           if(k%16===8)put(k,Rt,NS('boriken/fort-wall',1,'warm'),1.4);if(k%9===4)put(k,Rt,NS('boriken/planter',1,'warm'),1.08);break}
-        if(k%6===0){put(k,L,houseN(R),1.35);put(k+3,Rt,houseN(R),1.35)}
+        if(k%6===0){const lm=k%84===42?osjLandmark(R):null;put(k,L,lm||houseN(R),lm?1.45:1.35);put(k+3,Rt,houseN(R),1.35)}
         if(k%37===18)put(k,R()<.5?L:Rt,NS('boriken/planter',1,'warm'),1.08);
         if(k%53===26)put(k,R()<.5?L:Rt,NS('boriken/flamboyan-young',1,'warm'),1.12);
         break;
@@ -2868,7 +2915,7 @@ function buildEdgeScenery(E){
         if(k%30===11)put(k,Rt,NS('boriken/cannon',1),1.4);
         break;
       case 'perla':
-        if(k%5===0)put(k,-sideA,houseN(R),1.3);if(k%5===3&&R()<.5)put(k,sideA,houseN(R),2.2);
+        if(k%5===0)put(k,-sideA,perlaN(R),1.3);if(k%5===3&&R()<.5)put(k,sideA,perlaN(R),2.2);
         if(k%10===5)put(k,sideA,NS(pick(['boriken/seagrape','boriken/palm-curve','boriken/palm-tall','boriken/casuarina'],R),1.1,'warm'),1.4+R()*1.5);
         if(k%26===13)put(k,-sideA,NS('boriken/power-lines',1),1.2);
         break;
@@ -2882,7 +2929,7 @@ function buildEdgeScenery(E){
         if(['MUELLE 1','CALLE MARINA','MUELLE PANAMERICANO'].includes(E.name)){if(k%6===0)put(k,L,houseN(R),1.35);if(k%13===6)put(k,Rt,pick(CSPR.cranes||[CSPR.crane],R),2.4);if(k%11===3)put(k,Rt,NS('boriken/bridge-lamp',1,'warm'),1.1,{lamp:1});break}
         if(k%13===0)put(k,L,pick(CSPR.containers,R),1.45+R()*.4);
         if(k%60===30)put(k,L,pick(CSPR.cranes||[CSPR.crane],R),2.8);
-        if(k%11===5)put(k,Rt,CSPR.warehouse,1.6);
+        if(k%11===5)put(k,Rt,pick(CSPR.warehouses||[CSPR.warehouse],R),1.6);
         if(k%15===8)put(k,Rt,NS('boriken/barrier',1),1.06);
         break;
       case 'condado':case 'islaverde':
@@ -2935,7 +2982,7 @@ function nightOf(src,mode){
   c.worldW=src.worldW;c.anchor=src.anchor;c.hit=src.hit;c.soft=src.soft;return m[key]=c}
 function NS(id,scale=1,mode){if(!ARTCAT[id]||!artGet(id))return null;return nightOf(artSprite(id,scale,false),mode)}
 const HOUSE_HUES=[0,0,0,0,35,150,200,320];
-function houseN(R){const id=R()<.5?'boriken/house-red':'boriken/house-orange';if(!ARTCAT[id]||!artGet(id))return pick(CSPR.shops,R);return nightOf(artSprite(id,1.25,R()<.5,HOUSE_HUES[Math.floor(R()*HOUSE_HUES.length)]),'warm')}
+function houseN(R){const HS=CSPR.houses;if(HS&&HS.length&&R()<.7)return nightOf(artSprite(pick(HS,R),1,R()<.3),'warm');const id=R()<.5?'boriken/house-red':'boriken/house-orange';if(!ARTCAT[id]||!artGet(id))return pick(CSPR.shops,R);return nightOf(artSprite(id,1.25,R()<.5,HOUSE_HUES[Math.floor(R()*HOUSE_HUES.length)]),'warm')}
 const CSPR={};
 const wSpr=(w,h,worldW,fn,anchorY=.985,hit=0)=>{const c=mk(w,h,worldW,fn);c.anchor=[.5,anchorY];c.hit=hit;return c};
 function litWindows(g,x0,y0,w,h,cw,ch,gap,seed,pal,on=.55){const R=mulberry(seed);
@@ -3116,7 +3163,7 @@ function trafficInit(){
     for(let k=0;k<260;k++){legs.push({e,s});cum.push(cum[k]+C.edges[e].len);const n=arriveNode(C.edges[e],s),opts=C.nodes[n].edges.filter(x=>x!==e);const ne=opts[Math.floor(R()*opts.length)];e=ne;s=C.edges[ne].a===n?1:-1}
     const tun=R()<.18&&LIVERIES.filter(l=>l.front&&artGet(l.front)),tl=tun&&tun.length?pick(tun,R):null,id=pick(ids,R);
     const src0=tl?artSprite(tl.art,STREET_K,false):ARTCAT[id]&&artGet(id)?nightOf(artSprite(id),'car'):trafficSprite(Math.floor(R()*3),Math.floor(R()*TRAFFIC_COLS.length));
-    TRF.push({legs,cum,total:cum[cum.length-1],off:R()*cum[cum.length-1],v:MAXV*(.24+R()*(tl?.2:.12)),lane:Math.floor(R()*2),src:src0,turn:tl?(tl.turn||null):ARTCAT[id+'-turn']?id+'-turn':null,tun:!!tl,front:tl?artSprite(tl.front,STREET_K,false):ARTCAT[id+'-front']&&artGet(id+'-front')?nightOf(artSprite(id+'-front'),'car'):pick(CSPR.front,R),delay:0,e:0,p:0,s:1,x:0,w:src0.worldW*.9/ROAD_W,hold:0})}
+    TRF.push({legs,cum,total:cum[cum.length-1],off:R()*cum[cum.length-1],v:MAXV*(.24+R()*(tl?.2:.12)),lane:Math.floor(R()*2),src:src0,src0,turn:tl?(tl.turn||null):ARTCAT[id+'-turn']?id+'-turn':null,tun:!!tl,front:tl?artSprite(tl.front,STREET_K,false):ARTCAT[id+'-front']&&artGet(id+'-front')?nightOf(matchH(artSprite(id+'-front'),src0),'car'):pick(CSPR.front,R),delay:0,e:0,p:0,s:1,x:0,w:src0.worldW*.9/ROAD_W,hold:0})}
 }
 function trafficUpdate(dt){
   const T=cityClock();
@@ -3406,7 +3453,7 @@ function cityRenderLists(){
   for(const t of TRF){const m=stripZ(t.e,t.p);if(!m)continue;const same=m.s===t.s;
     if(!same&&t.kind==='hwy'){tl.push({z:m.z,x:-(1.72+.5*(t.lane%2)),src:t.front,post:headGlow,ghost:1});continue}
     tl.push({z:m.z,x:same?t.x:-t.x,src:same?trfSrc(t,m.z):t.front,post:same?tailGlow:headGlow,t,same})}
-  for(const c of COPS){const m=stripZ(c.e,c.p);if(!m)continue;const same=m.s===c.s;tl.push({z:m.z,x:same?c.x:-c.x,src:same?(c.suv?CSPR.suv:c.mode==='patrol'||c.mode==='wreck'?CSPR.cop:CSPR.copOn||CSPR.cop):(c.suv?CSPR.suvF:CSPR.copF),post:c.post||(c.post=copPost(c,!same)),cop:c})}
+  for(const c of COPS){const m=stripZ(c.e,c.p);if(!m)continue;const same=m.s===c.s;tl.push({z:m.z,x:same?c.x:-c.x,src:same?copSrc(c,m.z,c.suv?CSPR.suv:c.mode==='patrol'||c.mode==='wreck'?CSPR.cop:CSPR.copOn||CSPR.cop):(c.suv?CSPR.suvF:CSPR.copF),post:c.post||(c.post=copPost(c,!same)),cop:c})}
   for(const pr of PROPS){const m=stripZ(pr.e,pr.p);if(!m)continue;for(const it of pr.items){if(it.gone)continue;tl.push({z:m.z,x:it.x*m.s,src:it.src,post:it.cop?(it.post||(it.post=copPost({mode:'block',static:true,side:it.side},!it.side))):null})}}
   if(CR)for(const o of CR.racers){if(o.local||o.gone)continue;const L1=CR.legs[o.li];if(!L1)continue;const E=C.edges[L1.e],p=L1.s>0?o.along:E.len-o.along,m=stripZ(L1.e,p);if(!m)continue;
     if(m.s===L1.s){o.d=m.z;o.x2=o.x;race.racers.push({id:o.id,d:m.z,x:o.x,liv:o.liv,st:o.st||0,name:o.name,boost:o.boost,gone:false})}}
@@ -3555,7 +3602,7 @@ function cityHud(dt){
 async function startCity(mode){
   if(!extrasDone){toast('LOADING SAN JUAN…','#9ff3ff');await extrasReady}
   cityInit();cityArtInit();trafficInit();
-  cityArtSwap();cityArtSwap2();C.on=true;C.frame=0;C.remote=new Map();C.flip=0;C.banner=null;CR=null;COPS.length=0;PROPS.length=0;CS.pursuit=null;HELI.on=false;CS.heat=0;C.inviteCard=null;C.cardRace=undefined;
+  cityArtSwap();cityArtSwap2();cityArtSwap3();C.on=true;C.frame=0;C.remote=new Map();C.flip=0;C.banner=null;CR=null;COPS.length=0;PROPS.length=0;CS.pursuit=null;HELI.on=false;CS.heat=0;C.inviteCard=null;C.cardRace=undefined;
   LEVEL={id:'sanjuan',name:'SAN JUAN',wet:false,maxY:4000,tags:[]};
   CP=newCityPlayer();race={mode:'city',net:mode,t:1,cam:CP,local:CP,racers:[],traffic:[],byId:{},wet:false,laps:1,rubber:null};
   const st=C.edges.find(e=>C.nodes[e.a].id==='C1'&&C.nodes[e.b].id==='C2');teleport(st.i,24,1,.45,null);
@@ -3710,13 +3757,48 @@ function formulaFront(liv){let c=FFRONT.get(liv);if(c)return c;const lv=LIVERIES
     g.fillStyle=lv.main;rr(g,14,h-30,w-28,14,4);g.fill();g.fillStyle=lv.accent;g.fillRect(18,h-26,w-36,4)});
   c.anchor=[.5,.97];FFRONT.set(liv,c);return c}
 // the front a car shows in the mirror: formula cars lean with their steering (painted turning fronts), street cars use their straight front
-function mirrorFrontOf(liv,st){const lv=LIVERIES[liv%LIVERIES.length];if(!lv)return CSPR.front[0];if(lv.street)return liveryFront(liv);
+const FTURN=new Map();
+function mirrorFrontOf(liv,st){const lv=LIVERIES[liv%LIVERIES.length];if(!lv)return CSPR.front[0];
+  if(lv.street){const f=liveryFront(liv),ft=lv.front&&lv.front.replace(/-front$/,'-fturn');
+    if(Math.abs(st||0)>.3&&ft&&ARTCAT[ft]&&artGet(ft)){const key=liv+(st<0?'L':'R');let c=FTURN.get(key);   // painted fronts lean toward image-right: mirror for a left steer
+      if(!c){const a=artSprite(ft,STREET_K,st<0,lv.hue||0);c=a;if(lv.recolor){c=mkc(a.width,a.height);c.getContext('2d').drawImage(a,0,0);paintBody(c,lv.recolor);c.anchor=a.anchor;c.hit=0}c.worldW=a.worldW;FTURN.set(key,c)}
+      return matchH(c,f)}
+    return f}
   if(Math.abs(st||0)>.3&&lv.model){const id='f1/'+lv.model+(st<0?'-l':'-r');if(ARTCAT[id]&&artGet(id))return artSprite(id,1,false,lv.hue)}
   return formulaFront(liv)}
 // a traffic car ahead leans through the bends with its 3/4 view (mirrored for right-handers)
 function trfSrc(t,z){if(!t.turn)return t.src;const sg=segAt(mod(z,L)),cv=sg?sg.curve:0;if(Math.abs(cv)<2.2)return t.src;
-  const a=artSprite(t.turn,t.tun?STREET_K:1,cv>0);return t.tun?a:nightOf(a,'car')}
+  const a=matchH(artSprite(t.turn,t.tun?STREET_K:1,cv>0),t.src0||t.src);return t.tun?a:nightOf(a,'car')}
 let mirrorTick=0;
+function trfFront(t){const f=t.front||CSPR.front[Math.abs(Math.floor(t.z))%CSPR.front.length];if(!t.fturn||!t.front)return f;
+  const sg=segAt(mod(t.z,L)),cv=sg?sg.curve:0;return Math.abs(cv)>2.2?matchH(artSprite(t.fturn,1,cv<0),t.front):f}
+// a police car ahead leans with its 3/4 view when it swerves or takes a bend (mirrored for right)
+function copSrc(c,z,base){if(!CSPR.copTurn)return base;const dx=c.x-(c._lx==null?c.x:c._lx);c._lx=c.x;c._dx=(c._dx||0)*.8+dx*.2;
+  const sg=segAt(mod(z,L)),cv=sg?sg.curve:0,dir=Math.abs(c._dx)>.0025?Math.sign(c._dx):Math.abs(cv)>2.2?Math.sign(cv):0;if(!dir)return base;
+  const on=c.mode!=='patrol'&&c.mode!=='wreck',id=(c.suv?'night/suv-turn':'night/cop-turn')+(on?'-on':'');if(!ARTCAT[id]||!artGet(id))return base;
+  return matchH(artSprite(id,1,dir>0),base)}
+// a police car behind leans with its turning front when it swerves (painted noses point right: mirror for a left swerve)
+function copFront(c,base){const dx=c.x-(c._mx==null?c.x:c._mx);c._mx=c.x;c._mdx=(c._mdx||0)*.8+dx*.2;const dir=Math.abs(c._mdx)>.0025?Math.sign(c._mdx):0;if(!dir)return base;
+  const on=c.mode!=='patrol'&&c.mode!=='wreck',id=(c.suv?'night/suv-fturn':'night/cop-fturn')+(on?'-on':'');if(!ARTCAT[id]||!artGet(id))return base;
+  return matchH(artSprite(id,1,dir<0),base)}
+// third pack: painted San Juan props and houses replace the code-drawn stand-ins
+function cityArtSwap3(){
+  if(CSPR.swapped3||!artGet('sanjuan/house-yellow'))return;CSPR.swapped3=true;
+  const A=id=>artGet(id)?artSprite(id,1,false):null,fitH=(a,H)=>{if(a)a.worldW=H*a.width/a.height;return a};
+  if(A('sanjuan/lamp-modern'))CSPR.lamp=fitH(A('sanjuan/lamp-modern'),3120);
+  if(A('sanjuan/lamp-colonial'))CSPR.lampCol=fitH(A('sanjuan/lamp-colonial'),2700);
+  if(A('sanjuan/palm-night'))CSPR.palmN=fitH(A('sanjuan/palm-night'),6400);
+  if(A('sanjuan/sound-wall'))CSPR.soundwall=nightOf(A('sanjuan/sound-wall'));
+  if(A('sanjuan/runway-light'))CSPR.runwayLight=fitH(A('sanjuan/runway-light'),420);
+  if(A('sanjuan/office-tower'))CSPR.tower=A('sanjuan/office-tower');
+  if(A('sanjuan/hangar'))CSPR.hangar=A('sanjuan/hangar');
+  const wh=['sanjuan/warehouse-metal','sanjuan/warehouse-old'].map(A).filter(Boolean);if(wh.length){CSPR.warehouses=wh;CSPR.warehouse=wh[0]}
+  CSPR.houses=['yellow','coral','turquoise','lavender','mint','sky','corner','saffron'].map(k=>'sanjuan/house-'+k).filter(id=>artGet(id));
+  CSPR.perla=['red','teal','yellow'].map(k=>'sanjuan/perla-'+k).filter(id=>artGet(id));
+  CSPR.landmarks=['church','arcade','gate-wall'].map(k=>'sanjuan/'+k).filter(id=>artGet(id));
+  if(artGet('night/cop-turn'))CSPR.copTurn=true}
+function perlaN(R){const P=CSPR.perla;if(P&&P.length&&R()<.62)return nightOf(artSprite(pick(P,R),1,R()<.4),'warm');return houseN(R)}
+function osjLandmark(R){const M=CSPR.landmarks;return M&&M.length?nightOf(artSprite(pick(M,R),1,false),'warm'):null}
 function mirrorItems(){ // things behind the player: {d (segments back), x (player frame, + is right), src, glow, cop}
   const out=[];
   if(C.on&&CP){
@@ -3725,13 +3807,13 @@ function mirrorItems(){ // things behind the player: {d (segments back), x (play
       let acc=along;for(const t of tr){if(t.e===e){const T=C.edges[t.e],d=acc+(t.s>0?T.len-p:p);return d>0?{d,s:t.s}:null}acc+=C.edges[t.e].len}return null};
     const add=(e,p,s,x,front,rear,kind,extra)=>{const b=back(e,p);if(!b||b.d>150)return;const facing=s===b.s;out.push({d:b.d,x:facing?x:-x,src:facing?front:rear,head:facing,kind,...extra})};
     for(const t of TRF){if(t.kind==='hwy'&&t.s!==P.s&&t.e===P.e)continue;add(t.e,t.p,t.s,t.x,t.front,t.src,'car')}
-    for(const c of COPS)add(c.e,c.p,c.s,c.x,c.suv?CSPR.suvF:CSPR.copF,c.suv?CSPR.suv:CSPR.cop,'cop',{c});
+    for(const c of COPS)add(c.e,c.p,c.s,c.x,copFront(c,c.suv?CSPR.suvF:CSPR.copF),c.suv?CSPR.suv:CSPR.cop,'cop',{c});
     for(const o of C.remote.values()){const lv=LIVERIES[o.liv%LIVERIES.length];add(o.e,o.p,o.s,o.x,mirrorFrontOf(o.liv,o.st),carSprite(o.liv,0),'car')}
     if(CR)for(const o of CR.racers){if(o.local)continue;const L1=CR.legs[o.li];if(!L1)continue;const E1=C.edges[L1.e],lv=LIVERIES[o.liv%LIVERIES.length];add(L1.e,L1.s>0?o.along:E1.len-o.along,L1.s,o.x,mirrorFrontOf(o.liv,o.st),carSprite(o.liv,0),'car')}
   }else if(race&&race.cam){
     const cd=race.cam.d;
     for(const r of race.racers){if(r===race.cam||r.gone)continue;const d=mod(cd-r.d,L)/SEG;if(d>0&&d<150){const lv=LIVERIES[r.liv%LIVERIES.length];out.push({d,x:r.x,src:mirrorFrontOf(r.liv,r.st),head:true,kind:'car'})}}
-    for(const t of race.traffic){const d=mod(cd-t.z,L)/SEG;if(d>0&&d<150)out.push({d,x:t.x,src:t.front||CSPR.front[Math.abs(Math.floor(t.z))%CSPR.front.length],head:true,kind:'car'})}
+    for(const t of race.traffic){const d=mod(cd-t.z,L)/SEG;if(d>0&&d<150)out.push({d,x:t.x,src:trfFront(t),head:true,kind:'car'})}
   }
   return out.sort((a,b)=>b.d-a.d)}
 function drawMirror(){
@@ -3819,7 +3901,7 @@ startAttract();
 const jp=new URLSearchParams(location.search).get('join');
 if(jp){$('#codeInput').value=jp.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);show('sJoin');setStatus('#joinStatus','You\'ve been invited to race! Pick a driver name and tap JOIN.')}
 else show('sTitle');
-window.__cc={toast,liveryFront,formulaFront,mirrorFrontOf,mirrorItems,LIVERIES,placeRoadblock,sfx,carSprite,get C(){return C},get CP(){return CP},get CR(){return CR},CS,COPS,PROPS,HELI,TRF,startCity,stripPos,uturn,teleport,startPursuit,cityStartAtMarker,get ST(){return ST},startCityRace,setGps,levelById,buildTrack,get segs(){return segments},get LEVEL(){return LEVEL},get race(){return race},get state(){return state},act,net,keys,settings,sfx,hostOpen,netCfg,get curScreen(){return curScreen},show,get L(){return L},get N(){return N}};
+window.__cc={gearOf,SPR,CSPR,ARTCAT,artSprite,toast,liveryFront,formulaFront,mirrorFrontOf,mirrorItems,LIVERIES,placeRoadblock,sfx,carSprite,get C(){return C},get CP(){return CP},get CR(){return CR},CS,COPS,PROPS,HELI,TRF,startCity,stripPos,uturn,teleport,startPursuit,cityStartAtMarker,get ST(){return ST},startCityRace,setGps,levelById,buildTrack,get segs(){return segments},get LEVEL(){return LEVEL},get race(){return race},get state(){return state},act,net,keys,settings,sfx,hostOpen,netCfg,get curScreen(){return curScreen},show,get L(){return L},get N(){return N}};
 requestAnimationFrame(frame);
 })();
 </script>

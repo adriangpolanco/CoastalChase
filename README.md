@@ -196,6 +196,33 @@ Turn on **REAR-VIEW MIRROR** in Settings. A mirror appears at the top of the scr
 - On **FAST** quality the mirror refreshes at half rate and lower resolution, which is easier on older iPhones. Turn it off in Settings for the most speed.
 - Callouts such as SLIPSTREAM always sit below the timer, never on top of it.
 
+## Painted art (third pack)
+
+- **San Juan Nights:**
+  - Old San Juan streets mix 8 painted colonial houses, with the church, the arcade building and a garden wall as landmarks, plus colonial street lamps.
+  - La Perla has its own hillside houses.
+  - The port has metal and old warehouses.
+  - The avenues, highways and airport use painted modern lamps, night palms, sound walls, an office tower, a hangar and blue runway lights.
+- **Classic tracks:** Red Canyon boulders, Neon City buildings, and Summit Spiral pines, snowy pines and summit flags are painted. A painted alpine panorama fills the Summit Spiral skyline, with a signature snow peak (and its spiral road) coming round every few tiles.
+- **Traffic:** the six classic traffic cars have painted fronts (in the mirror and in San Juan) and lean through bends with 3/4 views.
+- **Police:** police cars and SUVs lean with 3/4 views when they swerve or take a bend, lights on or off.
+- **Street tuners:** the six night tuners show painted turning fronts in the mirror when they steer.
+- **CAJITA NARANJA:** only the stripe is orange now; the taillights stay red.
+
+## New street cars and sound
+
+- **New street cars:**
+  - **AMARILLO DRIFT:** yellow drift coupe with a carbon hood, inline-4.
+  - **TURQUESA R:** teal twin-turbo coupe, turbo inline-6.
+  - **ACERO R:** steel-grey twin-turbo coupe, turbo inline-6.
+  - Each has rear, rear 3/4 turning, front and turning-front views.
+- **Police mirror:** police cars and SUVs behind you lean with their turning fronts when they swerve.
+- **Turning fronts everywhere:** every street car (custom paints included), the classic traffic and the Boriken traffic lean with turning fronts in the mirror. Formula cars and police already did.
+- **Engine sound:**
+  - The formula cars now use the **V8 RUMBLE** engine by default. You can still pick V10, Turbo V6 or Classic in Settings.
+  - The engine goes silent while the game is paused or the San Juan map is open.
+  - Revs build progressively. 7th gear is long, so at top speed the engine is still pulling instead of holding one screaming note, and it climbs further with slipstream and N2O.
+
 ## Engine sounds
 
 **Settings → ENGINE SOUND** picks your car's sound: **V10 SCREAM** (default, up to 18,500 rpm), **V8 RUMBLE** (low cross-plane burble), **TURBO V6** (turbo whistle and a blow-off hiss when you lift) or **CLASSIC** (the original arcade sound). Every engine is synthesized in code with gear shifts: a crack on upshifts, a throttle blip on downshifts, and pops on overrun.
