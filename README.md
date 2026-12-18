@@ -189,6 +189,13 @@ There are 8 races: Adoquines, Ruta 26, Fortaleza Loop, Condado Strip, Muelles, M
 
 Turn on **REAR-VIEW MIRROR** in Settings. A mirror appears at the top of the screen in races and in San Juan. It shows the road behind you with the cars, cops and friends following you, including headlights and flashing light bars at night.
 
+- Every car behind you shows its front: formula cars, street cars, Boriken traffic, police cars and SUVs, and online friends in the car they picked.
+- Formula cars lean in the mirror when they steer.
+- In a formula car you see your own rear tyres at the bottom corners. In a street car, nothing is drawn there.
+- A car right beside you isn't drawn in the mirror.
+- On **FAST** quality the mirror refreshes at half rate and lower resolution, which is easier on older iPhones. Turn it off in Settings for the most speed.
+- Callouts such as SLIPSTREAM always sit below the timer, never on top of it.
+
 ## Engine sounds
 
 **Settings → ENGINE SOUND** picks your car's sound: **V10 SCREAM** (default, up to 18,500 rpm), **V8 RUMBLE** (low cross-plane burble), **TURBO V6** (turbo whistle and a blow-off hiss when you lift) or **CLASSIC** (the original arcade sound). Every engine is synthesized in code with gear shifts: a crack on upshifts, a throttle blip on downshifts, and pops on overrun.
