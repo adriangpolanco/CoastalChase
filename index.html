@@ -1189,11 +1189,11 @@ function paintBody(c,{h,s:sm,l:lm,from,smin,lmin}){const H0=from?from[0]:250,H1=
     const L2=Math.min(.95,L*lm),S2=Math.min(1,S*sm),C2=(1-Math.abs(2*L2-1))*S2,X=C2*(1-Math.abs((h/60)%2-1)),m=L2-C2/2;
     const [r1,g1,b1]=h<60?[C2,X,0]:h<120?[X,C2,0]:h<180?[0,C2,X]:h<240?[0,X,C2]:h<300?[X,0,C2]:[C2,0,X];d[i]=(r1+m)*255;d[i+1]=(g1+m)*255;d[i+2]=(b1+m)*255}
   g.putImageData(id,0,0)}catch(e){}}
-const STREET_K=.84;
+const STREET_K=.74;
 function streetSprite(lv,k,v){
   if(carCache[k])return carCache[k];let c;
   if(v!==1&&lv.turn&&artGet(lv.turn)){const a=artSprite(lv.turn,STREET_K,v===2,lv.hue||0);c=mkc(a.width,a.height);c.getContext('2d').drawImage(a,0,0);if(lv.recolor)paintBody(c,lv.recolor);
-    const base=lv.art&&artGet(lv.art);c.worldW=base?CAR_FRAME_W*.98*STREET_K*base.height/base.width*a.width/a.height:a.worldW;c.anchor=a.anchor;c.hit=0;carCache[k]=c;return c}
+    const base=lv.art&&artGet(lv.art);{const sw=CAR_FRAME_W*.98*STREET_K;c.worldW=base?sw*Math.min(base.height/base.width*a.width/a.height,1.3):a.worldW}c.anchor=a.anchor;c.hit=0;carCache[k]=c;return c}
   if(v!==1)return streetSprite(lv,k.slice(0,-2)+'_1',1);
   if(lv.art&&ARTCAT[lv.art]&&artGet(lv.art)){const a=artSprite(lv.art,1,false,lv.hue);c=mkc(a.width,a.height);c.getContext('2d').drawImage(a,0,0);if(lv.recolor)paintBody(c,lv.recolor);c.worldW=CAR_FRAME_W*.98*STREET_K;c.anchor=a.anchor||[.5,.985];c.hit=0;carCache[k]=c;return c}
   c=mk(260,173,CAR_FRAME_W*.98*STREET_K,(g,w,h)=>drawTuner(g,w,h,lv.code||lv.main));c.anchor=[.5,.975];if(!lv.art)carCache[k]=c;return c}
