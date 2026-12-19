@@ -203,7 +203,7 @@ Turn on **REAR-VIEW MIRROR** in Settings. A mirror appears at the top of the scr
   - La Perla has its own hillside houses.
   - The port has metal and old warehouses.
   - The avenues, highways and airport use painted modern lamps, night palms, sound walls, an office tower, a hangar and blue runway lights.
-- **Classic tracks:** Red Canyon boulders, Neon City buildings, and Summit Spiral pines, snowy pines and summit flags are painted. A painted alpine panorama fills the Summit Spiral skyline, with a signature snow peak (and its spiral road) coming round every few tiles.
+- **Classic tracks:** Red Canyon boulders, Neon City buildings, and Summit Spiral pines, snowy pines and summit flags are painted. The Summit Spiral mountain itself is painted (rivals still show climbing it), with a painted steel guard rail along the drop, painted green and snowy valley views below it, and 8 painted pines in green and snowy versions. A painted alpine panorama fills the Summit Spiral skyline, with a signature snow peak (and its spiral road) coming round every few tiles.
 - **Traffic:** the six classic traffic cars have painted fronts (in the mirror and in San Juan) and lean through bends with 3/4 views.
 - **Police:** police cars and SUVs lean with 3/4 views when they swerve or take a bend, lights on or off.
 - **Street tuners:** the six night tuners show painted turning fronts in the mirror when they steer.
@@ -300,3 +300,9 @@ Everything is in `index.html`:
 ## Credits
 
 All artwork, names and brands are original and generated in code. The game is inspired by the classic arcade racers of the 1980s and is not affiliated with any game publisher or racing series.
+
+## Update — Dec 18, 2026
+- Turning cars are now the same height as their straight view (no more "growing" in turns).
+- New start/finish gantry on every classic track (SBA and Dry Lagoon keep their own).
+- Yellow chevron curve signs on the hard bends of every classic track.
+- Summit Spiral: real snowy rock and concrete walls up top, new snowy hillside, rotating wall styles (rock, concrete, metal, panel, guard rail), orange chevron walls on sharp bends, rocks/shrubs/logs scattered on the grass (snowy versions up high).

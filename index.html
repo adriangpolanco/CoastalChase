@@ -1131,6 +1131,10 @@ Object.assign(EXTRAS,{
 for(const t of ['surf-wagon','courier-van','fastback','service-pickup','shuttle-bus','blue-hatch'])for(const v of ['front','turn'])EXTRAS['traffic/'+t+'-'+v]=['traffic/'+t+'-'+v+'.webp',1];
 for(const t of ['lime-hatchback','purple-widebody','silver-sedan','white-box-coupe','orange-rotary','black-muscle','yellow-drift','teal-r','silver-r'])EXTRAS['night/tuner-'+t+'-fturn']=['night/tuner-'+t+'-fturn.webp',1.5];
 EXTRAS['props/summit-panorama']=['props/summit-panorama.webp'];EXTRAS['props/summit-signature']=['props/summit-signature.webp'];
+Object.assign(EXTRAS,{'props/cover-1':['props/cover-1.webp',1.01],'props/cover-snow-1':['props/cover-snow-1.webp',1.01],'props/cover-2':['props/cover-2.webp',1.32],'props/cover-snow-2':['props/cover-snow-2.webp',1.32],'props/cover-3':['props/cover-3.webp',1.66],'props/cover-snow-3':['props/cover-snow-3.webp',1.66],'props/cover-4':['props/cover-4.webp',1.66],'props/cover-snow-4':['props/cover-snow-4.webp',1.66],'props/cover-5':['props/cover-5.webp',1.66],'props/cover-snow-5':['props/cover-snow-5.webp',1.66],'props/cover-6':['props/cover-6.webp',1.16],'props/cover-snow-6':['props/cover-snow-6.webp',1.16],'props/cover-7':['props/cover-7.webp',1.66],'props/cover-snow-7':['props/cover-snow-7.webp',1.66],'props/cover-8':['props/cover-8.webp',1.56],'props/cover-snow-8':['props/cover-snow-8.webp',1.56],'props/cover-9':['props/cover-9.webp',1.66],'props/cover-snow-9':['props/cover-snow-9.webp',1.66],'props/cover-10':['props/cover-10.webp',1.46],'props/cover-snow-10':['props/cover-snow-10.webp',1.46],'props/start-gantry':['props/start-gantry.webp',5],'props/wall-rock-snow':['props/wall-rock-snow.webp'],'props/wall-concrete-snow':['props/wall-concrete-snow.webp'],'props/wall-metal':['props/wall-metal.webp'],'props/wall-panel':['props/wall-panel.webp'],'props/wall-rail':['props/wall-rail.webp'],'props/wall-chevron-r':['props/wall-chevron-r.webp'],'props/wall-chevron-l':['props/wall-chevron-l.webp'],
+ 'props/hillside':['props/hillside.webp'],'props/hillside-snow':['props/hillside-snow.webp'],'props/wall-rock':['props/wall-rock.webp'],'props/wall-concrete':['props/wall-concrete.webp'],'props/summit-peak':['props/summit-peak.webp'],'props/guard-rail':['props/guard-rail.webp'],'props/valley-green':['props/valley-green.webp'],'props/valley-snow':['props/valley-snow.webp'],'props/pine-1':['props/pine-1.webp',1.22],'props/snowpine-1':['props/snowpine-1.webp',1.22],'props/pine-2':['props/pine-2.webp',1.38],'props/snowpine-2':['props/snowpine-2.webp',1.38],'props/pine-3':['props/pine-3.webp',0.84],'props/snowpine-3':['props/snowpine-3.webp',0.84],'props/pine-4':['props/pine-4.webp',1.11],'props/snowpine-4':['props/snowpine-4.webp',1.11],'props/pine-5':['props/pine-5.webp',1.08],'props/snowpine-5':['props/snowpine-5.webp',1.08],'props/pine-6':['props/pine-6.webp',0.78],'props/snowpine-6':['props/snowpine-6.webp',0.78],'props/pine-7':['props/pine-7.webp',0.90],'props/snowpine-7':['props/snowpine-7.webp',0.90],'props/pine-8':['props/pine-8.webp',1.21],'props/snowpine-8':['props/snowpine-8.webp',1.21]});
+for(let i=1;i<=8;i++){ART_HIT['props/pine-'+i]=.2;ART_HIT['props/snowpine-'+i]=.2}
+Object.assign(ART_HIT,{'props/cover-1':0.8,'props/cover-snow-1':0.8,'props/cover-2':0.8,'props/cover-snow-2':0.8,'props/cover-3':0.85,'props/cover-snow-3':0.85,'props/cover-4':0.8,'props/cover-snow-4':0.8,'props/cover-5':0.8,'props/cover-snow-5':0.8,'props/cover-6':0.3,'props/cover-snow-6':0.3,'props/cover-7':0.3,'props/cover-snow-7':0.3,'props/cover-8':0,'props/cover-snow-8':0,'props/cover-9':0.8,'props/cover-snow-9':0.8,'props/cover-10':0.5,'props/cover-snow-10':0.5});
 for(const t of ['surf-wagon','courier-van','fastback','service-pickup','shuttle-bus','blue-hatch'])EXTRAS['traffic/'+t+'-fturn']=['traffic/'+t+'-fturn.webp',1];
 for(const t of ['car-corolla','car-wagon','car-hatch-blue','car-e30','car-tuned','van'])EXTRAS['boriken/'+t+'-fturn']=['boriken/'+t+'-fturn.webp',1];
 Object.assign(ART_HIT,{'sanjuan/sound-wall':1,'sanjuan/warehouse-metal':.95,'sanjuan/warehouse-old':.95,'sanjuan/hangar':.95,'sanjuan/office-tower':.9,'sanjuan/church':.9,'sanjuan/arcade':.95,'sanjuan/gate-wall':1,
@@ -1144,6 +1148,8 @@ function classicArtSwap(){if(SPR.artProps||!ARTCAT['props/boulder-s']||!artGet('
   SPR.bldg=[A('props/nc-brick'),A('props/nc-glass'),A('props/nc-violet'),A('props/nc-classic'),A('props/nc-glass',1),A('props/nc-brick',1)];
   SPR.pine=[A('props/pine-tall'),A('props/pine-med'),A('props/pine-tall',1)];
   SPR.snowPine=[A('props/snowpine-tall'),A('props/snowpine-med'),A('props/snowpine-tall',1)];
+  if(ARTCAT['props/cover-1']&&artGet('props/cover-1')){SPR.cover=[];SPR.coverSnow=[];for(let i=1;i<=10;i++){SPR.cover.push(A('props/cover-'+i),A('props/cover-'+i,1));SPR.coverSnow.push(A('props/cover-snow-'+i),A('props/cover-snow-'+i,1))}}
+  if(ARTCAT['props/pine-1']&&artGet('props/pine-1')){SPR.pine=[];SPR.snowPine=[];for(let i=1;i<=8;i++){SPR.pine.push(A('props/pine-'+i),A('props/pine-'+i,1));SPR.snowPine.push(A('props/snowpine-'+i),A('props/snowpine-'+i,1))}}
   SPR.flag=[A('props/summit-flag'),A('props/summit-flag',1)]}
 let extrasDone=false;
 const extrasReady=Promise.all(Object.entries(EXTRAS).map(([id,[file,ww,ay=.985]])=>new Promise(res=>{const im=new Image();
@@ -1186,7 +1192,8 @@ function paintBody(c,{h,s:sm,l:lm,from,smin,lmin}){const H0=from?from[0]:250,H1=
 const STREET_K=.84;
 function streetSprite(lv,k,v){
   if(carCache[k])return carCache[k];let c;
-  if(v!==1&&lv.turn&&artGet(lv.turn)){const a=artSprite(lv.turn,STREET_K,v===2,lv.hue||0);c=mkc(a.width,a.height);c.getContext('2d').drawImage(a,0,0);if(lv.recolor)paintBody(c,lv.recolor);c.worldW=a.worldW;c.anchor=a.anchor;c.hit=0;carCache[k]=c;return c}
+  if(v!==1&&lv.turn&&artGet(lv.turn)){const a=artSprite(lv.turn,STREET_K,v===2,lv.hue||0);c=mkc(a.width,a.height);c.getContext('2d').drawImage(a,0,0);if(lv.recolor)paintBody(c,lv.recolor);
+    const base=lv.art&&artGet(lv.art);c.worldW=base?CAR_FRAME_W*.98*STREET_K*base.height/base.width*a.width/a.height:a.worldW;c.anchor=a.anchor;c.hit=0;carCache[k]=c;return c}
   if(v!==1)return streetSprite(lv,k.slice(0,-2)+'_1',1);
   if(lv.art&&ARTCAT[lv.art]&&artGet(lv.art)){const a=artSprite(lv.art,1,false,lv.hue);c=mkc(a.width,a.height);c.getContext('2d').drawImage(a,0,0);if(lv.recolor)paintBody(c,lv.recolor);c.worldW=CAR_FRAME_W*.98*STREET_K;c.anchor=a.anchor||[.5,.985];c.hit=0;carCache[k]=c;return c}
   c=mk(260,173,CAR_FRAME_W*.98*STREET_K,(g,w,h)=>drawTuner(g,w,h,lv.code||lv.main));c.anchor=[.5,.975];if(!lv.art)carCache[k]=c;return c}
@@ -1270,10 +1277,12 @@ function placeSprites(){
       if(i%7===1)add(i,pick(SPR.bldg,R),1.9+R()*1.3);
       if(i%55===27)add(i,pick(SPR.neon,R),side()*1.3);
     }else{ // mountain: cliff wall on the inside of the spiral, guard rail + drop on the outside
-      const trees=z===4?SPR.snowPine:SPR.pine;
+      const trees=z===4?SPR.snowPine:SPR.pine,cov=z===4?SPR.coverSnow:SPR.cover;
       if(s.drop){const ins=-s.drop;s.wall=Math.floor(i/80)%3!==2?ins:0;
         if(!s.wall&&i%4===0)add(i,pick(trees,R),ins*(1.4+R()*1.8));
+        if(cov&&!s.wall&&i%4===2)add(i,pick(cov,R),ins*(1.15+R()*1.2));
       }else{
+        if(cov&&i%4===2)add(i,pick(cov,R),side()*(1.15+R()*2.4));
         if(i%5===0){add(i,pick(trees,R),-(1.25+R()*1.4));add(i,pick(trees,R),1.25+R()*1.4)}
         if(i%3===1&&R()<.5)add(i,pick(trees,R),side()*(2.8+R()*3));
         if(z===4&&i%10===5)add(i,pick(SPR.flag,R),side()*1.15);
@@ -1304,7 +1313,7 @@ function placeArtSprites(){classicArtSwap(); // scenery from the Coastal Chase a
   adAt(16,-1);adAt(16,1);adAt(90,1);                             // in full view from the starting grid
   for(let i=48;i<N-6;i++){
     const s=segments[i],z=s.zt>.5?s.zb:s.za,c=s.curve;
-    if(Math.abs(c)>=3.5&&!s.drop&&z<5&&i%7===0)put(i,c>0?'circuit/chevron-right':'circuit/chevron-left',c>0?-1:1,1.15,1);  // chevrons on the outside of hard bends
+    if(Math.abs(c)>=3.5&&!s.drop&&(z<5||(LEVEL.id!=='sba'&&LEVEL.id!=='drylagoon'&&LEVEL.id!=='city'))&&i%7===0)put(i,c>0?'circuit/chevron-right':'circuit/chevron-left',c>0?-1:1,1.15,1);  // chevrons on the outside of hard bends
     if(z===0){
       if(i%8===0){put(i,'coast/wind-palm',-1,1.2+R()*.3);if(R()<.85)put(i,'coast/wind-palm',1,1.2+R()*.3)}
       if(i%6===3&&R()<.5)put(i,'coast/wind-palm',side(),2.6+R()*3);
@@ -1962,16 +1971,30 @@ function drawCliff(seg){
 function drawRail(seg,side,alpha){
   const a=seg.p1.screen,b=seg.p2.screen;if(b.y>=seg.clip)return;
   const o=1.24,x1=a.x+side*a.w*o,x2=b.x+side*b.w*o,s1=a.scale*K,s2=b.scale*K;ctx.globalAlpha=alpha;
+  const rimg=artGet('props/guard-rail');
+  if(rimg){const sw=rimg.width/12,sx=(seg.index%12)*sw,H=300;texStrip(rimg,sx,sw,x1,a.y-s1*H,a.y,x2,b.y-s2*H,b.y);
+    if(seg.fog>.01){ctx.globalAlpha=alpha*seg.fog;poly(x1,a.y-s1*H,x2,b.y-s2*H,x2,b.y,x1,a.y,seg.col.fog)}ctx.globalAlpha=1;return}
   poly(x1,a.y-s1*240,x2,b.y-s2*240,x2,b.y-s2*150,x1,a.y-s1*150,seg.index%2?'#e2e6ee':'#c3c9d6');
   poly(x1,a.y-s1*150,x2,b.y-s2*150,x2,b.y-s2*120,x1,a.y-s1*120,'#6f7786');
   if(seg.index%3===0){ctx.fillStyle='#454b58';const pw=Math.max(1,s1*45);ctx.fillRect(x1-pw/2,a.y-s1*250,pw,s1*250)}
   if(seg.fog>.01){ctx.globalAlpha=alpha*seg.fog;poly(x1,a.y-s1*250,x2,b.y-s2*250,x2,b.y,x1,a.y,seg.col.fog)}
   ctx.globalAlpha=1;
 }
+// draw a slice of a repeating texture onto a receding wall face, in thin vertical columns so near walls keep their perspective
+function texStrip(img,sx,sw,x1,t1,b1,x2,t2,b2){const dx=x2-x1,n=Math.max(1,Math.min(48,Math.ceil(Math.abs(dx)/5)));ctx.save();ctx.imageSmoothingEnabled=false;
+  for(let k=0;k<n;k++){const u0=k/n,u1=(k+1)/n,xa=x1+dx*u0,xb=x1+dx*u1,um=(u0+u1)/2,top=t1+(t2-t1)*um,bot=b1+(b2-b1)*um;
+    ctx.drawImage(img,sx+sw*u0,0,Math.max(.5,sw*(u1-u0)),img.height,Math.min(xa,xb),top,Math.abs(xb-xa)+.8,bot-top)}
+  ctx.restore()}
 function drawWall(seg,side,alpha){
   const a=seg.p1.screen,b=seg.p2.screen;if(b.y>=seg.clip)return;
   const o=1.32,x1=a.x+side*a.w*o,x2=b.x+side*b.w*o,s1=a.scale*K,s2=b.scale*K,H=1500,snow=(seg.zt>.5?seg.zb:seg.za)===4;
   ctx.globalAlpha=alpha;
+  const blk=Math.floor(seg.index/240),cv=seg.curve||0,sharp=Math.abs(cv)>=3.5;
+  let wid=snow?(blk%2?'props/wall-concrete-snow':'props/wall-rock-snow'):sharp?(cv>0?'props/wall-chevron-r':'props/wall-chevron-l'):['props/wall-rock','props/wall-concrete','props/wall-rock','props/wall-metal','props/wall-rock','props/wall-panel','props/wall-rock','props/wall-rail'][blk%8];
+  let wimg=artGet(wid);if(!wimg)wimg=artGet(snow?'props/wall-rock-snow':'props/wall-rock')||artGet('props/wall-rock');
+  if(wimg){const N=Math.round(wimg.width/wimg.height*H/SEG),sw=wimg.width/N,sx=(seg.index%N)*sw;texStrip(wimg,sx,sw,x1,a.y-s1*H,a.y,x2,b.y-s2*H,b.y);
+    if(snow&&!artGet('props/wall-rock-snow')){poly(x1,a.y-s1*H,x2,b.y-s2*H,x2,b.y-s2*H*.9,x1,a.y-s1*H*.9,'#f2f6fb')}
+    if(seg.fog>.01){ctx.globalAlpha=alpha*seg.fog;poly(x1,a.y,x2,b.y,x2,b.y-s2*H,x1,a.y-s1*H,seg.col.fog)}ctx.globalAlpha=1;return}
   poly(x1,a.y,x2,b.y,x2,b.y-s2*H,x1,a.y-s1*H,Math.floor(seg.index/2)%2?'#8b8f9c':'#7e8391');
   poly(x1,a.y-s1*H*.56,x2,b.y-s2*H*.56,x2,b.y-s2*H*.5,x1,a.y-s1*H*.5,'#6a6e7b');
   poly(x1,a.y-s1*H*.2,x2,b.y-s2*H*.2,x2,b.y-s2*H*.16,x1,a.y-s1*H*.16,'#727684');
@@ -1991,6 +2014,7 @@ function drawGantry(seg,alpha){
   const p=seg.p1;if(p.camera.z<=DEPTH)return;
   if(LEVEL.id==='sba'&&ARTCAT['sba/start-gantry-off-dry']){const g=artSprite('sba/start-gantry-'+(race&&race.t<0&&race.mode!=='attract'?'red':'off')+(LEVEL.wet?'-wet':'-dry'),1,false);g.worldW=ROAD_W*2.7;drawSprite(g,p.screen.scale,p.screen.x,p.screen.y,-.5,-g.anchor[1],seg.clip,alpha);return}
   if(LEVEL.id==='drylagoon'&&ARTCAT['drylagoon/gantry']){const g=artSprite('drylagoon/gantry',1,false);g.worldW=ROAD_W*2.7;drawSprite(g,p.screen.scale,p.screen.x,p.screen.y,-.5,-g.anchor[1],seg.clip,alpha);return}
+  if(ARTCAT['props/start-gantry']&&artGet('props/start-gantry')){const g=artSprite('props/start-gantry',1,false);g.worldW=ROAD_W*2.75;drawSprite(g,p.screen.scale,p.screen.x,p.screen.y,-.5,-g.anchor[1],seg.clip,alpha);return}
   if(ART){const g=artSprite('circuit/start-gantry',1,false);g.worldW=ROAD_W*2.7;drawSprite(g,p.screen.scale,p.screen.x,p.screen.y,-.5,-g.anchor[1],seg.clip,alpha);return}
   const s=p.screen.scale,hw=p.screen.w*1.2,xL=p.screen.x-hw,xR=p.screen.x+hw,y=p.screen.y,postW=Math.max(1.5,s*170*K),postH=s*2700*K,bh=s*720*K;
   const vis=Math.max(0,Math.min(y,seg.clip)-(y-postH));ctx.globalAlpha=alpha;
@@ -2067,6 +2091,12 @@ function farRivals(){ // rivals that are not on the visible stretch of road, wit
 function drawPeak(){
   const side=insideSide;if(Math.abs(side)<.08)return;
   const top=LEVEL.maxY+4000,hRel=Math.max(2500,top-camAlt),ph=K*(.2+.9*hRel/top),hw=CW*.42,px=CW/2+side*CW*.36,base=HZ+2;
+  const pk=artGet('props/summit-peak');
+  if(pk){const h=ph*1.12,w=h*pk.width/pk.height;ctx.save();ctx.globalAlpha*=clamp(Math.abs(side)*1.5,0,1);ctx.drawImage(pk,px-w/2,base-h*.86,w,h);ctx.restore();
+    const th0=-side*Math.PI/2,rl=LEVEL.riseLoop;
+    for(const [r,hh] of farRivals()){if(hh<1500||hh>hRel)continue;const f=hh/hRel,th=th0+side*2*Math.PI*hh/rl;if(Math.cos(th)<=0)continue;
+      miniRacer(r,px+hw*(1-f)*.7*Math.sin(th),base-f*ph*.8,K*(.075*(1-f)+.03))}
+    return}
   ctx.save();ctx.globalAlpha*=clamp(Math.abs(side)*1.5,0,1);
   ctx.beginPath();ctx.moveTo(px-hw,base);const R=mulberry(77);
   for(let i=1;i<12;i++){const t=i/12;ctx.lineTo(px-hw+t*2*hw,base-ph*(1-Math.abs(t-.5)*2)*(.9+R()*.14))}
@@ -2110,12 +2140,24 @@ function bgMountain(off,skyLow,z){
   else{ridgeCap(LAYERS.alpsFar,off*.3,HZ+1,K*.36,'#93a8cc','#f6f9ff',.55);
   ridgeCap(LAYERS.alpsMid,off*.55,HZ+1,K*.2,snow?'#7f97c0':'#5e7fa8',snow?'#eef4ff':null,.7)}
   // valley far below (seen over the guard rail)
-  gr=ctx.createLinearGradient(0,HZ,0,CH);gr.addColorStop(0,'#d7e8f4');gr.addColorStop(.04+.12*dep,'#9fbfa6');gr.addColorStop(.2+.3*dep,'#4f7d58');gr.addColorStop(1,'#1d3d29');ctx.fillStyle=gr;ctx.fillRect(0,HZ,CW,CH-HZ);
+  const vimg=artGet(snow?'props/valley-snow':'props/valley-green');
+  if(vimg){ // only the part looking DOWN into the valley (its own sky and far mountains are cut off), blended into the haze at the horizon
+    const sy=vimg.height*.34,sh=vimg.height-sy,ar=vimg.width/sh,hh=(CH-HZ)*1.04,w=Math.max(CW*1.3,hh*ar),h=w/ar,o=mod(off*CW*1.2,w*2),y0=HZ;
+    for(let x=-o,i=0;x<CW;x+=w,i++){if(i%2===0)ctx.drawImage(vimg,0,sy,vimg.width,sh,x,y0,w+1,h);else{ctx.save();ctx.translate(x+w,0);ctx.scale(-1,1);ctx.drawImage(vimg,0,sy,vimg.width,sh,0,y0,w+1,h);ctx.restore()}}
+    const hz=ctx.createLinearGradient(0,HZ,0,HZ+(CH-HZ)*.22);hz.addColorStop(0,snow?'rgba(226,236,246,1)':'rgba(215,232,244,1)');hz.addColorStop(.35,snow?'rgba(226,236,246,.6)':'rgba(215,232,244,.55)');hz.addColorStop(1,'rgba(215,232,244,0)');
+    ctx.fillStyle=hz;ctx.fillRect(0,HZ-1,CW,(CH-HZ)*.22+1)}
+  else{gr=ctx.createLinearGradient(0,HZ,0,CH);gr.addColorStop(0,'#d7e8f4');gr.addColorStop(.04+.12*dep,'#9fbfa6');gr.addColorStop(.2+.3*dep,'#4f7d58');gr.addColorStop(1,'#1d3d29');ctx.fillStyle=gr;ctx.fillRect(0,HZ,CW,CH-HZ);
   ctx.fillStyle='rgba(120,170,210,.7)';ctx.beginPath();ctx.ellipse(mod(CW*.7-off*CW*1.6,CW*1.6)-CW*.3,HZ+K*.12*dep,K*.35*dep,K*.03*dep,0,0,7);ctx.fill();
-  ctx.fillStyle='rgba(28,70,40,.55)';for(let i=0;i<70;i++){const x=mod(hash(i)*CW*2-off*CW*1.8,CW*1.2)-CW*.1,y=HZ+K*(.03+hash(i+40)*.7)*dep;ctx.fillRect(x|0,y|0,3,4)}
+  ctx.fillStyle='rgba(28,70,40,.55)';for(let i=0;i<70;i++){const x=mod(hash(i)*CW*2-off*CW*1.8,CW*1.2)-CW*.1,y=HZ+K*(.03+hash(i+40)*.7)*dep;ctx.fillRect(x|0,y|0,3,4)}}
   const cl=clamp((camAlt-10000)/18000,0,1);
   if(cl>0){ctx.fillStyle=`rgba(255,255,255,${.85*cl})`;for(let i=0;i<16;i++){const x=mod(hash(i+7)*CW*2.4-off*CW*2,CW*1.4)-CW*.2,y=HZ+K*(.02+hash(i+77)*.13),s=K*(.05+hash(i+5)*.06);ctx.beginPath();ctx.ellipse(x,y,s*2.4,s*.5,0,0,7);ctx.fill()}}
-  if(LEVEL&&LEVEL.spiral){lowerTiers(dep);drawPeak()}
+  if(LEVEL&&LEVEL.spiral){if(!vimg)lowerTiers(dep);drawPeak();
+    const hill=artGet(snow?'props/hillside-snow':'props/hillside'),sd=insideSide;
+    if(hill&&Math.abs(sd)>.08){const hh=K*.31,sc=hh/hill.height,W2=hill.width*sc,o=mod(off*.9*W2,W2),cw=16,fa=clamp(Math.abs(sd)*1.5,0,1),y=HZ-hh+hh*.07;ctx.save();ctx.imageSmoothingEnabled=false;
+      for(let cx=0;cx<CW;cx+=cw){const t=sd>0?cx/CW:1-(cx+cw)/CW,al=clamp((t-.3)/.28,0,1)*fa;if(al<=0)continue;
+        let u=mod(cx+o,W2),w=Math.min(cw,W2-u);ctx.globalAlpha=al;ctx.drawImage(hill,u/sc,0,w/sc,hill.height,cx,y,w+.6,hh);
+        if(w<cw)ctx.drawImage(hill,0,0,(cw-w)/sc,hill.height,cx+w,y,cw-w+.6,hh)}
+      ctx.restore()}}
 }
 function bgGreenHell(off){
   if(!ART||!ARTCAT['greenhell/far-misty-hills']){ridge(LAYERS.alpsMid,off*.5,HZ+1,K*.2,'#41694a');return}
